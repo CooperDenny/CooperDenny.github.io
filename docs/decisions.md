@@ -379,10 +379,18 @@ When editing the page, keep to these rules; then it needs no routine refresh. Sc
 - **Plain headings:** Experience, Projects, Skills, Education, Contact.
 - **No chips.** Tools are one plain "Tools" line under each job and project; skills are one comma-separated line per group.
 - **Monospace only for figures** (dates and results, `.figure`, with tabular numerals). Labels are Barlow.
-- **Only the Brownlow model gets a featured treatment:** its claim and write-up links beside a small results table: 56% 3-vote recall first, then r = 0.93 and MAE 2.0, each with a plain label, and a caption saying they were scored on the unseen 2024 season. The meter bar is gone. With a label on every row, r and MAE no longer need hiding, which amends D24's one-figure card. Accuracy is still never shown (D11).
+- **Only the Brownlow model gets a featured treatment:** its claim and write-up links beside a small results table: 56% 3-vote recall first, then r = 0.93 and MAE 2.0, each with a plain label, and a caption saying they were scored on the unseen 2024 season. The meter bar is gone. With a label on every row, r and MAE no longer need hiding, which amends D24's one-figure card. Accuracy is still never shown (D11). *Amended by [D33](#d33-the-brownlow-card-shows-only-the-3-vote-recall): the table now shows only the 56%.*
 - **X leaves the professional set** (`contactChannels()`): it's not on the home page, the CV or the JSON-LD any more, only on `/links/`.
 - Buttons are square-cornered (`--radius-sm`), not pills.
 
 **Consequences.** The page reads as one system, made of rules, columns and type, and says less about itself. Anything new on the home page should be a ruled row, not a box. Barlow, Barlow Condensed and IBM Plex Mono stay (the PlayHQ connection, D26).
 
 **Project pages follow suit.** The seven write-ups use the same world: a paper header closed by a double ink rule, with no kicker (the `kicker` field is gone) and a plain tools line instead of chips; "At a glance" as ruled rows with its figures in a results table; a ruled jump-link index; ink rules opening every article and report section; ruled entries instead of cards for the ADRs and hard problems; a ruled timeline; a next-project row instead of a card; report tables between ink rules; a solid nav with no blur. The stray `color-scheme: dark` meta tag is now `light`. The `--mow`, `--nav-bg` and `--radius-pill` tokens are gone.
+
+### D33. The Brownlow card shows only the 3-vote recall
+
+**Context.** With all three figures in the home-page results table (D32), Cooper asked (November 2026) to drop r = 0.93 and MAE 2.0 from it and keep just the 56%.
+
+**Decision.** The results table lists only metrics marked `onCard` (`resultRows()`), which is the 56% 3-vote recall alone, with its caption about the unseen 2024 season. r = 0.93 and MAE 2.0 stay in `profile.ts` for the CV and on the project pages. This amends D32's three-row table and returns to D24's one-figure card. Accuracy is still never shown (D11).
+
+**Consequences.** To show another figure on the home page, mark it `onCard`.

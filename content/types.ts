@@ -34,7 +34,7 @@ export type Metric = {
   short: string;
   /** Clause used in running prose, e.g. on the CV. */
   sentence: string;
-  /** Leads the home-page results table (the CV lists every metric in its own order). */
+  /** Shown in the home-page results table (the CV lists every metric in its own order). */
   onCard?: boolean;
 };
 

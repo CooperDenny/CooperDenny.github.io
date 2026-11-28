@@ -66,11 +66,8 @@ export const HOME_HIGHLIGHTS = 3;
 /** A job's leading highlights for the home page (put the strongest first in profile.ts). */
 export const homeHighlights = (job: Job) => job.highlights.slice(0, HOME_HIGHLIGHTS);
 
-/** Rows of the home-page results table: the leading metric first, then the rest in their order. */
-export const resultRows = (p: FeaturedProject): Metric[] => [
-  ...p.metrics.filter((m) => m.onCard),
-  ...p.metrics.filter((m) => !m.onCard),
-];
+/** Rows of the home-page results table: only the metrics marked `onCard` (D33). */
+export const resultRows = (p: FeaturedProject): Metric[] => p.metrics.filter((m) => m.onCard);
 
 /** "Data Scientist at PlayHQ": the hero's plain role line. */
 export const roleAt = (p: Pick<Profile, 'role' | 'employer'>) => `${p.role} at ${p.employer}`;

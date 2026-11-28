@@ -133,7 +133,7 @@ export const featuredProject: FeaturedProject = {
       label: 'Games where the model picked the 3-vote player, from 46 on the field',
       short: '3-vote player found',
       sentence: 'the 3-vote player identified in 56% of games',
-      // Leads the home-page results table: the plainest of the three to read (D24, D32).
+      // The only figure in the home-page results table: the plainest of the three to read (D33).
       onCard: true,
     },
   ],
