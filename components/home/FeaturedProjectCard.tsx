@@ -6,7 +6,7 @@ import type { FeaturedProject, Metric } from '@/content/types';
 
 /**
  * The one featured project (the Brownlow model, one entry for every season, D11): the claim,
- * a small results table and a link to each season's write-up. Never headline accuracy.
+ * a one-row results table (the 56% 3-vote recall) and a link to each season's write-up. Never headline accuracy.
  */
 export default function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
   return (

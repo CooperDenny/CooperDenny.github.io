@@ -166,7 +166,7 @@ To put a project on the printed CV, add `onResume: true` to its card, and check 
 
 ### The featured project
 
-`featuredProject` is the Brownlow model, the one featured entry. Keep it as **one consolidated entry** linking to every season's write-up; don't add one per season. It shows the title, `oneLiner`, the tools, the links and a small results table of every metric (the one marked `onCard` first, by `resultRows()`), with `resultsCaption` under it saying what the figures were scored on. The method lives on the write-ups; `summary` and `iteration` are used on the CV. Its `metrics` each have these fields:
+`featuredProject` is the Brownlow model, the one featured entry. Keep it as **one consolidated entry** linking to every season's write-up; don't add one per season. It shows the title, `oneLiner`, the tools, the links and a small results table of the metrics marked `onCard` (by `resultRows()`; today only the 56% 3-vote recall), with `resultsCaption` under it saying what the figures were scored on. The method lives on the write-ups; `summary` and `iteration` are used on the CV. Its `metrics` each have these fields:
 
 | Field | Used for |
 |---|---|
@@ -174,7 +174,7 @@ To put a project on the printed CV, add `onResume: true` to its card, and check 
 | `label` | The row's description in the results table: say plainly what was measured |
 | `short` | A 2–4 word name (React key; for tight spaces) |
 | `sentence` | The clause used on the CV, where the metrics are joined into one sentence |
-| `onCard` | Optional: leads the results table |
+| `onCard` | Optional: shows the metric in the home-page results table; the others appear only on the CV |
 
 **Never use game-level accuracy as a headline metric** for the Brownlow model. It sits at the all-zeros baseline ([decision D11](decisions.md#d11-brownlow-results-are-reported-without-headline-accuracy)).
 
