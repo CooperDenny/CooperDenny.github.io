@@ -79,7 +79,7 @@ That redeploys the previous state through the normal pipeline. Avoid force-pushi
 ## After a deploy
 
 - [ ] The home page loads.
-- [ ] `/cv/` loads and prints on two pages at most, and `/resume/` redirects to it.
+- [ ] `/cv/` loads, **Download PDF** saves a two-page PDF, and `/resume/` redirects to it.
 - [ ] A project page loads (e.g. `/projects/afl-brownlow-2024/`), with its nav.
 - [ ] Power BI embeds load on the two dashboard pages. They're third-party and can be slow.
 - [ ] Optional: share the URL somewhere with link previews to check the Open Graph image and description.

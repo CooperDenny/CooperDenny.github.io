@@ -37,6 +37,9 @@ jobs:
       - name: Check project pages are up to date
         run: python3 scripts/build-project-pages.py --check
 
+      - name: Check the home page's Brownlow results match the reports
+        run: python3 scripts/extract-brownlow-results.py --check
+
       - name: Build
         run: npm run build
 

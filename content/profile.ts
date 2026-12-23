@@ -6,11 +6,13 @@
 // a write-up under public/projects/, or a published result. No invented metrics.
 
 import { pageHref, pageTitle, type PageSlug } from '@/content/catalog';
+import brownlowResults from '@/content/brownlow-results.json';
 import identity from '@/content/identity.json';
 import type {
   Education,
   FeaturedProject,
   Job,
+  Link,
   Profile,
   Project,
   ProjectList,
@@ -20,9 +22,9 @@ import type {
 /** A home-page card for a project that has its own /projects/<slug>/ page: title and URL come from the catalog. */
 function pageProject(
   slug: PageSlug,
-  { linkLabel, ...card }: Omit<Project, 'slug' | 'title' | 'links'> & { linkLabel: string },
+  { linkLabel, moreLinks = [], ...card }: Omit<Project, 'slug' | 'title' | 'links'> & { linkLabel: string; moreLinks?: Link[] },
 ): Project {
-  return { slug, title: pageTitle(slug), ...card, links: [{ label: linkLabel, href: pageHref(slug) }] };
+  return { slug, title: pageTitle(slug), ...card, links: [{ label: linkLabel, href: pageHref(slug) }, ...moreLinks] };
 }
 
 /** Identity, hero copy and contact details. */
@@ -31,14 +33,14 @@ export const profile: Profile = {
   role: identity.role,
   employer: identity.employer,
   location: identity.location,
-  /** Large PNG kept for Open Graph / JSON-LD. */
+  /** Large PNG kept for JSON-LD and the share card. */
   photo: '/images/hero-image.png',
   avatarWebp: '/images/hero-avatar.webp',
-  portrait: { src: '/images/hero-image.webp', srcSmall: '/images/hero-avatar.webp', width: 480, height: 480 },
+  portrait: { src: '/images/hero-image.webp', srcSmall: '/images/hero-avatar.webp', width: 576, height: 576 },
   headline:
     'I build machine-learning models, data pipelines and analytics products for community sport.',
   pitch:
-    'Data Scientist at PlayHQ, the platform behind community sport in Australia, New Zealand, the UK and Canada. I own the reporting product clubs and associations use, and built a churn model that flags players unlikely to return next season, and what’s driving each score, so clubs can act early.',
+    'At PlayHQ, the platform behind community sport in multiple countries, I own the reporting product used by 50,000+ people at 15,000+ sporting organisations. I also built the churn model that flags players unlikely to return next season, and why, so clubs can act early.',
   resumeSummary:
     'Data Scientist with 2+ years at PlayHQ across machine learning, analytics engineering and analytics products in community sport. Owns a reporting product used by 50,000+ people and built the churn model end to end in Snowflake. Monash Applied Data Science graduate (Distinction average).',
   contact: {
@@ -65,14 +67,14 @@ export const experience: Job[] = [
       { title: 'Junior Data Scientist', start: 'Nov 2024', end: 'Jul 2026' },
     ],
     summary:
-      'Sports-tech platform running tens of thousands of community games a week across Australia, New Zealand, the UK and Canada.',
+      'Sports-tech platform running tens of thousands of community games a week across multiple countries.',
     highlights: [
-      'Own AnalyticsHQ, PlayHQ’s Omni-based reporting product, used by 50,000+ people at 15,000+ local sporting organisations, with an AI assistant that answers questions in plain English.',
-      'Rebuilt churn prediction inside Snowflake: a 286-feature dbt dataset over 2M+ participant-seasons, XGBoost trained and scored in Snowpark (0.81 ROC AUC on unseen seasons), and TreeSHAP reasons for each score.',
+      'Own AnalyticsHQ, PlayHQ’s Omni-based reporting product, used by **50,000+ people at 15,000+ local sporting organisations**, with an AI assistant that answers questions in plain English.',
+      'Rebuilt churn prediction inside Snowflake: a 286-feature dbt dataset over 2M+ participant-seasons, XGBoost trained and scored in Snowpark (**0.81 ROC AUC on unseen seasons**), and TreeSHAP reasons for each score.',
       'Built the dashboards on the Admin Portal home page, among them Registrations, Finances, Retention, Season Readiness, Child Safety, Concussion and Memberships, with French versions for Canada.',
-      'Rebuilt the Report Builder: 63 topics across 11 domains, every pre-built report carried over, and game-level statistics and custom registration questions reportable for the first time.',
-      'Built the Finances dashboard treasurers use to reconcile payouts to bank deposits and track refunds, instalments and shop sales, plus Finance’s revenue and invoicing dashboards.',
-      'Helped set up self-serve analytics, and build data shares for national bodies such as AFL and Cricket Australia.',
+      'Rebuilt the Report Builder: **63 topics across 11 domains**, every pre-built report carried over, and game-level statistics and custom registration questions reportable for the first time.',
+      'Built the Finances dashboard treasurers use to **reconcile payouts to bank deposits** and track refunds, instalments and shop sales, plus Finance’s revenue and invoicing dashboards.',
+      'Helped set up self-serve analytics, and build **data shares for national bodies such as AFL and Cricket Australia**.',
     ],
     stack: ['SQL', 'Python', 'dbt', 'Snowflake', 'Snowpark', 'XGBoost', 'Omni', 'Lightdash', 'Tableau'],
   },
@@ -99,7 +101,7 @@ export const experience: Job[] = [
     roles: [{ title: 'Data Science Intern', start: 'Jul 2023', end: 'Oct 2023' }],
     summary: 'High-performance sport analytics for elite athletes.',
     highlights: [
-      'Built an R Shiny performance-analysis app with filterable dashboards that replaced Hudl Sportscode, a paid tool.',
+      'Built an R Shiny performance-analysis app with filterable dashboards that **replaced Hudl Sportscode, a paid tool**.',
       'Cleaned and integrated historical match data to power it.',
       'Worked directly with stakeholders in a high-performance environment.',
     ],
@@ -133,23 +135,45 @@ export const featuredProject: FeaturedProject = {
       label: 'Games where the model picked the 3-vote player, from 46 on the field',
       short: '3-vote player found',
       sentence: 'the 3-vote player identified in 56% of games',
-      // The only figure in the home-page results table: the plainest of the three to read (D33).
-      onCard: true,
     },
   ],
-  resultsCaption: 'Scored on the 2024 season, which the model never saw in training.',
+  leaderboard: {
+    title: 'The model’s top eight, and the votes they polled',
+    initial: 2024,
+    // Each season was predicted without the model having seen it.
+    seasons: [
+      {
+        year: 2023,
+        note: 'The first version ranked winner Lachie Neale third.',
+        hitRate: 'It picked the umpires’ best player in 57% of games.',
+        results: brownlowResults.seasons['2023'],
+      },
+      {
+        year: 2024,
+        note: 'Cripps and Daicos, first and second, in order. It rated Bontempelli too highly.',
+        hitRate: 'It picked the umpires’ best player, one of 46 in each game, in 56% of games.',
+        results: brownlowResults.seasons['2024'],
+      },
+      {
+        year: 2025,
+        note: 'It underrated winner Matt Rowell, but its top pick finished runner-up.',
+        hitRate: 'It picked the umpires’ best player in 59% of games, its best yet.',
+        results: brownlowResults.seasons['2025'],
+      },
+    ],
+  },
   iteration:
     'v1 (2023) over-rated ruckmen such as Max Gawn; v2 (2024) added player position, lifting r from 0.885 to 0.928 and cutting MAE from 2.17 to 2.01. In 2025 it found the 3-vote player in 59% of games, its best yet.',
   stack: ['R', 'Ordinal regression', 'tidyverse', 'Feature engineering'],
   onResume: true,
   links: [
-    { label: '2024 model write-up', href: pageHref('afl-brownlow-2024') },
-    { label: '2025 model write-up', href: pageHref('afl-brownlow-2025') },
-    { label: '2023 model write-up', href: pageHref('afl-brownlow-2023') },
+    { label: '2024 write-up', href: pageHref('afl-brownlow-2024') },
+    { label: '2025 write-up', href: pageHref('afl-brownlow-2025') },
+    { label: '2023 write-up', href: pageHref('afl-brownlow-2023') },
   ],
 };
 
-/** Project rows under the featured project, in display order. */
+/** Projects under the featured one, in display order. One with a `shot` gets a full entry, the rest a row. */
 export const projects: Project[] = [
   pageProject('eildon-park-cricket-club', {
     oneLiner: 'Designed, built and still run my cricket club’s platform: every senior season since 1989/90 joined to live Play Cricket data, plus an admin portal, email, video and an MCP server.',
@@ -157,6 +181,14 @@ export const projects: Project[] = [
       'Built and run epcc.org.au solo with Claude Code (531 commits and 131 PRs in its first eight months): 36 seasons of club records joined to 1,100+ Play Cricket scorecards and live data for 800+ player pages, plus an invite-only admin portal, SES email platform, in-browser MP4 highlights editor and a public MCP server.',
     stack: ['Data modelling', 'Play Cricket API', 'Next.js', 'Supabase', 'Claude Code'],
     linkLabel: 'Read the case study',
+    moreLinks: [{ label: 'Visit epcc.org.au', href: 'https://epcc.org.au' }],
+    shot: {
+      src: '/images/epcc-player-page.webp',
+      width: 1200,
+      height: 712,
+      alt: 'Cooper Denny’s player page on epcc.org.au: 108 games, 1,433 runs at 29.85 and 117 wickets, above a chart of runs and wickets by season.',
+      caption: 'My own page on the site. Each of the club’s 800+ players has one.',
+    },
     onResume: true,
     resumeBullets: [
       'Designed, built and run epcc.org.au solo with Claude Code since March 2026: 531 commits and 131 merged pull requests in its first eight months, governed by architecture decision records and a rulebook for AI-assisted development.',

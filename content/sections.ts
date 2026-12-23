@@ -31,5 +31,12 @@ export const HERO_ACTIONS_ID = 'hero-ctas';
 /** Label before the comma-separated tools line under each job and project. */
 export const TOOLS_LABEL = 'Tools';
 
+/** The page GitHub Pages serves for any URL that doesn't exist. */
+export const NOT_FOUND = {
+  title: 'Page not found',
+  body: 'That link is broken or the page has moved. These should get you back on track.',
+  home: 'Home page',
+};
+
 /** The CV route (with the trailing slash every route uses). */
 export const CV_HREF = '/cv/';

@@ -87,7 +87,7 @@ If you're about to type a fact a second time, it already has a home:
 | Project pages: slug, title, teaser, order | `content/projects.json` | Next (project rows, sitemap), generator |
 | Project-page copy | `scripts/project_pages/content.py` | generator |
 | Icon SVG paths | `content/icons.json` | Next, generator |
-| URL, GA ID, fonts URL | `config/site.json` | Next, generator |
+| URL, GA ID, fonts URL, share card, CV PDF path | `config/site.json` | Next, generator, the `.mjs` scripts |
 | Colours, type, spacing | `public/tokens.css` | every page; `theme-color` is *read* from `--band` |
 | Section ids, nav labels, headings | `content/sections.ts` | Navbar, sections, sticky bar |
 | Date-range format | `dateRange()` in `lib/format.ts` | every date range |
@@ -125,7 +125,7 @@ function JobRow({ job }: { job: Job }) {
 }
 ```
 
-Data shaping (tenure, contact channels, CV entries, the results table's row order, the hero's name and role lines) lives in `content/selectors.ts`, not in JSX. The same rule applies to the generator: `ReportPage._pipeline()` lists *what* happens to a report, and each `Transform` class holds *how*.
+Data shaping (tenure, contact channels, CV entries, which projects get a full entry, the hero's name and role lines) lives in `content/selectors.ts`, not in JSX. The same rule applies to the generator: `ReportPage._pipeline()` lists *what* happens to a report, and each `Transform` class holds *how*.
 
 ### Rule 4: Extend with data or new classes, not edits (open/closed)
 
@@ -153,6 +153,12 @@ Components take the smallest props that do the job (interface segregation): `Too
 
 `app/(site)/cv/page.tsx` composes the sections in `components/resume/ResumeSections.tsx`, using `resumeProjects()` and `resumeSkills()` from `content/selectors.ts` to decide what goes on paper. `@media print` in `app/globals.css` hides the site chrome.
 
+`npm run build` then runs `scripts/build-cv-pdf.mjs`, which prints the exported page to `out/cv/Cooper-Denny-CV.pdf` with headless Chrome ([decision D34](decisions.md#d34-the-cv-is-a-real-pdf-skills-first)). The PDF is never committed, so it can't drift from the page.
+
+### Not found
+
+`app/not-found.tsx` exports as `out/404.html`, which GitHub Pages serves for any missing URL. Its copy is `NOT_FOUND` in `content/sections.ts`.
+
 ### Link-in-bio page
 
 `app/links/page.tsx` sits outside the `(site)` group, so it gets the root layout (fonts, analytics) but no nav, footer or sticky bar. It renders `components/links/LinkInBio.tsx` with `linkInBioChannels()` from `content/selectors.ts`: website, Instagram, Facebook, Spotify, LinkedIn, X, GitHub, WhatsApp, email. It is deliberately unlisted ([decision D19](decisions.md#d19-the-link-in-bio-page-is-unlisted)): nothing links to it, it isn't in the sitemap, and it carries `noindex, nofollow`.
@@ -171,7 +177,6 @@ The site is server-rendered HTML; JavaScript only adds behaviour.
 |---|---|---|
 | `Navbar` (`'use client'`) | Home, CV | Mobile menu open/close (and Escape key); border once scrolled |
 | `MobileCta` (`'use client'`) | Home, CV | Shows the sticky CV/LinkedIn bar between the hero and Contact on phones |
-| `PrintButton` (`'use client'`) | CV | Calls `window.print()` |
 | Google Analytics | Every page | Page-view analytics |
 | knitr's bundled jQuery/DataTables | The three report pages | Interactive tables |
 
@@ -190,6 +195,7 @@ app/
     layout.tsx                   Skip link, Navbar, <main>, Footer, MobileCta
     page.tsx                     Home page — composition root
     cv/page.tsx                  Printable CV — composition root
+  not-found.tsx                  404.html, with the site chrome
   links/page.tsx                 Unlisted link-in-bio page (Instagram bio), no chrome, noindex
   globals.css                    Component and print styles; @imports public/tokens.css
   robots.ts                      /robots.txt
@@ -200,6 +206,7 @@ components/
     ActionLink.tsx               Link styled as a button — every CTA
     SmartLink.tsx                <a> that opens external URLs in a new tab, safely
     Icon.tsx                     Inline SVG from content/icons.json
+    RichText.tsx                 `**…**` in copy → <strong>
     Tools.tsx · Bullets.tsx      Plain comma-separated tools line · bulleted list
     Logo.tsx                     Small organisation logo beside an entry's title
     Section.tsx                  <section> + ink rule + plain heading from a SectionDef
@@ -207,7 +214,7 @@ components/
   home/                          The home page's sections
     Hero.tsx                     Profile picture, name, headline, pitch, CTAs (server-rendered)
     Experience.tsx               Ruled job rows with promotion lines (first three highlights; the CV has all)
-    Projects.tsx                 FeaturedProjectCard.tsx (results table) + ProjectRow.tsx rows + ProjectLinkList.tsx
+    Projects.tsx                 FeaturedEntry.tsx (claim + evidence: SeasonLeaderboard.tsx or ProjectShot.tsx), ProjectRow.tsx, ProjectLinkList.tsx
     Skills.tsx · Education.tsx · Contact.tsx
   layout/                        Site chrome
     Navbar.tsx                   Top bar, mobile menu ('use client')
@@ -216,12 +223,12 @@ components/
   links/
     LinkInBio.tsx                Avatar, name, one large button per channel
   resume/
-    ResumeSections.tsx           CV header, summary, experience, projects, education, skills
-    PrintButton.tsx              "Save as PDF" ('use client')
+    ResumeSections.tsx           CV toolbar (PDF download), header, summary, skills, experience, projects, education
 
 content/
   types.ts                       Domain model (types only)
   profile.ts                     Home/CV data, including the hero's portrait
+  brownlow-results.json          Predicted and actual votes, generated from the reports
   selectors.ts                   Derived views: contact channels, link-in-bio links, tenure, homeHighlights(), CV entries, nameLines()
   sections.ts                    Section definitions, nav items, anchor(), HERO_ACTIONS_ID, CV_HREF
   catalog.ts · projects.json     Project-page catalog (shared with the generator)
@@ -229,7 +236,7 @@ content/
   identity.json                  Name/role/employer/location (shared with the generator)
 
 config/
-  site.json                      URL, GA ID, fonts URL (shared with the generator)
+  site.json                      URL, GA ID, fonts URL, share card, CV PDF path (shared with the generator)
   site.ts                        siteConfig: resolved URL, SEO strings, themeColor from tokens.css
 
 lib/
@@ -239,8 +246,10 @@ lib/
 
 public/
   tokens.css                     Design tokens
-  favicon.svg · .nojekyll        Icon · stops GitHub Pages running Jekyll over _next/
-  images/                        Hero profile picture (480px WebP; phones get the 160px /links/ avatar), logos, logos, PNG for social previews
+  favicon.svg · .nojekyll        CD on the accent navy · stops GitHub Pages running Jekyll over _next/
+  images/                        Hero profile picture (576px WebP; small screens can get the 160px /links/ avatar), logos, PNG for the share card and JSON-LD
+  apple-touch-icon.png           Home-screen icon, drawn by scripts/build-share-assets.mjs
+  images/share-card.png          Link-preview card, drawn by the same script
   resume/index.html              Redirects the old /resume/ URL to /cv/ (D27)
   projects/
     site.css                     Shared project-page chrome (cd- prefixed)
@@ -250,6 +259,10 @@ public/
 scripts/
   build-project-pages.py         CLI entry point (build, or --check)
   project_pages/                 The generator package — see docs/project-pages.md
+  extract-brownlow-results.py    Published reports → content/brownlow-results.json (build, or --check)
+  build-cv-pdf.mjs               Prints /cv/ to the downloadable PDF; last step of npm run build
+  build-share-assets.mjs         Draws the link-preview card and home-screen icon (run by hand, commit the result)
+  lib/chrome.mjs                 Headless Chrome and a local file server, shared by the two scripts above
 
 next.config.js                   output: 'export', trailingSlash: true
 tailwind.config.ts               Preflight disabled (see decision D03)

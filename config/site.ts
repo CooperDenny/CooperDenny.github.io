@@ -35,8 +35,12 @@ export const siteConfig = {
   description:
     'Cooper Denny is a Data Scientist at PlayHQ in Melbourne: an embedded analytics product used by 50,000+ people, an XGBoost churn model built in Snowflake, and the dbt pipelines behind them. CV, experience and projects, including an AFL Brownlow prediction model validated on a held-out season.',
   url: resolveSiteUrl(),
+  /** The downloadable CV, printed from /cv/ at the end of `npm run build` (scripts/build-cv-pdf.mjs). */
+  cvPdf: site.cvPdf,
+  /** Link-preview card (scripts/build-share-assets.mjs). */
+  shareImage: { ...site.shareImage, alt: `${profile.name}, ${profile.role} at ${profile.employer}` },
   gaId: site.gaId,
   fontsHref: site.fontsHref,
-  /** The --band navy, so the browser bar runs into the nav. */
+  /** The --band colour, so the browser bar runs into the nav. */
   themeColor: designToken('band'),
 };

@@ -20,12 +20,12 @@ export type Job = {
   /** Most recent first. More than one entry renders as a promotion. */
   roles: Role[];
   summary: string;
-  /** Strongest first: the home page shows the first few (selectors.homeHighlights), the CV all. */
+  /** `**…**` marks the result to notice. Strongest first: the home page shows the first few (selectors.homeHighlights), the CV all. */
   highlights: string[];
   stack: string[];
 };
 
-/** A headline result, e.g. `r = 0.93`, shown as a tile and in CV prose. */
+/** A headline result, e.g. `r = 0.93`, used in CV prose. */
 export type Metric = {
   value: string;
   /** Full description (tooltip, screen readers). */
@@ -34,8 +34,6 @@ export type Metric = {
   short: string;
   /** Clause used in running prose, e.g. on the CV. */
   sentence: string;
-  /** Shown in the home-page results table (the CV lists every metric in its own order). */
-  onCard?: boolean;
 };
 
 /** A link; whether it opens in a new tab is derived from the URL (see lib/links.ts). */
@@ -58,6 +56,8 @@ export type Project = {
   onResume?: boolean;
   /** CV bullets for a bigger project; without them the CV shows `summary` as one bullet. */
   resumeBullets?: string[];
+  /** With a screenshot, the home page gives the project a full entry instead of a row. */
+  shot?: Screenshot;
 };
 
 /** A titled, compact list of secondary projects (rendered as links, not cards). */
@@ -66,11 +66,28 @@ export type ProjectList = {
   projects: Project[];
 };
 
+/** One player's season: the model's tally, the votes they polled, and where that placed them. */
+export type PlayerResult = { player: string; team: string; predicted: number; actual: number; rank: number };
+
+/** A season the model was tested on without having seen it. */
+export type ModelSeason = {
+  year: number;
+  /** What it got right and wrong, in a sentence or two. */
+  note: string;
+  /** How often it found the best player on the ground. */
+  hitRate: string;
+  /** From content/brownlow-results.json, in the model's order. */
+  results: PlayerResult[];
+};
+
+/** A screenshot shown as evidence beside a project. */
+export type Screenshot = { src: string; width: number; height: number; alt: string; caption: string };
+
 /** The featured project: a project plus its results and how it improved. */
 export type FeaturedProject = Project & {
   metrics: Metric[];
-  /** Caption under the home-page results table: what the figures were scored on. */
-  resultsCaption: string;
+  /** The home page's evidence: the model's picks against the real count, by season. */
+  leaderboard: { title: string; seasons: ModelSeason[]; initial: number };
   iteration: string;
 };
 
@@ -113,13 +130,13 @@ export type Profile = {
   role: string;
   employer: string;
   location: string;
-  /** Large PNG kept for Open Graph / JSON-LD. */
+  /** Large PNG kept for JSON-LD and the share card. */
   photo: string;
   /** Small round portrait, used on /links/. */
   avatarWebp: string;
   /**
-   * The hero's round profile picture: `src` is the 480 px square WebP (desktop, shown at 240 px),
-   * `srcSmall` a 160 px copy for phones, so neither is more than 2× its display size (D04).
+   * The hero's round profile picture: `src` is the 576 px square WebP (shown at up to 288 px),
+   * `srcSmall` a 160 px copy for small, low-density screens, so neither is more than 2× its display size (D04).
    */
   portrait: { src: string; srcSmall: string; width: number; height: number };
   headline: string;
@@ -148,6 +165,8 @@ export type SectionDef = {
 /** A prepared CV entry (built by content/selectors.ts). */
 export type ResumeEntry = {
   title: string;
+  /** Absolute URL, so the link still works from the downloaded PDF. */
+  href: string;
   tagline: string;
   bullets: string[];
 };

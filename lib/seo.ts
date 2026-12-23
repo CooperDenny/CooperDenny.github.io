@@ -6,6 +6,9 @@ import type { Education, Profile } from '@/content/types';
 const shareDescription =
   'Data Scientist at PlayHQ: machine learning, analytics engineering and an embedded analytics product used by 50,000+ people. CV and projects, including an out-of-sample-validated AFL Brownlow prediction model.';
 
+const { src, width, height, alt } = siteConfig.shareImage;
+const shareImage = { url: src, width, height, alt };
+
 /** Site-wide `<head>` metadata: title, description, canonical URL, Open Graph and Twitter cards. */
 export function siteMetadata(profile: Profile): Metadata {
   return {
@@ -31,13 +34,13 @@ export function siteMetadata(profile: Profile): Metadata {
     authors: [{ name: profile.name }],
     robots: { index: true, follow: true },
     alternates: { canonical: '/' },
-    icons: { icon: '/favicon.svg' },
+    icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
     openGraph: {
       type: 'website',
       url: '/',
       title: siteConfig.title,
       description: shareDescription,
-      images: [profile.photo],
+      images: [shareImage],
       locale: 'en_AU',
     },
     twitter: {
@@ -45,16 +48,27 @@ export function siteMetadata(profile: Profile): Metadata {
       title: siteConfig.title,
       description:
         'Data Scientist at PlayHQ. CV and projects in statistical modelling, product analytics and analytics engineering.',
-      images: [profile.photo],
+      images: [shareImage],
       creator: profile.contact.x.handle,
     },
+  };
+}
+
+/** `<head>` metadata for a page other than the home page, so its link preview shows its own title and URL. */
+export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { type: 'website', url: path, title, description, images: [shareImage], locale: 'en_AU' },
+    twitter: { card: 'summary_large_image', title, description, images: [shareImage] },
   };
 }
 
 /** Mobile browser chrome matches the nav band. */
 export const siteViewport: Viewport = {
   themeColor: siteConfig.themeColor,
-  colorScheme: 'dark light',
+  colorScheme: 'light',
 };
 
 /** schema.org Person, built from the same content as the page. */

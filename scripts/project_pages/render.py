@@ -38,11 +38,13 @@ class Renderer:
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{s.url}/images/hero-image.png">"""
+<meta property="og:image" content="{s.url}{s.share_image}">
+<meta name="twitter:card" content="summary_large_image">"""
 
     def fonts(self) -> str:
         """Google Fonts preconnects and stylesheet (URL from config/site.json)."""

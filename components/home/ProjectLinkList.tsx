@@ -10,7 +10,7 @@ export default function ProjectLinkList({ list }: { list: ProjectList }) {
         {list.projects.map((p) => (
           <li key={p.slug}>
             <SmartLink href={p.links[0].href} className="more-projects__link">
-              {p.title}
+              <span className="drawn">{p.title}</span>
             </SmartLink>
             <span className="more-projects__desc">{p.oneLiner}</span>
           </li>

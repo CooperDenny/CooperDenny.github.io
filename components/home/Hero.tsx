@@ -9,7 +9,7 @@ type HeroProfile = Pick<
   'name' | 'role' | 'employer' | 'location' | 'portrait' | 'headline' | 'pitch' | 'contact'
 >;
 
-// Kept short: on a phone the photo sits beside the role line and the name is one line, so the first
+// The name is the biggest thing on the site (D37), stacked with the photo beside it, and still the first
 // screen holds photo, name, role, headline, pitch and the two actions that matter (D06, D29).
 // Plain paper closed by a double ink rule, like the top of a scorebook page (D32).
 // Every piece is a direct grid item of .hero__inner, which places them per breakpoint.
@@ -25,7 +25,7 @@ export default function Hero({ profile }: { profile: HeroProfile }) {
           className="hero__photo"
           src={portrait.src}
           srcSet={`${portrait.srcSmall} 160w, ${portrait.src} ${portrait.width}w`}
-          sizes="(min-width: 861px) 240px, (min-width: 600px) 88px, 72px"
+          sizes="(min-width: 861px) 288px, (min-width: 600px) 176px, 104px"
           width={portrait.width}
           height={portrait.height}
           alt={profile.name}

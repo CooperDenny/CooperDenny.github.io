@@ -38,6 +38,14 @@ Each record has the **context** (the problem), the **decision**, and its **conse
 | [D30](#d30-linkedin-is-the-main-contact) | LinkedIn is the main contact |
 | [D31](#d31-the-hero-is-a-navy-band) | The hero is a navy band (*superseded by D32*) |
 | [D32](#d32-the-home-page-is-a-scorebook) | The home page is a scorebook |
+| [D33](#d33-the-brownlow-card-shows-only-the-3-vote-recall) | The Brownlow card shows only the 3-vote recall (*amended by D36*) |
+| [D34](#d34-the-cv-is-a-real-pdf-skills-first) | The CV is a real PDF, skills first (*amends D22*) |
+| [D35](#d35-link-previews-use-a-drawn-card) | Link previews use a drawn card |
+| [D36](#d36-projects-show-their-evidence) | Projects show their evidence (*amends D28, D32 and D33*) |
+| [D37](#d37-the-name-leads-the-hero) | The name leads the hero (*amends D28 and D29*) |
+| [D38](#d38-one-green-and-a-green-ending) | One green, and a green ending (*amends D26, D32, D35 and D37*) |
+| [D39](#d39-red-is-the-one-colour) | Red is the one colour (*replaces D38's green; amends D26*) |
+| [D40](#d40-navy-is-the-one-colour) | Navy is the one colour, ball included (*replaces D39's red*) |
 
 ---
 
@@ -345,7 +353,7 @@ When editing the page, keep to these rules; then it needs no routine refresh. Sc
 - The name keeps its delivery underline, now navy (`--band-accent`) with the SVG ball (D28) resting past it. The role and location tags become a navy pill and an outlined pill.
 - No pause button: the hero's only motion is CSS that plays once in under two seconds, below WCAG 2.2.2's five-second threshold. The CLAUDE.md rule is updated to match.
 
-**Consequences.** The home page ships no hero JavaScript (`Hero` is a server component) and about 450 KB less imagery. The "only ever tag Cooper" rule has nothing to apply to now; it comes back with any photo overlay. `profile-photo.jpg` stays in `public/images/` unused, available if Cooper wants the headshot instead: that would be a new square WebP and one change to `profile.portrait`.
+**Consequences.** The home page ships no hero JavaScript (`Hero` is a server component) and about 450 KB less imagery. The "only ever tag Cooper" rule has nothing to apply to now; it comes back with any photo overlay. `profile-photo.jpg` stays in `public/images/` unused. *Cooper has since turned that photo down ([D37](#d37-the-name-leads-the-hero)).*
 
 ### D30. LinkedIn is the main contact
 
@@ -394,3 +402,77 @@ When editing the page, keep to these rules; then it needs no routine refresh. Sc
 **Decision.** The results table lists only metrics marked `onCard` (`resultRows()`), which is the 56% 3-vote recall alone, with its caption about the unseen 2024 season. r = 0.93 and MAE 2.0 stay in `profile.ts` for the CV and on the project pages. This amends D32's three-row table and returns to D24's one-figure card. Accuracy is still never shown (D11).
 
 **Consequences.** To show another figure on the home page, mark it `onCard`.
+
+### D34. The CV is a real PDF, skills first
+
+**Context.** "Save as PDF" on `/cv/` opened the browser's print dialog. That is awkward on a phone, gives a different file in every browser, and leaves a recruiter without something to forward or upload to an applicant-tracking system. The CV also ended with its skills on page two, left out each job's one-line context (including the Paris 2024 medals), and its project titles weren't links.
+
+**Decision.**
+- `npm run build` ends by printing the exported `/cv/` page with headless Chrome to `/cv/Cooper-Denny-CV.pdf`, and the button is a plain **Download PDF** link. `PrintButton` is gone; printing from the browser still works.
+- The PDF is built, not committed, so it always matches the page. The build fails if it's over two pages (D22), if the fonts didn't load, or if it contains a local address.
+- Order: summary, **skills**, experience, projects, education. Some screeners read only page one, so it now holds the keywords and every job; projects start page two. This amends D22, which kept the Brownlow project on page one.
+- Each job shows its `summary` line, and project titles link to their write-ups with absolute URLs, so they work from the file.
+
+**Consequences.** Building needs Chrome (preinstalled on GitHub's `ubuntu-latest` runners) and Google Fonts. Without Chrome the step is skipped locally with a warning, but fails in CI. The dev server has no PDF.
+
+### D35. Link previews use a drawn card
+
+**Context.** LinkedIn is the main contact channel (D30), but sharing any page showed the bare 576px square photo, with no name or role in the image. The favicon was still a cyan-to-indigo gradient that matched nothing else on the site.
+
+**Decision.** `scripts/build-share-assets.mjs` draws a 1200 × 630 card in the scorebook style (role, name, ball, photo) from `identity.json`, `tokens.css` and the hero photo. Every page uses it as `og:image`. The favicon and home-screen icon were the cricket ball until [D38](#d38-one-green-and-a-green-ending). The images are committed, because they rarely change.
+
+**Consequences.** Re-run the script after changing the name, role, employer, photo, tokens or favicon.
+
+### D36. Projects show their evidence
+
+**Context.** Cooper asked (December 2026) to keep improving the site, redesign included. A review of the full page found it asked readers to take the work on trust: the flagship model was one figure beside an empty column, the club platform was two lines of text, and every experience bullet had the same visual weight. The charts D28 removed were decoration; there was no real data anywhere on a data scientist's home page.
+
+**Decision.** The rule for a major project is **claim on the left, evidence on the right** (`FeaturedEntry`).
+- **Brownlow:** the model's top eight for 2023, 2024 or 2025 against the votes each player polled, misses included (`SeasonLeaderboard`). A hollow ring is the model, a solid dot the real count, and both figures are printed beside them. It opens on 2024, the season the claim is about. Each season's hit rate sits in the caption, in plain words. r and MAE stay off the home page (D33), and accuracy is never shown (D11). It is still one entry covering every season.
+- **The data comes from the published reports.** `scripts/extract-brownlow-results.py` copies it into `content/brownlow-results.json`; CI fails if the two differ.
+- **The season switch is radio buttons and CSS**, so it needs no JavaScript and works with the arrow keys.
+- **The club platform** gets a full entry with a screenshot, because it has a `shot`. Projects without one stay as ruled rows, so D32's "only Brownlow is featured" no longer holds.
+- **Experience bullets** mark the result worth noticing with `**…**`, on the home page and the CV. At most one per bullet; bold everywhere is bold nowhere.
+
+**Consequences.** Projects takes more height, and earns it. Adding a season means adding it to the script and to `leaderboard.seasons`, plus one more `:nth-of-type` line in `globals.css`. The screenshot is a November 2026 snapshot.
+
+### D37. The name leads the hero
+
+**Context.** Cooper asked for thoughts on the look (December 2026). The scorebook held up, but the hero was the plainest part of the page: the name, its most distinctive element, was one modest line.
+
+**Decision.**
+- The name is stacked on two lines at 10rem on desktop, 7rem on tablets and about 17.5vw on phones, with the delivery underline and ball scaled to match.
+- The photo is larger (288px, 176px and 104px) and sits beside the name at every width. It stays round, and stays the one Cooper chose (D29). A rectangular portrait using `profile-photo.jpg` was mocked up, and Cooper turned that photo down: **don't use it**.
+- `hero-image.webp` is now 576px, the full size of its source, which is exactly 2× the desktop size (D04). A bigger photo would need a bigger original.
+- The ball is redrawn: a tilted seam with two rows of stitches on a darker band, and shading that covers the stitches too. The old one was an upright line with dots, and the small balls were plain red circles. `public/images/ball.svg` is the same drawing, and the nav, project pages and link-preview card all use that file, so every ball on the site matches. Changing the ball means changing both `CricketBall.tsx` and `ball.svg`, then re-running `build-share-assets.mjs`.
+
+**Consequences.** The hero is taller than D29's: about 500px on a 390px phone and 690px on desktop. The buttons still sit on the first phone screen (D06), and the Experience heading shows at 1280 × 860.
+
+### D38. One green, and a green ending
+
+**Context.** Cooper asked what could be better about the theme (December 2026), then asked for all four suggestions: a stronger end to the page, Barlow instead of mono for dates and results, and two small motions. With the green ending in place beside navy buttons and a red ball, Cooper disliked having three colours.
+
+**Decision.**
+- **Navy is gone.** The accent is outfield green (`--accent`, `#145034`): the ground a red ball is played on, and in step with the ink, which was already a green-black. The site is ink, paper, one green and the ball.
+- **The page closes on that green.** Contact and the footer form one solid block, ending on the name at full width. `.contact` and `.footer` remap the page tokens to `--turf-*`, so nothing inside needs a dark variant. It is the only coloured block on the site; D32's ban on alternating bands stands.
+- **No mono for figures.** Dates and results use Barlow's tabular numerals, which line up just as well. IBM Plex Mono is for code on project pages only.
+- **Two motions, both a response to the reader.** The leaderboard's dots slide when the season changes, and a line draws under project links on hover. Both are CSS. Every row carries each season's positions, and all seasons share one grid cell, so hidden seasons keep moving and the visible one arrives from the right place.
+- **The favicon is CD on the green**, not the ball, because it reads better at 16px. The ball moved to `public/images/ball.svg`.
+
+**Consequences.** Red never sits on green: they are close in lightness (1.4:1). A fourth season needs another set of `:nth-of-type` rules, now including the `--model-4` group. The green is copied into `favicon.svg`, which can't read tokens.
+
+### D39. Red is the one colour
+
+**Context.** After seeing D38's green, Cooper asked for red everywhere instead. The ball had been the only red since D26, always beside a second colour (navy, then green).
+
+**Decision.** The ball's leather red (`#b3122b`) is the accent: links, buttons, the leaderboard, the closing block, the favicon and the link-preview card. `--ball` now points at `--accent`. The ink, greys and paper lost their green tint, so nothing green is left. The closing block's tokens are `--close-*`. The rest of D38 (the solid ending, Barlow figures, the two motions, CD as the favicon) stands.
+
+**Consequences.** "Red is only ever the ball" no longer holds. The new rule is one accent: never add a second colour, and don't use red to mean an error or a loss. The red is copied into `favicon.svg` and `images/ball.svg`.
+
+### D40. Navy is the one colour
+
+**Context.** After previewing D39's red across the site, Cooper asked for navy instead, including the cricket ball.
+
+**Decision.** `--accent` is navy (`#16305c`) again, but this time as the only colour: links, buttons, the leaderboard, the closing block, the favicon, the link-preview card and the ball. The ball keeps its shading and stitches in navy (`--ball-shine`, `--ball-shade`). Cooper had disliked navy, green and red together (D38), so nothing red or green comes back beside it. The neutral ink and greys from D39 stay.
+
+**Consequences.** One accent is still the rule. The navy is copied into `favicon.svg` and `images/ball.svg`. The only other colours on the page are inside logos, photos and screenshots.
