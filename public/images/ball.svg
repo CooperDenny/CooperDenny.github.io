@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- The ball from components/ui/CricketBall.tsx. An image file can't read tokens.css, so the ball colours are copied here. -->
+  <defs>
+    <radialGradient id="leather" cx="35%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#5f82bf"/>
+      <stop offset="0.42" stop-color="#16305c"/>
+      <stop offset="1" stop-color="#081228"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="38%" cy="32%" r="72%">
+      <stop offset="0.55" stop-color="#081228" stop-opacity="0"/>
+      <stop offset="1" stop-color="#081228" stop-opacity="0.7"/>
+    </radialGradient>
+    <clipPath id="clip"><circle cx="12" cy="12" r="11.5"/></clipPath>
+  </defs>
+  <circle cx="12" cy="12" r="11.5" fill="url(#leather)"/>
+  <g clip-path="url(#clip)">
+    <g transform="rotate(28 12 12)" fill="none">
+      <path d="M12.6 -1Q8.6 12 12.6 25" stroke="#081228" stroke-width="6.4" stroke-opacity="0.32"/>
+      <g stroke="#f4f1ea" stroke-width="2" stroke-dasharray="1.2 0.85">
+        <path d="M11.2 -1Q7.2 12 11.2 25"/>
+        <path d="M14 -1Q10 12 14 25"/>
+      </g>
+    </g>
+  </g>
+  <circle cx="12" cy="12" r="11.5" fill="url(#shadow)"/>
+</svg>

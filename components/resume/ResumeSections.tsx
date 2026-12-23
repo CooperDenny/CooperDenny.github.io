@@ -2,20 +2,22 @@
 
 import type { ReactNode } from 'react';
 import Icon from '@/components/ui/Icon';
-import PrintButton from '@/components/resume/PrintButton';
+import RichText from '@/components/ui/RichText';
 import { contactChannel } from '@/content/selectors';
 import type { Education, Job, Profile, ResumeEntry, SkillGroup } from '@/content/types';
 import { dateRange } from '@/lib/format';
 import { prettyUrl } from '@/lib/links';
 
-/** Screen-only bar above the CV: back link and Save as PDF (hidden when printing). */
-export function ResumeToolbar() {
+/** Screen-only bar above the CV: back link and the PDF download (hidden when printing). */
+export function ResumeToolbar({ pdfHref }: { pdfHref: string }) {
   return (
     <div className="container resume-toolbar">
       <a href="/" className="text-link">
         <Icon name="arrowLeft" /> Back to site
       </a>
-      <PrintButton />
+      <a href={pdfHref} download className="btn btn--primary">
+        <Icon name="download" /> Download PDF
+      </a>
     </div>
   );
 }
@@ -86,6 +88,7 @@ export function ResumeExperience({ jobs }: { jobs: Job[] }) {
               <span className="resume__muted">{dateRange(r.start, r.end)}</span>
             </div>
           ))}
+          <p className="resume__context">{job.summary}</p>
           <BulletList items={job.highlights} />
         </div>
       ))}
@@ -100,7 +103,9 @@ export function ResumeProjects({ entries }: { entries: ResumeEntry[] }) {
       {entries.map((e) => (
         <div key={e.title} className="resume__item">
           <div className="resume__item-head">
-            <h3>{e.title}</h3>
+            <h3>
+              <a href={e.href}>{e.title}</a>
+            </h3>
             <span className="resume__muted">{e.tagline}</span>
           </div>
           <BulletList items={e.bullets} />
@@ -147,7 +152,9 @@ function BulletList({ items }: { items: string[] }) {
   return (
     <ul>
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item}>
+          <RichText text={item} />
+        </li>
       ))}
     </ul>
   );

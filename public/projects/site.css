@@ -179,10 +179,9 @@ body.cd-page {
 /* The ball after the name, as on the home page. */
 .cd-nav__brand::after {
   content: '';
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--ball-shine), var(--ball) 55%, var(--ball-shade));
+  width: 16px;
+  height: 16px;
+  background: url('/images/ball.svg') center / contain no-repeat;
 }
 .cd-nav__link {
   display: inline-flex;
@@ -240,11 +239,11 @@ body.cd-page {
 .cd-hero h1::after {
   content: '';
   display: block;
-  width: 96px;
-  height: 14px;
-  margin-top: 16px;
+  width: 108px;
+  height: 20px;
+  margin-top: 13px;
   background:
-    radial-gradient(circle at 89px 7px, var(--ball-shine) 0, var(--ball) 3.5px, var(--ball-shade) 6.5px, transparent 7px),
+    url('/images/ball.svg') right center / 20px 20px no-repeat,
     linear-gradient(var(--band-text), var(--band-text)) 0 50% / 82px 4px no-repeat;
   transform-origin: left center;
   animation: cd-trail 900ms var(--ease-ball) 300ms both;
@@ -408,9 +407,8 @@ body.cd-page {
 }
 .cd-metric dd {
   margin: 0;
-  font: 600 1.375rem/1.1 var(--font-mono);
+  font: 600 1.375rem/1.1 var(--font-sans);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
   color: var(--text);
   white-space: nowrap;
 }

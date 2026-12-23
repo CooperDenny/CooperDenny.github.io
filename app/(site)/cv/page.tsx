@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import {
   ResumeEducation,
   ResumeExperience,
@@ -12,26 +11,28 @@ import { siteConfig } from '@/config/site';
 import { education, experience, featuredProject, profile, projects, skills } from '@/content/profile';
 import { CV_HREF } from '@/content/sections';
 import { resumeProjects, resumeSkills } from '@/content/selectors';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: `CV — ${profile.name}, ${profile.role}`,
   description: `CV for ${profile.name}, ${profile.role} at ${profile.employer} in ${profile.location}.`,
-  alternates: { canonical: CV_HREF },
-};
+  path: CV_HREF,
+});
 
 // A print-optimised, single-column CV rendered from the same content as the home page.
-// "Save as PDF" uses the browser's print dialog; @media print in globals.css hides site chrome.
+// The downloadable PDF is this page, printed by scripts/build-cv-pdf.mjs (D34); @media print in
+// globals.css hides the site chrome.
 export default function ResumePage() {
   return (
     <div className="resume-page">
-      <ResumeToolbar />
+      <ResumeToolbar pdfHref={siteConfig.cvPdf} />
       <article className="resume">
         <ResumeHeader profile={profile} siteUrl={siteConfig.url} />
         <ResumeSummary text={profile.resumeSummary} />
-        <ResumeExperience jobs={experience} />
-        <ResumeProjects entries={resumeProjects(featuredProject, projects)} />
-        <ResumeEducation education={education} />
         <ResumeSkills groups={resumeSkills(skills)} />
+        <ResumeExperience jobs={experience} />
+        <ResumeProjects entries={resumeProjects(featuredProject, projects, siteConfig.url)} />
+        <ResumeEducation education={education} />
       </article>
     </div>
   );

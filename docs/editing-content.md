@@ -113,11 +113,13 @@ Put the file in `public/images/` as `logo-<name>.webp`, **at most 240px on the l
 
 ## Projects
 
-The home page has one **featured project** (the Brownlow model), one ruled row per **project** (`projects`), and a compact **Earlier work** list of title links (`earlierProjects`), all in [`content/profile.ts`](../content/profile.ts). Entries in both `projects` and `earlierProjects` have the same shape, so to demote or promote a project, move its entry from one list to the other ([why](decisions.md#d20-lower-signal-projects-are-listed-not-carded)).
+The home page has one **featured project** (the Brownlow model), one ruled row per **project** (`projects`; a project with a `shot` gets a full entry), and a compact **Earlier work** list of title links (`earlierProjects`), all in [`content/profile.ts`](../content/profile.ts). Entries in both `projects` and `earlierProjects` have the same shape, so to demote or promote a project, move its entry from one list to the other ([why](decisions.md#d20-lower-signal-projects-are-listed-not-carded)).
 
 ### Edit a project
 
 Each entry in `projects` has a `oneLiner` (the one sentence shown in its row), a `summary` (the longer version used on the CV) and a `stack`.
+
+In job `highlights` and `resumeBullets`, wrap the result to notice in `**double asterisks**`. At most one per bullet.
 
 Keep `oneLiner` to **one sentence**: the row is a teaser, and the project page has the detail ([why](decisions.md#d06-the-home-page-is-designed-against-drop-off)).
 
@@ -166,15 +168,21 @@ To put a project on the printed CV, add `onResume: true` to its card, and check 
 
 ### The featured project
 
-`featuredProject` is the Brownlow model, the one featured entry. Keep it as **one consolidated entry** linking to every season's write-up; don't add one per season. It shows the title, `oneLiner`, the tools, the links and a small results table of the metrics marked `onCard` (by `resultRows()`; today only the 56% 3-vote recall), with `resultsCaption` under it saying what the figures were scored on. The method lives on the write-ups; `summary` and `iteration` are used on the CV. Its `metrics` each have these fields:
+`featuredProject` is the Brownlow model. Keep it as **one consolidated entry** covering every season; don't add one per season. It shows the title, `oneLiner`, tools and links, with its `leaderboard` beside them ([why](decisions.md#d36-projects-show-their-evidence)):
 
 | Field | Used for |
 |---|---|
-| `value` | The figure in the results table's right column, e.g. `'r = 0.93'` |
-| `label` | The row's description in the results table: say plainly what was measured |
-| `short` | A 2–4 word name (React key; for tight spaces) |
-| `sentence` | The clause used on the CV, where the metrics are joined into one sentence |
-| `onCard` | Optional: shows the metric in the home-page results table; the others appear only on the CV |
+| `leaderboard.title` | The line above the season switch |
+| `leaderboard.initial` | The season shown first |
+| `leaderboard.seasons[].note` | What the model got right and wrong that season |
+| `leaderboard.seasons[].hitRate` | How often it found the best player, matching that season's write-up |
+| `leaderboard.seasons[].results` | From `content/brownlow-results.json`; never typed by hand |
+
+After re-knitting a Brownlow report, run `python3 scripts/extract-brownlow-results.py` to refresh the JSON (`--check` tells you if it's stale). `summary`, `iteration` and `metrics` are used on the CV, where each metric's `sentence` is joined into one line.
+
+### Show a project with a screenshot
+
+Give any entry in `projects` a `shot` (`src`, `width`, `height`, `alt`, `caption`) and it becomes a full entry with the image beside it. Use a self-hosted WebP about 1200px wide. `pageProject` also takes `moreLinks`, for example a link to the live site.
 
 **Never use game-level accuracy as a headline metric** for the Brownlow model. It sits at the all-zeros baseline ([decision D11](decisions.md#d11-brownlow-results-are-reported-without-headline-accuracy)).
 
@@ -237,16 +245,20 @@ The nav menu is generated from this list, in this order. Changing an `id` update
 
 `/cv/` is built from the same data as the home page, so there's nothing separate to update. It shows:
 
-- every job and role;
-- the featured project, plus any project card with `onResume: true`;
-- education;
-- every skill group except those with `onResume: false`.
+- every skill group except those with `onResume: false`;
+- every job and role, with its one-line `summary` and all its highlights;
+- the featured project, plus any project card with `onResume: true`, each linked to its write-up;
+- education.
 
-**It must print on at most two A4 pages** ([D22](decisions.md#d22-the-résumé-is-two-pages), [D27](decisions.md#d27-the-résumé-is-called-a-cv)). Page one should carry the summary, experience and the featured project; entries never split across the break. After adding content, open `/cv/`, choose **Save as PDF**, and check the page count and where the break falls. To check from the command line, use the Playwright snippet in [Development → Checking the CV](development.md#checking-the-cvs-page-count).
+**It must print on at most two A4 pages** ([D22](decisions.md#d22-the-résumé-is-two-pages), [D27](decisions.md#d27-the-résumé-is-called-a-cv)). Page one carries the summary, skills and experience, and page two the projects and education ([D34](decisions.md#d34-the-cv-is-a-real-pdf-skills-first)); entries never split across the break. `npm run build` prints the downloadable PDF and fails if it's too long. After adding content, open `out/cv/Cooper-Denny-CV.pdf` and check where the break falls ([how](development.md#checking-the-cvs-page-count)).
 
 ## The profile picture
 
-`profile.portrait` in [`content/profile.ts`](../content/profile.ts) is the round photo in the hero: `src` (`/images/hero-image.webp`, a 480px square WebP for desktop, shown at 220px), `srcSmall` (the 160px `/images/hero-avatar.webp`, shown at 72–88px on phones and also used on `/links/`), `width` and `height`. Each file is at most 2× the size it's shown at, per [D04](decisions.md#d04-images-are-plain-img-self-hosted-webp). To change the photo, export both square WebPs with EXIF stripped (480px under about 40 KB, 160px under about 8 KB) and update the fields. The face should sit near the centre, because the image is cropped to a circle. `profile.photo` (`hero-image.png`) is the separate copy used for link previews and JSON-LD.
+`profile.portrait` in [`content/profile.ts`](../content/profile.ts) is the round photo in the hero: `src` (`/images/hero-image.webp`, a 576px square WebP, shown at up to 288px), `srcSmall` (the 160px `/images/hero-avatar.webp`, for small, low-density screens and `/links/`), `width` and `height`. Each file is at most 2× the size it's shown at, per [D04](decisions.md#d04-images-are-plain-img-self-hosted-webp). To change the photo, export both square WebPs with EXIF stripped (576px under about 40 KB, 160px under about 8 KB) and update the fields. The face should sit near the centre, because the image is cropped to a circle. `profile.photo` (`hero-image.png`) is the separate copy used for JSON-LD and the link-preview card.
+
+## The link-preview card
+
+LinkedIn, Slack and messages show `public/images/share-card.png` (1200 × 630) when someone shares any page. After changing the photo, the design tokens, the favicon or `identity.json`, run `node scripts/build-share-assets.mjs` and commit the images. LinkedIn caches old previews: refresh them with its [Post Inspector](https://www.linkedin.com/post-inspector/).
 
 ## Site settings: URL, analytics, fonts
 
@@ -261,4 +273,4 @@ The page title and the search/share descriptions are in [`config/site.ts`](../co
 - [ ] `npm run dev` and look at what you changed, on a narrow window and a wide one.
 - [ ] If you changed project-page copy or a shared input (`content/*.json`, `config/site.json`, or `--band` in `tokens.css`): run `python3 scripts/build-project-pages.py`. When unsure, just run it; it only rewrites pages that changed.
 - [ ] If you added content that appears on the CV: it still prints on two pages at most, with no entry split across the break.
-- [ ] Run the four checks in [Development → Before you push](development.md#before-you-push).
+- [ ] Run the checks in [Development → Before you push](development.md#before-you-push).

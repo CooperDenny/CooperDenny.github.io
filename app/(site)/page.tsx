@@ -24,7 +24,7 @@ export default function Home() {
       <Projects featured={featuredProject} projects={projects} earlier={earlierProjects} />
       <Skills groups={skills} />
       <Education education={education} />
-      <Contact contact={profile.contact} />
+      <Contact name={profile.name} contact={profile.contact} />
     </>
   );
 }

@@ -124,12 +124,10 @@ h2 {
   color: var(--accent-ink);
 }
 
-/* Figures: dates and results set in tabular mono, the only place mono appears on the home page (D32). */
+/* Figures: dates and results in Barlow's tabular numerals, so they line up down the page (D38). */
 .figure {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
-  letter-spacing: -0.01em;
 }
 
 .btn {
@@ -210,12 +208,6 @@ h2 {
   color: var(--accent);
   font-weight: 600;
   font-size: 0.9375rem;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.text-link:hover {
-  text-decoration-thickness: 2px;
 }
 .text-link .icon {
   font-size: 0.8em;
@@ -223,6 +215,21 @@ h2 {
 }
 .text-link:hover .icon {
   transform: translateX(3px);
+}
+
+/* Project links: a second rule draws across on hover, echoing the line under the name (D38). It sits on
+   the text itself, so it follows a title that wraps. The thin rule is always there, so it reads as a link. */
+.drawn {
+  padding-bottom: 2px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--dur) var(--ease-out);
+}
+a:hover > .drawn {
+  background-size:
+    100% 2px,
+    100% 1px;
 }
 
 /* Bullets: a short ink rule, as a scorer would mark a line. */
@@ -244,6 +251,12 @@ h2 {
   width: 10px;
   height: 1.5px;
   background: var(--text-faint);
+}
+
+/* The result a skimming reader should catch. */
+.bullets strong {
+  font-weight: 600;
+  color: var(--text);
 }
 
 /* The plain tools line under a job or project (D32: no chips). */
@@ -300,10 +313,9 @@ h2 {
 /* The ball after the name. */
 .nav__brand::after {
   content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--ball-shine), var(--ball) 55%, var(--ball-shade));
+  width: 16px;
+  height: 16px;
+  background: url('/images/ball.svg') center / contain no-repeat;
 }
 .nav__actions {
   display: flex;
@@ -395,8 +407,8 @@ h2 {
 
 /* ---------- Hero ----------
    Plain paper in the band's tokens, closed by a double ink rule like the head of a scorebook page
-   (D32). Compact by design (D29): the profile picture sits beside the role line on phones and beside
-   the copy on desktop, and the name is one line, so the hero ends well inside the first screen (D06). */
+   (D32). The name is stacked and set as large as the column allows, with the round profile picture beside
+   it (D37). On a phone the hero, buttons included, still ends well inside the first screen (D06). */
 
 .hero {
   background: var(--band);
@@ -409,10 +421,10 @@ h2 {
   padding: 20px 0 24px;
   border-bottom: 3px double var(--rule-heavy);
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    'photo role'
-    'name name'
+    'role photo'
+    'name photo'
     'head head'
     'pitch pitch'
     'ctas ctas';
@@ -423,8 +435,8 @@ h2 {
 /* The profile picture: a round crop with a thin ink ring. */
 .hero__photo {
   grid-area: photo;
-  width: 72px;
-  height: 72px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
   object-fit: cover;
   background: var(--band);
@@ -448,14 +460,14 @@ h2 {
 
 .hero__name {
   grid-area: name;
-  margin-top: 16px;
-  font-size: clamp(1.875rem, 9.4vw, 2.75rem); /* one line, ball included, from 320px */
-  line-height: 0.9;
+  margin-top: 14px;
+  font-size: clamp(3.25rem, 17.5vw, 5rem); /* two lines beside the photo, from 320px */
+  line-height: 0.86;
   font-weight: 900;
   white-space: nowrap;
 }
 .hero__name-line {
-  display: inline-block;
+  display: block;
   animation: rise 620ms var(--ease-out) both;
 }
 .hero__name-line + .hero__name-line {
@@ -486,10 +498,10 @@ h2 {
   position: absolute;
   left: calc(100% + 5px);
   top: 50%;
-  width: 18px;
-  height: 18px;
-  margin-top: -9px;
-  filter: drop-shadow(0 2px 3px rgba(15, 31, 23, 0.3));
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  filter: drop-shadow(0 2px 3px rgba(26, 23, 24, 0.3));
   animation: roll 900ms var(--ease-ball) 380ms both;
 }
 /* Motion only, never opacity: if animations stall (a background tab), the text is still there.
@@ -522,7 +534,7 @@ h2 {
 .hero__headline {
   grid-area: head;
   max-width: 40ch;
-  margin-top: 16px;
+  margin-top: 26px;
   font-size: 1.125rem;
   line-height: 1.35;
   font-weight: 600;
@@ -565,25 +577,26 @@ h2 {
     column-gap: 18px;
   }
   .hero__photo {
-    width: 88px;
-    height: 88px;
+    width: 176px;
+    height: 176px;
   }
   .hero__role {
     font-size: 1.0625rem;
   }
   .hero__name {
-    font-size: 4.25rem;
+    font-size: 7rem;
   }
   .delivery {
-    height: 5px;
+    height: 6px;
   }
   .delivery__ball {
-    width: 24px;
-    height: 24px;
-    margin-top: -12px;
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
     left: calc(100% + 8px);
   }
   .hero__headline {
+    margin-top: 36px;
     font-size: 1.25rem;
   }
   .hero__pitch {
@@ -614,24 +627,29 @@ h2 {
   }
   .hero__photo {
     align-self: center;
-    width: 220px;
-    height: 220px;
+    width: 288px;
+    height: 288px;
     border-width: 6px;
     box-shadow: 0 0 0 2px var(--band-text);
   }
   .hero__name {
-    margin-top: 14px;
-    font-size: 5.5rem;
+    margin-top: 18px;
+    font-size: 10rem;
+    line-height: 0.84;
+  }
+  .delivery {
+    height: 9px;
+    bottom: -0.09em;
   }
   .delivery__ball {
-    width: 30px;
-    height: 30px;
-    margin-top: -15px;
-    left: calc(100% + 10px);
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    left: calc(100% + 16px);
   }
   .hero__headline {
-    margin-top: 18px;
-    font-size: 1.375rem;
+    margin-top: 40px;
+    font-size: 1.5rem;
     line-height: 1.3;
   }
   .hero__actions {
@@ -645,6 +663,10 @@ h2 {
 
 .section {
   padding-top: var(--section-y);
+}
+/* The hero's double rule already closes it, so the first section sits closer. */
+.hero + .section {
+  padding-top: calc(var(--section-y) / 2);
 }
 .section:last-child {
   padding-bottom: var(--section-y);
@@ -676,7 +698,7 @@ h2 {
   align-items: baseline;
   gap: 2px 12px;
   margin-bottom: 10px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--text-muted);
 }
 .ledger h3 {
@@ -746,7 +768,6 @@ h2 {
   color: var(--text-muted);
 }
 .job__promo .figure {
-  font-size: 0.8125rem;
   white-space: nowrap;
 }
 .job__summary {
@@ -769,7 +790,7 @@ h2 {
 
 /* ---------- Projects ---------- */
 
-/* The featured project: the only entry with its own treatment, a claim beside a results table. */
+/* A featured project: the claim on the left, the evidence for it on the right (D36). */
 .featured {
   padding: 24px 0 28px;
   border-bottom: 1px solid var(--rule);
@@ -795,42 +816,219 @@ h2 {
   margin-top: 6px;
 }
 
-.results {
-  width: 100%;
-  margin-top: 20px;
-  border-collapse: collapse;
-  border-top: 2px solid var(--rule-heavy);
+/* The evidence column: a leaderboard or a screenshot. */
+.featured__evidence {
+  margin-top: 24px;
+  min-width: 0;
+}
+
+/* Season switch: hidden radios drive the tabs and panels, so it works without JavaScript. */
+.seasons {
+  position: relative;
+  min-width: 0;
+  border: 0;
+}
+.seasons__title {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.seasons__radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.seasons__tabs {
+  display: flex;
+  gap: 24px;
   border-bottom: 2px solid var(--rule-heavy);
 }
-.results th,
-.results td {
-  padding: 12px 0;
-  vertical-align: baseline;
-}
-.results tr + tr > * {
-  border-top: 1px solid var(--rule);
-}
-.results th {
-  padding-right: 16px;
-  text-align: left;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.4;
+.seasons__tabs label {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border-bottom: 4px solid transparent;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
+  cursor: pointer;
 }
-.results td {
+.seasons__tabs label:hover {
+  color: var(--text);
+  border-bottom-color: var(--rule);
+}
+/* Every season sits in the same grid cell and only the chosen one is visible. The hidden ones keep
+   their dots moving too, so a season's dots arrive from where the last season's were (D38). */
+.seasons__panels {
+  display: grid;
+  overflow-x: clip; /* the marks below are full-width boxes, shifted right */
+}
+.season {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+}
+.seasons__radio:nth-of-type(1):checked ~ .seasons__panels .season:nth-child(1),
+.seasons__radio:nth-of-type(2):checked ~ .seasons__panels .season:nth-child(2),
+.seasons__radio:nth-of-type(3):checked ~ .seasons__panels .season:nth-child(3) {
+  visibility: visible;
+}
+.seasons__radio:nth-of-type(1):checked ~ .seasons__panels .gap {
+  --model: var(--model-1);
+  --actual: var(--actual-1);
+  --from: var(--from-1);
+  --length: var(--length-1);
+}
+.seasons__radio:nth-of-type(2):checked ~ .seasons__panels .gap {
+  --model: var(--model-2);
+  --actual: var(--actual-2);
+  --from: var(--from-2);
+  --length: var(--length-2);
+}
+.seasons__radio:nth-of-type(3):checked ~ .seasons__panels .gap {
+  --model: var(--model-3);
+  --actual: var(--actual-3);
+  --from: var(--from-3);
+  --length: var(--length-3);
+}
+.seasons__radio:nth-of-type(1):checked ~ .seasons__tabs label:nth-child(1),
+.seasons__radio:nth-of-type(2):checked ~ .seasons__tabs label:nth-child(2),
+.seasons__radio:nth-of-type(3):checked ~ .seasons__tabs label:nth-child(3) {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+.seasons__radio:nth-of-type(1):focus-visible ~ .seasons__tabs label:nth-child(1),
+.seasons__radio:nth-of-type(2):focus-visible ~ .seasons__tabs label:nth-child(2),
+.seasons__radio:nth-of-type(3):focus-visible ~ .seasons__tabs label:nth-child(3) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.board {
+  width: 100%;
+  border-collapse: collapse;
+  border-bottom: 2px solid var(--rule-heavy);
+}
+.board th,
+.board td {
+  padding: 7px 0 7px 8px;
   text-align: right;
   white-space: nowrap;
-  font-size: 1.375rem;
+}
+.board th:first-child {
+  width: 100%;
+  padding-left: 0;
+  text-align: left;
+}
+.board thead th {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.board tbody tr {
+  border-top: 1px solid var(--rule);
+}
+.board tbody th {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.board__name {
+  display: block;
+  white-space: normal; /* long names wrap on the narrowest phones */
+}
+.board td {
+  font-size: 0.9375rem;
+  line-height: 1.3; /* as the names, so the row lines up */
+  color: var(--text-muted);
+}
+.board .board__actual {
   font-weight: 600;
   color: var(--text);
 }
-.results caption {
+.board caption {
   caption-side: bottom;
-  padding-top: 10px;
+  padding-top: 12px;
   text-align: left;
-  font-size: 0.875rem;
-  color: var(--text-faint);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.board caption strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Model: a hollow ring. Actual: solid navy. Shape as well as colour tells them apart. */
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+.dot--model {
+  background: var(--bg);
+}
+.dot--actual {
+  background: var(--accent);
+}
+.gap {
+  position: relative;
+  display: block;
+  height: 12px;
+  margin: 4px 6px 0 0;
+}
+.gap::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule);
+}
+/* Each mark is as wide as the line, so translateX(n%) puts it n% of the way along. */
+.gap__join,
+.gap__mark {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  transition: transform 520ms var(--ease-ball);
+}
+.gap__join {
+  top: 50%;
+  height: 3px;
+  margin-top: -1px;
+  background: var(--accent);
+  transform: translateX(var(--from)) scaleX(var(--length));
+  transform-origin: left center;
+}
+.gap__mark {
+  top: 1px;
+  height: 10px;
+}
+.gap__mark--model {
+  transform: translateX(var(--model));
+}
+.gap__mark--actual {
+  transform: translateX(var(--actual));
+}
+.gap .dot {
+  position: absolute;
+  left: -5px;
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+.shot figcaption {
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
 }
 
 /* A project row. The title link is stretched over the whole row. */
@@ -842,6 +1040,9 @@ h2 {
 }
 .project__link {
   display: inline;
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size var(--dur) var(--ease-out);
 }
 .project__link .icon {
   display: inline-block;
@@ -857,9 +1058,7 @@ h2 {
   inset: 0;
 }
 .project:hover .project__link {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  background-size: 100% 2px;
 }
 .project:hover .project__link .icon {
   transform: translateX(3px);
@@ -894,18 +1093,12 @@ h2 {
   border-bottom: 1px solid var(--rule);
 }
 .more-projects__link {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block; /* not flex: the drawn line needs its text inline to follow a wrap */
   min-height: var(--tap);
+  padding-block: 9px;
   margin: -6px 0;
   color: var(--accent);
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.more-projects__link:hover {
-  text-decoration-thickness: 2px;
 }
 .more-projects__desc {
   display: block;
@@ -917,20 +1110,37 @@ h2 {
   .featured h3 {
     font-size: 2.125rem;
   }
+  .board th,
+  .board td {
+    padding: 9px 0 9px 12px;
+  }
+  .board tbody th {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .board__name {
+    flex: none;
+    width: 10.5rem;
+  }
+  .gap {
+    flex: 1;
+    margin-top: 0;
+  }
 }
 @media (min-width: 861px) {
   .featured {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    column-gap: 56px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    column-gap: 64px;
     align-items: start;
-    padding: 32px 0 36px;
+    padding: 36px 0 44px;
   }
   .featured h3 {
     font-size: 2.5rem;
   }
-  .results {
-    margin-top: 6px;
+  .featured__evidence {
+    margin-top: 4px;
   }
   .project__summary {
     margin-top: 0;
@@ -944,10 +1154,15 @@ h2 {
   .more-projects__link {
     margin: 0;
     min-height: 0;
+    padding-block: 0;
   }
 }
 
 /* ---------- Skills ---------- */
+
+.section__header + dl.ledger {
+  margin-top: 10px;
+}
 
 .skills__row {
   padding: 14px 0;
@@ -968,7 +1183,40 @@ h2 {
   }
 }
 
-/* ---------- Contact ---------- */
+/* ---------- Contact ----------
+   The page closes on the accent (D38): one solid navy block, Contact and footer together, ending on the name.
+   The page tokens are remapped here, so buttons, rules and links inside need no variants. */
+
+.contact,
+.footer {
+  --text: var(--close-text);
+  --text-muted: var(--close-muted);
+  --text-faint: var(--close-muted);
+  --accent: var(--close-text);
+  --accent-ink: var(--close);
+  --accent-strong: var(--close-muted);
+  --rule: var(--close-line);
+  --control-line: var(--close-control);
+  --hover-tint: rgba(252, 251, 250, 0.1);
+  --focus: var(--close-text);
+  background: var(--close);
+  color: var(--text);
+}
+.section.contact {
+  margin-top: var(--section-y);
+  padding-block: calc(var(--section-y) * 0.75) 8px;
+}
+/* The edge of the navy opens the section; it needs no ink rule. */
+.contact .section__header {
+  padding-top: 0;
+  border-top: 0;
+}
+.contact__name {
+  margin-top: calc(var(--section-y) * 0.75);
+  font: 900 clamp(2.75rem, 15.9vw, 11.9rem) / 0.8 var(--font-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 
 .contact__grid {
   display: grid;
@@ -1120,13 +1368,27 @@ h2 {
   }
 }
 
+/* ---------- 404 ---------- */
+
+.not-found {
+  padding-block: var(--section-y);
+}
+.not-found h1 {
+  padding-top: 14px;
+  border-top: 2px solid var(--rule-heavy);
+  font-size: clamp(2.5rem, 11vw, 4.25rem);
+}
+.not-found p {
+  max-width: 60ch;
+  margin: 16px 0 24px;
+  color: var(--text-muted);
+}
+
 /* ---------- Footer ---------- */
 
 .footer {
-  border-top: 1px solid var(--border);
-  padding: 24px 0;
-  /* Leave room for the sticky mobile action bar + iOS home indicator. */
-  padding-bottom: calc(24px + 72px + env(safe-area-inset-bottom));
+  /* The sticky phone bar is always hidden down here, so only the iOS home indicator needs room. */
+  padding: 24px 0 calc(24px + env(safe-area-inset-bottom));
   color: var(--text-faint);
   font-size: 0.875rem;
 }
@@ -1136,12 +1398,6 @@ h2 {
   gap: 4px 12px;
   flex-wrap: wrap;
 }
-@media (min-width: 861px) {
-  .footer {
-    padding-bottom: 24px;
-  }
-}
-
 /* ---------- Sticky mobile action bar ---------- */
 
 .mobile-cta {
@@ -1237,11 +1493,11 @@ h2 {
   margin-top: 20px;
 }
 .resume h2 {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
   line-height: 1.35;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   color: var(--accent);
   padding-bottom: 6px;
   margin-bottom: 10px;
@@ -1253,6 +1509,19 @@ h2 {
 }
 .resume__summary {
   color: var(--text);
+}
+.resume__context {
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+.resume h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+.resume h3 a:hover {
+  text-decoration-color: currentColor;
 }
 .resume__item {
   margin-bottom: 14px;
@@ -1278,6 +1547,9 @@ h2 {
 .resume li {
   margin-top: 2px;
   color: var(--text);
+}
+.resume li strong {
+  font-weight: 600;
 }
 .resume li::marker {
   color: var(--accent);

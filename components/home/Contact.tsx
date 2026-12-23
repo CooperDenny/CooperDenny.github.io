@@ -6,8 +6,11 @@ import { CV_HREF, SECTIONS } from '@/content/sections';
 import { contactChannel, contactChannels } from '@/content/selectors';
 import type { ContactChannel, ContactLinks } from '@/content/types';
 
-/** Closing call to action (LinkedIn first, D30) plus the professional contact channels as ruled rows. */
-export default function Contact({ contact }: { contact: ContactLinks }) {
+/**
+ * Closing call to action (LinkedIn first, D30) plus the professional contact channels as ruled rows.
+ * On solid navy, signed off with the name (decorative: the footer under it says it again) (D38).
+ */
+export default function Contact({ name, contact }: { name: string; contact: ContactLinks }) {
   const linkedin = contactChannel(contact, 'linkedin');
   return (
     <Section section={SECTIONS.contact} className="contact">
@@ -22,6 +25,9 @@ export default function Contact({ contact }: { contact: ContactLinks }) {
         </div>
         <ChannelList channels={contactChannels(contact)} />
       </div>
+      <p className="contact__name" aria-hidden="true">
+        {name}
+      </p>
     </Section>
   );
 }

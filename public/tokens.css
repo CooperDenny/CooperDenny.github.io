@@ -8,9 +8,8 @@
      - public/projects/report.css (knitr report overrides)
 
    One theme: "Test match day", light. There is no dark mode or theme switch (decision D26).
-   The home page is drawn as a scorebook (D32): flannel-white paper, turf ink, ruled lines and
-   tabular figures, a navy cap for the accent, and the leather-red ball as the only red on the
-   site. Change a value here and every page follows.
+   The home page is drawn as a scorebook (D32): warm white paper, black ink, ruled lines and
+   tabular figures, and navy as the one colour, ball included. Change a value here and every page follows.
 
    Every text colour meets WCAG AA (≥ 4.5:1) against every background it sits on —
    re-check contrast if you change a colour (table: docs/design-system.md#contrast).
@@ -21,55 +20,62 @@
 :root {
   color-scheme: light;
 
-  /* Surfaces: a cool flannel white, never cream */
-  --bg: #fbfcfa;
-  --bg-alt: #f1f4ef;
+  /* Surfaces: a barely warm white, never cream */
+  --bg: #fcfbfa;
+  --bg-alt: #f4f2f1;
   --surface: #ffffff;
-  --surface-2: #eaefe7;
-  --border: #dbe2d8; /* decorative only */
-  --border-strong: #c3cdc0; /* decorative only */
-  --control-line: #7a877c; /* ghost-button and input edges: 3:1+ on every surface */
+  --surface-2: #eeebea;
+  --border: #e2dedd; /* decorative only */
+  --border-strong: #cdc8c7; /* decorative only */
+  --control-line: #86807f; /* ghost-button and input edges: 3:1+ on every surface */
 
-  /* Text: turf ink */
-  --text: #0f1f17;
-  --text-muted: #3d4d43;
-  --text-faint: #5b6a60;
+  /* Text: ink, a neutral near-black */
+  --text: #1a1718;
+  --text-muted: #4a4546;
+  --text-faint: #676162;
 
-  /* Accent: navy. One navy thing leads each view. */
+  /* Accent: navy. With ink and paper it is the only colour on the site (D40). */
   --accent: #16305c;
   --accent-strong: #24467f;
   --accent-ink: #ffffff;
   --accent-soft: rgba(22, 48, 92, 0.08);
-  --focus: #0f1f17;
+  --focus: #1a1718;
 
-  /* The ball: leather red, only ever the cricket ball and the footy */
-  --ball: #b3122b;
-  --ball-shine: #e0566a;
-  --ball-shade: #5e0914;
-  --ball-seam: #fff3e0; /* the stitched seam on the ball; decorative only */
+  /* The ball: the accent, with its highlight and shadow */
+  --ball: var(--accent);
+  --ball-shine: #5f82bf;
+  --ball-shade: #081228;
+  --ball-seam: #f4f1ea; /* the stitched seam on the ball; decorative only */
 
   /* The band (nav and hero): the same white as the page, so the hero runs into the content.
      In the nav and hero, use these, never --accent directly. */
-  --band: #fbfcfa;
-  --band-text: #0f1f17;
-  --band-muted: #3d4d43;
-  --band-accent: #16305c;
+  --band: #fcfbfa;
+  --band-text: #1a1718;
+  --band-muted: #4a4546;
+  --band-accent: var(--accent);
   --band-accent-ink: #ffffff;
-  --band-line: rgba(15, 31, 23, 0.12);
+  --band-line: rgba(26, 23, 24, 0.12);
 
   /* Scorebook rules (D32): structure comes from ruled lines, not boxes. */
-  --rule: #c3cdc0; /* hairline between rows; decorative only */
-  --rule-heavy: #0f1f17; /* the ink rule that opens each section and closes the hero */
-  --hover-tint: rgba(15, 31, 23, 0.05);
+  --rule: #cdc8c7; /* hairline between rows; decorative only */
+  --rule-heavy: #1a1718; /* the ink rule that opens each section and closes the hero */
+  --hover-tint: rgba(26, 23, 24, 0.05);
 
+
+  /* The close: the accent as a background, for the end of the page (Contact and footer, D38). */
+  --close: var(--accent);
+  --close-text: #fcfbfa;
+  --close-muted: #d3dcec;
+  --close-line: rgba(252, 251, 250, 0.24);
+  --close-control: #93a7cb; /* ghost-button edges on the close: 3:1+ */
 
   /* Code */
-  --code-bg: #f4f6f2;
+  --code-bg: #f6f4f3;
 
-  --shadow: 0 1px 2px rgba(15, 31, 23, 0.06), 0 10px 28px rgba(15, 31, 23, 0.08);
+  --shadow: 0 1px 2px rgba(26, 23, 24, 0.06), 0 10px 28px rgba(26, 23, 24, 0.08);
   --shadow-glow: 0 0 0 1px rgba(22, 48, 92, 0.3), 0 12px 32px rgba(22, 48, 92, 0.16);
 
-  /* Type: PlayHQ's Barlow for text, Barlow Condensed for display, IBM Plex Mono for data */
+  /* Type: PlayHQ's Barlow for text, Barlow Condensed for display, IBM Plex Mono for code only */
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --font-sans: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
