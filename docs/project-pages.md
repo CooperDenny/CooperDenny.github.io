@@ -1,6 +1,6 @@
 # Project pages
 
-The eight write-ups under `/projects/<slug>/` are static HTML files produced by a Python generator, [`scripts/project_pages/`](../scripts/project_pages/). This doc covers using it, the R Markdown workflow, how it works, and how to extend it.
+The nine write-ups under `/projects/<slug>/` are static HTML files produced by a Python generator, [`scripts/project_pages/`](../scripts/project_pages/). This doc covers using it, the R Markdown workflow, how it works, and how to extend it.
 
 ## Contents
 
@@ -43,7 +43,7 @@ python3 scripts/build-project-pages.py --check   # change nothing; exit 1 if any
 
 | | Hand pages | Report pages |
 |---|---|---|
-| Pages | `eildon-park-cricket-club`, `cricket-stats-hub`, `melbourne-pedestrian-counting`, `victorian-property-prices-dashboard` | `afl-brownlow-2025`, `afl-brownlow-2024`, `afl-brownlow-2023`, `h2h-arbitrage-finder` |
+| Pages | `eildon-park-cricket-club`, `cricket-stats-hub`, `melbourne-pedestrian-counting`, `victorian-property-prices-dashboard` | `afl-brownlow-2026`, `afl-brownlow-2025`, `afl-brownlow-2024`, `afl-brownlow-2023`, `h2h-arbitrage-finder` |
 | Source | Copy in `HAND_PAGES` | R Markdown knitted to HTML (~2 MB, with jQuery, Bootstrap 3 and DataTables embedded) |
 | The generator… | writes the whole page | wraps the existing knitr HTML in the shared chrome; **the report body is never modified** |
 | Class | `HandPage` | `ReportPage` |
@@ -67,6 +67,16 @@ The reports stay as knitr output instead of being rewritten as React, because th
 3. Review the "At a glance" panel against the new results. For the arbitrage finder, the metrics and snapshot date are recomputed from the report's data automatically. For the Brownlow pages, the numbers are hand-written in `content.py`; update them if the model changed.
 
 A freshly knitted report and an already-enhanced one produce **byte-identical** output, so this is always safe.
+
+### Update the 2026 board or the coaches’-votes comparison
+
+Both are made in the [AFLBrownlowPredictor](https://github.com/CooperDenny/AFLBrownlowPredictor) repository. From a clone of it beside this one:
+
+```bash
+python3 scripts/copy-brownlow-board.py ../AFLBrownlowPredictor
+cp ../AFLBrownlowPredictor/analysis/results.json content/brownlow-analysis.json
+python3 scripts/build-project-pages.py
+```
 
 ### Add a page
 
@@ -198,7 +208,7 @@ The nav and header use the same paper band as the home page ([Design system → 
 
 **Computed facts.** `ArbitrageFacts` (a `ReportExtension`) reads the report's embedded DataTables JSON, groups outcomes into markets, and computes: markets scanned, sports covered, arbitrages found (combined book under 100%), best guaranteed return and the largest odds used. It also takes the snapshot date from knitr's "Updated as of" bullet, or on later runs from a `<!-- cd:snapshot YYYY-MM-DD -->` marker it leaves in the header. It also adds the calculator.
 
-**All three seasons.** `BrownlowSeasons` (in `brownlow.py`) reads the season table from all three Brownlow reports and adds the same scorecard and player lookup to each. It also gives each report's plot its alt text (`DescribePlot`). `public/projects/widgets.js` runs the lookup and the calculator ([D48](decisions.md#d48-the-write-ups-have-something-to-try)).
+**All four seasons.** `BrownlowSeasons` (in `brownlow.py`) reads the season table from all four Brownlow reports and adds the same scorecard and player lookup to each. It also gives each report's plot its alt text (`DescribePlot`). The coaches’-votes and medal-chance rows come from `content/brownlow-analysis.json`, a copy of `analysis/results.json` in AFLBrownlowPredictor ([D50](decisions.md#d50-the-2026-season-a-baseline-and-the-board)). `public/projects/widgets.js` runs the lookup and the calculator ([D48](decisions.md#d48-the-write-ups-have-something-to-try)).
 
 ---
 
@@ -227,7 +237,7 @@ flowchart TD
 | `render.py` | `Renderer`: pure functions from copy to HTML fragments (head meta, fonts, analytics, nav, hero, summary, next-project row) |
 | `transforms.py` | `Transform` ABC, `Pipeline`, `MarkedBlock`/`UpsertBlock`, and the single-purpose HTML edits |
 | `extensions.py` | `ReportExtension` hook (`enrich`, `transforms`), DataTables reader, `ArbitrageFacts` |
-| `brownlow.py` | `BrownlowSeasons`: the scorecard and player lookup shared by the three Brownlow pages |
+| `brownlow.py` | `BrownlowSeasons`: the scorecard and player lookup shared by the four Brownlow pages |
 | `model.py` | Immutable `PageCopy`, `Glance`, `Action`, `Metric`, `TocItem`, `BarChart`, `Gallery`, `Shot`; `PageCopy.from_dict` |
 | `images.py` | `webp_size()`: a WebP's pixel size from its header, for gallery `width`/`height` and the thumbnail width check |
 | `content.py` | The copy. Data only. |

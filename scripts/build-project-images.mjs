@@ -122,7 +122,7 @@ const statsHub = sheet(
 
 const images = { brownlow: await leaderboard(2024), arbitrage, 'cricket-stats-hub': statsHub };
 
-// Link previews. Pictures come from public/images/projects/, except two seasons only the cards need.
+// Link previews. Pictures come from public/images/projects/, except three seasons only the cards need.
 const CARD = { width: 1200, height: 630 };
 const PICTURES = {
   'afl-brownlow-2024': 'brownlow',
@@ -132,7 +132,11 @@ const PICTURES = {
   'melbourne-pedestrian-counting': 'pedestrians',
   'victorian-property-prices-dashboard': 'property',
 };
-const extra = { 'afl-brownlow-2025': await leaderboard(2025), 'afl-brownlow-2023': await leaderboard(2023) };
+const extra = {
+  'afl-brownlow-2026': await leaderboard(2026),
+  'afl-brownlow-2025': await leaderboard(2025),
+  'afl-brownlow-2023': await leaderboard(2023),
+};
 const undrawn = pages.filter(({ slug }) => !PICTURES[slug] && !extra[slug]);
 if (undrawn.length) throw new Error(`No picture for ${undrawn.map((p) => p.slug).join(', ')}: add it to PICTURES`);
 

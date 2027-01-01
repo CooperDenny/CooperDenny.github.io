@@ -91,7 +91,7 @@ A file-by-file map is in [docs/architecture.md](docs/architecture.md#directory-m
 
 | Project | Tools | Write-up |
 |---|---|---|
-| AFL Brownlow Medal prediction model ([code](https://github.com/CooperDenny/AFLBrownlowPredictor)) | R, ordinal regression | [2024](https://cooperdenny.github.io/projects/afl-brownlow-2024/) · [2023](https://cooperdenny.github.io/projects/afl-brownlow-2023/) |
+| AFL Brownlow Medal prediction model ([code](https://github.com/CooperDenny/AFLBrownlowPredictor)) | R, ordinal regression | [2026](https://cooperdenny.github.io/projects/afl-brownlow-2026/) · [2025](https://cooperdenny.github.io/projects/afl-brownlow-2025/) · [2024](https://cooperdenny.github.io/projects/afl-brownlow-2024/) · [2023](https://cooperdenny.github.io/projects/afl-brownlow-2023/) |
 | Australian betting arbitrage finder | R, REST API | [Write-up](https://cooperdenny.github.io/projects/h2h-arbitrage-finder/) |
 | Cricket club records & stats platform | Data modelling, Claude Code | [Write-up](https://cooperdenny.github.io/projects/eildon-park-cricket-club/) |
 | Melbourne pedestrian traffic dashboard | Python, Power BI | [Write-up](https://cooperdenny.github.io/projects/melbourne-pedestrian-counting/) |

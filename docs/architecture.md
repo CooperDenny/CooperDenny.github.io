@@ -34,7 +34,7 @@ flowchart LR
 ```
 
 - **The Next.js app** renders the home page (`/`), the CV (`/cv/`) and the unlisted link-in-bio page (`/links/`) from `content/profile.ts`, then exports everything to static HTML in `out/`.
-- **The Python generator** produces the eight project pages under `public/projects/`. Four are generated in full; four are R Markdown (knitr) reports that it enhances in place. Next copies `public/` into `out/` unchanged.
+- **The Python generator** produces the nine project pages under `public/projects/`. Four are generated in full; five are R Markdown (knitr) reports that it enhances in place. Next copies `public/` into `out/` unchanged.
 - **The shared files** (tokens and JSON) are why both kinds of page have the same look, nav and facts, with nothing defined twice.
 
 There is no server, database or runtime API: every page is static HTML ([decision D01](decisions.md#d01-static-export-to-github-pages)).
@@ -178,8 +178,8 @@ The site is server-rendered HTML; JavaScript only adds behaviour.
 | `Navbar` (`'use client'`) | Home, CV | Mobile menu open/close (and Escape key); border once scrolled |
 | `MobileCta` (`'use client'`) | Home, CV | Shows the sticky CV/LinkedIn bar between the hero and Contact on phones |
 | Google Analytics | Every page | Page-view analytics |
-| `public/projects/widgets.js` | The four report pages | Brownlow player lookup, arbitrage calculator, keyboard access to scrolling tables |
-| knitr's bundled jQuery/DataTables | The four report pages | Interactive tables |
+| `public/projects/widgets.js` | The five report pages | Brownlow player lookup, arbitrage calculator, keyboard access to scrolling tables |
+| knitr's bundled jQuery/DataTables | The five report pages | Interactive tables |
 
 Nothing hides content until JavaScript runs ([decision D08](decisions.md#d08-no-scroll-triggered-reveal-animations)). With JavaScript off, every page still shows everything; the hero has no JavaScript at all.
 

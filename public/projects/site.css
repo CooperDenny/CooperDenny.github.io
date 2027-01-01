@@ -531,6 +531,28 @@ body.cd-page {
   font-weight: 400;
   color: var(--text-muted);
 }
+/* Four seasons are too many columns for a phone: each row's label takes its own line, above its values. */
+@media (max-width: 599.98px) {
+  .cd-grid--seasons,
+  .cd-grid--seasons thead,
+  .cd-grid--seasons tbody {
+    display: block;
+  }
+  .cd-grid--seasons tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cd-grid--seasons th,
+  .cd-grid--seasons td {
+    padding: 2px 8px 2px 0;
+    border: 0;
+  }
+  .cd-grid--seasons tr > :first-child {
+    grid-column: 1 / -1;
+  }
+}
 .cd-form {
   display: grid;
   gap: 12px;

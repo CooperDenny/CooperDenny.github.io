@@ -11,9 +11,10 @@
   }
 
   function row(tag, label, cells, scope) {
-    var tr = el('tr');
-    tr.appendChild(el('th', label, { scope: scope }));
-    cells.forEach(function (c) { tr.appendChild(el(tag, c, tag === 'th' ? { scope: 'col' } : {})); });
+    // Roles are spelled out because the season tables change display on phones, which can drop the built-in ones.
+    var tr = el('tr', null, { role: 'row' });
+    tr.appendChild(el('th', label, { scope: scope, role: scope === 'col' ? 'columnheader' : 'rowheader' }));
+    cells.forEach(function (c) { tr.appendChild(el(tag, c, tag === 'th' ? { scope: 'col', role: 'columnheader' } : { role: 'cell' })); });
     return tr;
   }
 
@@ -34,9 +35,9 @@
     var input = lookup.elements.player;
 
     var draw = function (name) {
-      var table = el('table', null, { class: 'cd-grid' });
-      var head = el('thead');
-      var body = el('tbody');
+      var table = el('table', null, { class: 'cd-grid cd-grid--seasons', role: 'table' });
+      var head = el('thead', null, { role: 'rowgroup' });
+      var body = el('tbody', null, { role: 'rowgroup' });
       var cell = function (i) { return years.map(function (y) { return votes[y][name] ? votes[y][name][i] : '–'; }); };
       head.appendChild(row('th', name, years, 'col'));
       body.appendChild(row('td', 'Predicted', cell(0), 'row'));

@@ -381,3 +381,10 @@ body.cd-report {
   text-decoration: underline !important;
   text-underline-offset: 3px;
 }
+
+/* A formula wider than a phone scrolls in its own box. */
+.cd-report .math.display {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

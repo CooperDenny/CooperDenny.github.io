@@ -609,13 +609,52 @@ BROWNLOW_NOTE = (
 )
 
 REPORT_PAGES: dict[str, dict] = {
+    "afl-brownlow-2026": {
+        "description": "Year four of Cooper Denny’s AFL Brownlow Medal model: it picked Nick Daicos before the 2026 count and came within three votes of his record 47, in the first season umpires saw player statistics before voting.",
+        "lede": "The fourth season of my Brownlow model. Before the count, it had <strong>Nick Daicos winning on 50 votes. He won with a record 47.</strong> It was the model’s best season, and the first in which umpires saw player statistics before voting.",
+        "meta": "Trained on 2015–2025 · Predictions made August 2026 · Written in R",
+        "stack": ["R", "ordinal (CLM)", "tidyverse", "caret", "DT"],
+        "actions": [
+            {"label": "Explore every predicted vote", "href": "/projects/afl-brownlow-2026/board/", "icon": "arrowRight"},
+            {"label": "Code and data on GitHub", "href": "https://github.com/CooperDenny/AFLBrownlowPredictor/tree/main/2026", "icon": "external"},
+            {"label": "See the 2025 model", "href": "/projects/afl-brownlow-2025/", "icon": "arrowRight"},
+        ],
+        "glance": {
+            "question": "Can the same model call a count that hasn’t happened yet, and is it any better than copying the coaches’ votes?",
+            "did": [
+                "Retrained the same ordinal logistic regression on 2015–2025 and published a prediction for all 207 home-and-away games in August, weeks before the count.",
+                "Scored it against the umpires’ votes once they were on AFL Tables, without changing the model.",
+                "Tested it against a simple rule, giving 3-2-1 to the players with the most coaches’ votes, on every season since 2018.",
+            ],
+            "outcome": "The model beat the coaches’ votes in all nine seasons. But 2026’s jump isn’t all its own: the coaches’ votes also had their best year, which suggests that umpires with a stats sheet vote more like the statistics.",
+            "metrics": [
+                ("r = 0.944", "Predicted vs actual season tallies"),
+                ("1.79", "Mean absolute error, votes per player"),
+                ("71%", "Games where it found the 3-vote player (148 of 207)"),
+                ("1st", "Where its top pick, Daicos, finished"),
+            ],
+            "note": "<strong>Why not accuracy?</strong> About 93.5% of player-games poll zero votes, so a model that predicts nobody ever polls already looks accurate. Per-class recall and season-level error are the meaningful measures.",
+        },
+        "toc": [
+            ("All four seasons", "seasons", True),
+            ("Introduction", "introduction", False),
+            ("Data", "data-preparation", False),
+            ("Model", "model-training", False),
+            ("Testing", "model-testing", False),
+            ("Season results", "season-votes", True),
+            ("Against the coaches", "is-it-better-than-the-coaches", False),
+            ("Why 2026 was better", "why-was-2026-so-much-better", False),
+            ("Conclusion", "conclusion", False),
+        ],
+    },
     "afl-brownlow-2025": {
-        "description": "Year three of Cooper Denny’s AFL Brownlow Medal model: trained on 2015–2024 and tested on the unseen 2025 season, with its best 3-vote hit rate yet (59% of games) and top pick Nick Daicos finishing runner-up.",
-        "lede": "The third season of my Brownlow model, retrained on 2015–2024 and scored on the unseen 2025 season. It found the 3-vote player in <strong>59% of games, its best hit rate yet</strong>, and its top pick, Nick Daicos, finished runner-up.",
+        "description": "Year three of Cooper Denny’s AFL Brownlow Medal model: trained on 2015–2024 and tested on the unseen 2025 season. It found the 3-vote player in 59% of games, and top pick Nick Daicos finished runner-up.",
+        "lede": "The third season of my Brownlow model, retrained on 2015–2024 and scored on the unseen 2025 season. It found the 3-vote player in <strong>59% of games</strong>, more than in either earlier season, and its top pick, Nick Daicos, finished runner-up.",
         "meta": "Trained on 2015–2024 · Tested on 2025 · Written in R",
         "stack": ["R", "ordinal (CLM)", "tidyverse", "caret", "DT"],
         "actions": [
             {"label": "Code and data on GitHub", "href": "https://github.com/CooperDenny/AFLBrownlowPredictor/tree/main/2025", "icon": "external"},
+            {"label": "See the 2026 model", "href": "/projects/afl-brownlow-2026/", "icon": "arrowRight"},
             {"label": "See the 2024 model", "href": "/projects/afl-brownlow-2024/", "icon": "arrowRight"},
         ],
         "glance": {
@@ -635,7 +674,7 @@ REPORT_PAGES: dict[str, dict] = {
             "note": BROWNLOW_NOTE,
         },
         "toc": [
-            ("All three seasons", "seasons", True),
+            ("All four seasons", "seasons", True),
             ("Introduction", "introduction", False),
             ("Data", "data-preparation", False),
             ("Model", "model-training", False),
@@ -670,7 +709,7 @@ REPORT_PAGES: dict[str, dict] = {
             "note": BROWNLOW_NOTE,
         },
         "toc": [
-            ("All three seasons", "seasons", True),
+            ("All four seasons", "seasons", True),
             ("Introduction", "introduction", False),
             ("Data", "data-preparation", False),
             ("Model", "model-training", False),
@@ -705,7 +744,7 @@ REPORT_PAGES: dict[str, dict] = {
             "note": BROWNLOW_NOTE,
         },
         "toc": [
-            ("All three seasons", "seasons", True),
+            ("All four seasons", "seasons", True),
             ("Introduction", "introduction", False),
             ("Data", "data-preparation", False),
             ("Model", "model-training", False),
