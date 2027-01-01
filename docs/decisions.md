@@ -46,6 +46,9 @@ Each record has the **context** (the problem), the **decision**, and its **conse
 | [D38](#d38-one-green-and-a-green-ending) | One green, and a green ending (*amends D26, D32, D35 and D37*) |
 | [D39](#d39-red-is-the-one-colour) | Red is the one colour (*replaces D38's green; amends D26*) |
 | [D40](#d40-navy-is-the-one-colour) | Navy is the one colour, ball included (*replaces D39's red*) |
+| [D41](#d41-grey-and-paper-sections-instead-of-rules) | Grey and paper sections instead of rules (*replaces D32's ruled rows and D38's ending on the name*) |
+| [D42](#d42-every-project-gets-even-weight) | Every project gets even weight on the home page (*replaces D20 and D36*) |
+| [D43](#d43-the-feature-tour-folds-away-and-leaves-out-the-admin-portal) | The feature tour folds away and leaves out the admin portal (*amends D23*) |
 
 ---
 
@@ -231,6 +234,8 @@ A short note on the card and on the project pages explains why accuracy isn't us
 
 ### D20. Lower-signal projects are listed, not carded
 
+*Superseded by [D42](#d42-every-project-gets-even-weight).*
+
 **Context.** The home grid gave the Melbourne pedestrian and Victorian property Power BI dashboards the same weight as the stronger projects. Next to a Data Scientist role and a production churn model, they pulled the portfolio toward "BI analyst". Readers judge a portfolio partly by its weakest visible item.
 
 **Decision.**
@@ -271,6 +276,8 @@ When editing the page, keep to these rules; then it needs no routine refresh. Sc
 **Consequences.** There's room to add content again, but the limit is now two pages, and page one should still lead with the strongest material. Check the page count and where the break falls after résumé edits ([how](development.md#checking-the-résumés-page-count)). Some screeners read only page one, which is why experience and the featured project stay there.
 
 ### D23. The cricket club page has a full feature tour
+
+*Amended by [D43](#d43-the-feature-tour-folds-away-and-leaves-out-the-admin-portal): no admin screenshots, and each gallery is a drop-down.*
 
 **Context.** The cricket club case study showed six screenshots. Cooper wanted every feature of epcc.org.au shown, including the admin portal, which is behind an invite-only login, and the emails, which only exist in inboxes.
 
@@ -379,6 +386,8 @@ When editing the page, keep to these rules; then it needs no routine refresh. Sc
 
 ### D32. The home page is a scorebook
 
+*The ruled rows and the ban on alternating bands are superseded by [D41](#d41-grey-and-paper-sections-instead-of-rules). No cards, chips or glows still stands.*
+
 **Context.** Cooper felt the navy hero (D31) "looks a bit off" and asked for the site to look less like generated AI work. A critique of the home page (November 2026) found the usual tells: a card around every entry, about 45 chips, monospace labels used as decoration, a pulsing role pill, stock headings ("Where I’ve worked", "Let’s talk"), a big-number metric strip in the Brownlow card, and decoration standing in for structure (the photo glow, the crease ticks, alternating section bands, a glass nav). Cooper accepted every recommendation and chose the "scorebook" direction.
 
 **Decision.** The home page is drawn like a cricket scorebook: ink on paper, structure from ruled lines, figures in columns.
@@ -425,6 +434,8 @@ When editing the page, keep to these rules; then it needs no routine refresh. Sc
 
 ### D36. Projects show their evidence
 
+*Superseded by [D42](#d42-every-project-gets-even-weight).*
+
 **Context.** Cooper asked (December 2026) to keep improving the site, redesign included. A review of the full page found it asked readers to take the work on trust: the flagship model was one figure beside an empty column, the club platform was two lines of text, and every experience bullet had the same visual weight. The charts D28 removed were decoration; there was no real data anywhere on a data scientist's home page.
 
 **Decision.** The rule for a major project is **claim on the left, evidence on the right** (`FeaturedEntry`).
@@ -449,6 +460,8 @@ When editing the page, keep to these rules; then it needs no routine refresh. Sc
 **Consequences.** The hero is taller than D29's: about 500px on a 390px phone and 690px on desktop. The buttons still sit on the first phone screen (D06), and the Experience heading shows at 1280 × 860.
 
 ### D38. One green, and a green ending
+
+*The ending on the name is superseded by [D41](#d41-grey-and-paper-sections-instead-of-rules), and the leaderboard went with [D42](#d42-every-project-gets-even-weight).*
 
 **Context.** Cooper asked what could be better about the theme (December 2026), then asked for all four suggestions: a stronger end to the page, Barlow instead of mono for dates and results, and two small motions. With the green ending in place beside navy buttons and a red ball, Cooper disliked having three colours.
 
@@ -476,3 +489,33 @@ When editing the page, keep to these rules; then it needs no routine refresh. Sc
 **Decision.** `--accent` is navy (`#16305c`) again, but this time as the only colour: links, buttons, the leaderboard, the closing block, the favicon, the link-preview card and the ball. The ball keeps its shading and stitches in navy (`--ball-shine`, `--ball-shade`). Cooper had disliked navy, green and red together (D38), so nothing red or green comes back beside it. The neutral ink and greys from D39 stay.
 
 **Consequences.** One accent is still the rule. The navy is copied into `favicon.svg` and `images/ball.svg`. The only other colours on the page are inside logos, photos and screenshots.
+
+### D41. Grey and paper sections instead of rules
+
+**Context.** Cooper found the site had too many horizontal lines. The worst was the hero's double rule landing directly on Experience's ink rule, with a hairline between every entry after that. The closing block, which ended on the name at full width, was also far too big.
+
+**Decision.**
+- Sections alternate grey (`--bg-alt`) and paper, edge to edge. That is the only separator: the hero's double rule, the section rules and the hairlines between entries are gone. This reverses D32's ban on alternating bands.
+- Lines stay where they help read figures across a row: results tables and report tables.
+- Contact and the footer are still one navy block, but short: heading and buttons beside the channels, and no full-width name.
+- Project pages match: a grey header band, a grey "Next project" block, and no rules over headings.
+
+**Consequences.** Order carries the pattern: `:nth-of-type(odd)` picks the grey sections, so adding one flips those after it. Contact is excluded from the rule because it is navy. Text on grey must meet AA against `--bg-alt` as well as paper.
+
+### D42. Every project gets even weight
+
+**Context.** The Brownlow model took most of the Projects section, with an interactive leaderboard, and the club platform had a large screenshot. Cooper wanted every project to weigh the same.
+
+**Decision.** One grid, one entry component: title, one sentence, tools, links. The Brownlow model is still a single entry linking to every season, and comes first only by order. "Earlier work" is merged into the same list. There is no separate Projects page: with six projects it would repeat the home page and add a click. The leaderboard, its generated results file, the script that made it and its CI check are deleted; git history has them.
+
+**Consequences.** The home page no longer shows results or a product screenshot, so each one-liner has to carry its project. The evidence is one click away, on the project pages. The CV is unaffected: it still leads with the Brownlow model and its metrics.
+
+### D43. The feature tour folds away and leaves out the admin portal
+
+**Context.** epcc.org.au was redesigned after the November 2026 screenshots and gained pages for seasons, rivals, grounds, records and a quiz. The tour was also the longest part of the page by far. Cooper asked for new images, no admin screens, and a way to condense it.
+
+**Decision.**
+- Every screenshot was retaken from the live site in January 2027, with a new "Seasons, rivals and records" gallery: 124 in eight galleries. Two sets left the tour: TV slides that don't run in the holiday break, and everything from the admin portal, including its two admin-only emails. The case study still describes the portal in words.
+- Each gallery is a native `<details>`, closed by default, labelled with its screenshot count. It needs no JavaScript, and a closed gallery's images are never downloaded.
+
+**Consequences.** Visitors see the five large images under "What's on it" and open what interests them. The old admin screenshots remain in git history.

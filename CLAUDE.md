@@ -37,7 +37,8 @@ Instructions for AI coding agents working in this repository. Humans: start with
 **Design** ([design system](docs/design-system.md))
 - Colours only via tokens; every new colour must meet WCAG AA (4.5:1) against the backgrounds it sits on.
 - One light theme ("Test match day"): no dark mode, theme switch or theme script ([D26](docs/decisions.md#d26-test-match-day-light-theme-playhq-type-and-a-photo-hero)). In the nav and hero, use `--band-*` tokens, never `--accent`. Navy is the only colour, even for the ball; never add a second accent.
-- The home page is a scorebook ([D32](docs/decisions.md#d32-the-home-page-is-a-scorebook)): ruled rows, not cards; no chips, pills, glows, glass or alternating bands; monospace only for code; plain section headings. The colours are ink, paper and one navy, ball included; only Contact and the footer sit on it ([D40](docs/decisions.md#d40-navy-is-the-one-colour)). Major projects pair a claim with evidence: real results or a product screenshot, never decorative charts ([D36](docs/decisions.md#d36-projects-show-their-evidence)).
+- Home-page sections alternate grey (`--bg-alt`) and paper, and that is the only thing separating them: no rules between sections or entries, no cards, chips, pills, glows or glass; monospace only for code; plain section headings. Hairlines are for real data tables only ([D41](docs/decisions.md#d41-grey-and-paper-sections-instead-of-rules)). The colours are ink, paper, grey and one navy, ball included; only Contact and the footer sit on it, kept short ([D40](docs/decisions.md#d40-navy-is-the-one-colour)).
+- Every project gets the same entry on the home page: title, one sentence, tools, links. Never feature one over the others ([D42](docs/decisions.md#d42-every-project-gets-even-weight)).
 - The hero is Cooper's profile picture beside his name, with no photo masthead ([D29](docs/decisions.md#d29-the-hero-is-a-profile-picture-not-match-photos)). Hero motion plays once, in under five seconds, and lands still under reduced motion; anything longer needs a pause button.
 - Mobile-first: base styles for phones, `min-width` at 600px and 861px. No horizontal scroll from 320px to 1440px. Touch targets ≥ 44px (`--tap`).
 - Never hide content until JavaScript runs (no scroll-reveal) ([D08](docs/decisions.md#d08-no-scroll-triggered-reveal-animations)).
@@ -45,6 +46,7 @@ Instructions for AI coding agents working in this repository. Humans: start with
 - `/cv/` prints on at most two A4 pages, with no entry split across the break ([D22](docs/decisions.md#d22-the-résumé-is-two-pages)). `npm run build` prints it to the downloadable PDF and fails past two pages; links on `/cv/` must be absolute URLs ([D34](docs/decisions.md#d34-the-cv-is-a-real-pdf-skills-first)).
 
 **Project pages**
+- Never show epcc.org.au's admin portal in screenshots; describe it in words ([D43](docs/decisions.md#d43-the-feature-tour-folds-away-and-leaves-out-the-admin-portal)).
 - Never hand-edit `public/projects/<slug>/index.html`. Edit the inputs, run `python3 scripts/build-project-pages.py`, and commit the output. CI fails if pages are stale.
 - Never modify the body of the knitr reports; the generator only wraps them.
 - Shared project-page classes use the `cd-` prefix (Bootstrap 3 is present on the reports).
@@ -55,7 +57,6 @@ Instructions for AI coding agents working in this repository. Humans: start with
 npx tsc --noEmit
 npm run lint                                     # must report no warnings or errors
 python3 scripts/build-project-pages.py --check   # must report "all project pages up to date"
-python3 scripts/extract-brownlow-results.py --check   # must report "Brownlow results up to date"
 npm run build
 ```
 

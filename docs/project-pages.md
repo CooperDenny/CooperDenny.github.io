@@ -94,7 +94,7 @@ Each entry in `HAND_PAGES` / `REPORT_PAGES` is a dict, keyed by slug, that becom
 | `toc` | no | Jump links: `(label, anchor_id, is_key)` tuples; `is_key=True` highlights one (e.g. results) |
 | `body` | hand pages | The article HTML. Use the `cd-` classes from `site.css` (`cd-figure`, `cd-gallery`, `cd-embed`, …). |
 | `charts` | no | Hand pages only. `{id: {"title", "caption", "unit", "bars": [(label, value), …]}}`: a single-series bar chart, placed in `body` with `<!-- cd:chart:<id> -->`. See [Charts](#charts-in-hand-pages). |
-| `galleries` | no | Hand pages only. `{id: {"title", "intro", "folder", "columns", "shots": [(name, alt, caption), …]}}`: a titled screenshot grid, placed in `body` with `<!-- cd:gallery:<id> -->`. See [Screenshot galleries](#screenshot-galleries). |
+| `galleries` | no | Hand pages only. `{id: {"title", "intro", "folder", "columns", "shots": [(name, alt, caption), …]}}`: a titled drop-down of screenshots, placed in `body` with `<!-- cd:gallery:<id> -->`. See [Screenshot galleries](#screenshot-galleries). |
 
 ### Body building blocks
 
@@ -130,19 +130,19 @@ A chart is data in the page's `charts`, never hand-written markup:
 
 ### Screenshot galleries
 
-A gallery is a titled grid of screenshots, also data rather than markup:
+A gallery is a titled drop-down (a native `<details>`, closed by default) holding a grid of screenshots, also data rather than markup. Images in a closed gallery are never downloaded ([D43](decisions.md#d43-the-feature-tour-folds-away-and-leaves-out-the-admin-portal)):
 
 ```python
 "galleries": {
-    "admin": {
-        "title": "Admin portal",
+    "stats": {
+        "title": "Stats hub and player pages",
         "intro": "One sentence on what the reader is looking at.",
         "folder": "tour",          # relative to the page's folder
         "columns": 2,              # 1, 2 or 3 on desktop
-        "shots": [("admin-dashboard", "Alt text: what the screen shows", "Short caption.")],
+        "shots": [("stats-hub", "Alt text: what the screen shows", "Short caption.")],
     },
 },
-"body": """ … <!-- cd:gallery:admin --> … """,
+"body": """ … <!-- cd:gallery:stats --> … """,
 ```
 
 Each shot is two WebP files next to the page:

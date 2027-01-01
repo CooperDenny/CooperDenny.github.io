@@ -10,7 +10,7 @@ type SectionProps = {
 
 /**
  * A home-page `<section>`: id, accessible name and heading all come from its SectionDef.
- * Every section opens on the same ink rule and plain heading, like a new page of the scorebook (D32).
+ * Sections alternate grey and paper backgrounds in globals.css, with no rules between them (D41).
  */
 export default function Section({ section, className, children }: SectionProps) {
   return (

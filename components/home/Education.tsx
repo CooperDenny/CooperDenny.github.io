@@ -4,7 +4,7 @@ import { SECTIONS } from '@/content/sections';
 import type { Education as EducationData } from '@/content/types';
 import { dateRange } from '@/lib/format';
 
-/** Education section: the degree as one ruled row, dates in the left column. */
+/** Education section: the degree as one row, dates in the left column. */
 export default function Education({ education: edu }: { education: EducationData }) {
   return (
     <Section section={SECTIONS.education}>

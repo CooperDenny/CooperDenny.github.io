@@ -6,7 +6,6 @@
 // a write-up under public/projects/, or a published result. No invented metrics.
 
 import { pageHref, pageTitle, type PageSlug } from '@/content/catalog';
-import brownlowResults from '@/content/brownlow-results.json';
 import identity from '@/content/identity.json';
 import type {
   Education,
@@ -15,7 +14,6 @@ import type {
   Link,
   Profile,
   Project,
-  ProjectList,
   SkillGroup,
 } from '@/content/types';
 
@@ -109,7 +107,7 @@ export const experience: Job[] = [
   },
 ];
 
-/** The featured project (the Brownlow model: one entry for every season). */
+/** The Brownlow model: one entry for every season. It leads the CV; on the home page it is one project of many (D41). */
 export const featuredProject: FeaturedProject = {
   slug: 'afl-brownlow',
   title: 'AFL Brownlow Medal Prediction Model',
@@ -137,31 +135,6 @@ export const featuredProject: FeaturedProject = {
       sentence: 'the 3-vote player identified in 56% of games',
     },
   ],
-  leaderboard: {
-    title: 'The model’s top eight, and the votes they polled',
-    initial: 2024,
-    // Each season was predicted without the model having seen it.
-    seasons: [
-      {
-        year: 2023,
-        note: 'The first version ranked winner Lachie Neale third.',
-        hitRate: 'It picked the umpires’ best player in 57% of games.',
-        results: brownlowResults.seasons['2023'],
-      },
-      {
-        year: 2024,
-        note: 'Cripps and Daicos, first and second, in order. It rated Bontempelli too highly.',
-        hitRate: 'It picked the umpires’ best player, one of 46 in each game, in 56% of games.',
-        results: brownlowResults.seasons['2024'],
-      },
-      {
-        year: 2025,
-        note: 'It underrated winner Matt Rowell, but its top pick finished runner-up.',
-        hitRate: 'It picked the umpires’ best player in 59% of games, its best yet.',
-        results: brownlowResults.seasons['2025'],
-      },
-    ],
-  },
   iteration:
     'v1 (2023) over-rated ruckmen such as Max Gawn; v2 (2024) added player position, lifting r from 0.885 to 0.928 and cutting MAE from 2.17 to 2.01. In 2025 it found the 3-vote player in 59% of games, its best yet.',
   stack: ['R', 'Ordinal regression', 'tidyverse', 'Feature engineering'],
@@ -173,7 +146,7 @@ export const featuredProject: FeaturedProject = {
   ],
 };
 
-/** Projects under the featured one, in display order. One with a `shot` gets a full entry, the rest a row. */
+/** Every other project, in display order. Older ones sit last, without `onResume`, so they stay off the CV. */
 export const projects: Project[] = [
   pageProject('eildon-park-cricket-club', {
     oneLiner: 'Designed, built and still run my cricket club’s platform: every senior season since 1989/90 joined to live Play Cricket data, plus an admin portal, email, video and an MCP server.',
@@ -182,13 +155,6 @@ export const projects: Project[] = [
     stack: ['Data modelling', 'Play Cricket API', 'Next.js', 'Supabase', 'Claude Code'],
     linkLabel: 'Read the case study',
     moreLinks: [{ label: 'Visit epcc.org.au', href: 'https://epcc.org.au' }],
-    shot: {
-      src: '/images/epcc-player-page.webp',
-      width: 1200,
-      height: 712,
-      alt: 'Cooper Denny’s player page on epcc.org.au: 108 games, 1,433 runs at 29.85 and 117 wickets, above a chart of runs and wickets by season.',
-      caption: 'My own page on the site. Each of the club’s 800+ players has one.',
-    },
     onResume: true,
     resumeBullets: [
       'Designed, built and run epcc.org.au solo with Claude Code since March 2026: 531 commits and 131 merged pull requests in its first eight months, governed by architecture decision records and a rulebook for AI-assisted development.',
@@ -198,9 +164,9 @@ export const projects: Project[] = [
     ],
   }),
   pageProject('h2h-arbitrage-finder', {
-    oneLiner: 'Scans live odds from 12 Australian bookmakers for guaranteed-profit markets — and shows why real edges are rare and under 1%.',
+    oneLiner: 'Scans live odds from 13 Australian bookmakers for guaranteed-profit markets — and shows why real edges are rare and under 1%.',
     summary:
-      'Pulls live head-to-head odds from 12 Australian bookmakers via The Odds API, adjusts for exchange commission and back/lay pricing, and flags any market where the best implied probabilities sum to under 100%.',
+      'Pulls live head-to-head odds from 13 Australian bookmakers via The Odds API, adjusts for exchange commission and back/lay pricing, and flags any market where the best implied probabilities sum to under 100%.',
     stack: ['R', 'REST API', 'tidyverse'],
     linkLabel: 'Read the write-up',
     onResume: true,
@@ -215,31 +181,21 @@ export const projects: Project[] = [
     onResume: true,
     links: [{ label: 'View on GitHub', href: 'https://github.com/CooperDenny/CricketStatsHub' }],
   },
+  pageProject('melbourne-pedestrian-counting', {
+    oneLiner: 'Python pipeline over ~100 city sensors (hourly, 2010 to 2024) into a Power BI dashboard with rolling trends.',
+    summary:
+      'Python pipeline over the City of Melbourne’s hourly sensor files (~100 sensors, January 2010 to October 2024) feeding an interactive Power BI dashboard with 4- and 52-week rolling averages and mapped sensor locations.',
+    stack: ['Python', 'Jupyter', 'Power BI'],
+    linkLabel: 'Open the dashboard',
+  }),
+  pageProject('victorian-property-prices-dashboard', {
+    oneLiner: 'Power BI view of Victorian sales: cleaned in Power Query, DAX medians and year-on-year change, suburb maps.',
+    summary:
+      'Interactive Power BI view of Victorian property sales: Power Query cleaning, DAX measures for median prices and year-on-year change, and suburb-level mapping.',
+    stack: ['Power BI', 'DAX', 'Power Query'],
+    linkLabel: 'Open the dashboard',
+  }),
 ];
-
-/**
- * Older, lower-signal projects: kept linked from the home page as a compact list under the
- * card grid rather than as full cards (decision D20). Their pages stay in the catalog and sitemap.
- */
-export const earlierProjects: ProjectList = {
-  title: 'Earlier work',
-  projects: [
-    pageProject('melbourne-pedestrian-counting', {
-      oneLiner: 'Python pipeline over ~100 city sensors (hourly, 2010 to 2024) into a Power BI dashboard with rolling trends.',
-      summary:
-        'Python pipeline over the City of Melbourne’s hourly sensor files (~100 sensors, January 2010 to October 2024) feeding an interactive Power BI dashboard with 4- and 52-week rolling averages and mapped sensor locations.',
-      stack: ['Python', 'Jupyter', 'Power BI'],
-      linkLabel: 'Open the dashboard',
-    }),
-    pageProject('victorian-property-prices-dashboard', {
-      oneLiner: 'Power BI view of Victorian sales: cleaned in Power Query, DAX medians and year-on-year change, suburb maps.',
-      summary:
-        'Interactive Power BI view of Victorian property sales: Power Query cleaning, DAX measures for median prices and year-on-year change, and suburb-level mapping.',
-      stack: ['Power BI', 'DAX', 'Power Query'],
-      linkLabel: 'Open the dashboard',
-    }),
-  ],
-};
 
 /** Skill groups, in display order. `onResume: false` would keep a group off the printed CV. */
 export const skills: SkillGroup[] = [

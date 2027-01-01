@@ -20,21 +20,32 @@ In this analysis, we aim to identify arbitrage opportunities in head-to-head (H2
 Before we begin, let's load the required R packages for this analysis:
 
 ```{r}
-library(oddsapiR)
-library(tidyverse)
-library(stringr)
-library(DT)
-library(knitr)
-library(kableExtra)
+library(oddsapiR)    #Wraps The Odds API: toa_requests(), toa_sports() and toa_sports_odds()
+library(tidyverse)   #dplyr for the grouping and joins; lubridate for the kick-off times
+library(stringr)     #String helpers (also attached by tidyverse)
+library(DT)          #Searchable, sortable tables in the knitted page
+library(knitr)       #knit_exit(), used to stop early when no markets are open
+library(kableExtra)  #Static table styling
 ```
 
 # Setting Up API Access
 
 To access the odds data, you'll need an API key from the Odds API. You can obtain a unique API key by visiting the-odds-api.com.
 
+Set your key in your `.Renviron` file (run `usethis::edit_r_environ()`) by adding a line:
+
+```
+ODDS_API_KEY=your_key_here
+```
+
+Then restart R. The key will be loaded automatically below.
+
 ```{r}
-#Sys.setenv(ODDS_API_KEY = "XXXX-YOUR-API-KEY-HERE-XXXX")
-Sys.setenv(ODDS_API_KEY = "27e7870c95b4633d21404d4bff34b320")
+# Load API key from environment variable (set in .Renviron — never commit your key)
+# To set: run usethis::edit_r_environ() and add: ODDS_API_KEY=your_key_here
+if (Sys.getenv("ODDS_API_KEY") == "") {
+  stop("ODDS_API_KEY environment variable is not set. See the 'Setting Up API Access' section above.")
+}
 ```
 
 # Checking API Requests
@@ -49,6 +60,8 @@ datatable(toa_requests())
 Now, let's check which sports currently have active markets (not including outright markets):
 
 ```{r}
+#has_outrights == FALSE drops "who wins the league" markets. Those have dozens of outcomes and no
+#head-to-head price, so a request for them would spend quota and return nothing useful.
 active_sports <- toa_sports() %>% 
   filter(active == TRUE, has_outrights == FALSE) %>% select(key, title, active, has_outrights)
 ```
@@ -61,39 +74,26 @@ datatable(active_sports, options = list(scrollX = TRUE, pageLength = 5))
 
 # Extracting Head-to-Head Odds
 
-Next, we will extract head-to-head odds for all active markets in Australia. We'll create a dataframe to store all sports odds and loop through each sport to fetch the odds data.
-
-Odds will be scraped from the following Australian bookmakers:
-
-* Betfair
-* Betr
-* BlueBet
-* Ladbrokes
-* Neds
-* PlayUp
-* PointsBet
-* SportsBet
-* TAB
-* TABtouch
-* TopSport
-* Unibet
+Next, we will extract head-to-head odds for all active markets in Australia. We'll create a dataframe to store all sports odds and loop through each sport to fetch the odds data. The Odds API decides which Australian bookmakers are covered (its `au` region); the list actually returned is printed below the fetch.
 
 ```{r}
 #Create an initial dataframe where we will store all sports odds
 sports_odds <- data.frame()
 
-#Loop through each sport to fetch the odds data
+#Loop through each sport to fetch the odds data. The API prices one sport per request, so this
+#costs one request per active sport. The result has one row per bookmaker, per outcome, per match.
 for(i in 1:nrow(active_sports)){
 
 sports_odds_i <- tryCatch({toa_sports_odds(
     sport_key = active_sports$key[i],
-    regions = 'au',
-    markets = 'h2h',
-    odds_format = 'decimal',
+    regions = 'au',           #Australian bookmakers only
+    markets = 'h2h',          #Win (or draw) markets; Betfair's lay prices come back as 'h2h_lay'
+    odds_format = 'decimal',  #Total return per $1 staked, so implied probability is simply 1/odds
     date_format = 'iso')}, 
+    #A sport with no Australian market raises an error. Return NA so one gap doesn't stop the scan
     error = function(i) NA)
 
-#If there is a market for the sport in Australia proceed
+#If there is a market for the sport in Australia proceed (the NA above has length 1, a table of odds has more)
 if(length(sports_odds_i) > 1){
   
   #Add sport name column to the table
@@ -104,15 +104,24 @@ if(length(sports_odds_i) > 1){
 }
 }
 
-#Change the event commence time to a datetime index
+#Stop here if no sport currently has an Australian H2H market
+if (nrow(sports_odds) == 0) {
+  knitr::knit_exit("No Australian head-to-head markets are open right now, so there is nothing to compare.")
+}
+
+#Change the event commence time to a datetime (the API returns UTC)
 sports_odds$commence_time <- as_datetime(sports_odds$commence_time)
 
-#Filter so that only matches starting sometime in the future are shown (removes live matches)
-sports_odds <- sports_odds %>% filter(commence_time > now(tzone = "zulu"))
+#Filter so that only matches starting sometime in the future are shown (removes live matches).
+#In-play prices move by the second, so a gap between two of them is usually lag, not an arbitrage.
+sports_odds <- sports_odds %>% filter(commence_time > now(tzone = "UTC"))
 
-#Convert to commence_time to AEST
-sports_odds$commence_time <- sports_odds$commence_time + hours(10)
+#Show start times in Melbourne time. with_tz() applies daylight saving (AEDT, UTC+11)
+#from October to April, which a fixed +10 hours would get wrong by an hour.
+melbourne_time <- function(x) format(with_tz(x, "Australia/Melbourne"), "%a %d %b %Y %H:%M %Z")
 ```
+
+Odds were returned by `r n_distinct(sports_odds$bookmaker)` bookmakers: `r paste(sort(unique(sports_odds$bookmaker)), collapse = ", ")`.
 
 # Identifying Head-to-Head Arbitrage Opportunities
 
@@ -130,13 +139,18 @@ best_h2h_odds <- sports_odds %>%
   #From what I've observed, Betfair takes 10% from NRL matches and 5% from all other sporting events
   mutate(commission = ifelse(bookmaker == "Betfair", ifelse(sport == "rugbyleague_nrl", 10, 5), 0)) %>%
   
-  #Add a converted odds variable which adjusts odds to their odds once commission is taken into account
+  #Add a converted odds variable: what each bet really pays once commission is taken out.
+  #Back bet: commission comes off the profit (odds - 1), never the returned stake.
+  #  e.g. $3.00 at 5% commission is really 1 + 0.95 * 2 = $2.90
+  #Lay bet: you risk (odds - 1) to win 1, so it is the same as backing the opposite result at 1 + 0.95/(odds - 1).
+  #  e.g. laying at $3.00 is the same as backing "doesn't win" at 1 + 0.95/2 = $1.475
   mutate(converted_odds = ifelse(market_key == "h2h_lay", 
                                  1 + (1-commission/100)/(outcomes_price-1), 
                                  1 + (1-commission/100)*(outcomes_price-1))) %>%
   
   
-  #Only keep the best odds for each outcome of a unique match
+  #Only keep the best odds for each outcome of a unique match. An arbitrage needs the top price on
+  #every outcome, so any lower price can be thrown away. Ties are kept: they are extra places to bet.
   group_by(id, outcomes_name, home_team, away_team, sport) %>%
   filter(converted_odds == max(converted_odds)) %>% 
   
@@ -164,22 +178,33 @@ best_h2h_odds$bookmakers <- paste(best_h2h_odds$bookmaker1,
 #Remove bookmaker1, bookmaker2, bookmaker3, bookmaker4 columns as they are now redundant
 best_h2h_odds <- subset(best_h2h_odds, select = -c(bookmaker1,bookmaker2,bookmaker3,bookmaker4))
 
-#Identify the market % of the best odds. Anything under 100% represents an arbitrage opportunity
+#Identify the market % of the best odds. Anything under 100% represents an arbitrage opportunity.
+#100/odds is the share of the outlay an outcome needs to return $100. If every outcome can be covered
+#for less than $100 in total, the difference is profit whoever wins.
+#  e.g. $2.10 and $2.05: 47.62 + 48.78 = 96.40%, a guaranteed return of 100/96.40 - 1 = 3.7%
+#A single bookmaker's own prices add up to more than 100%; the excess is its margin.
 market_percentage <- best_h2h_odds %>% 
   group_by(sport, id, commence_time) %>% 
   summarise(
   market = sum(100/converted_odds)) %>% 
   arrange(market)
 
-#Merge market_percentage with best_h2h_odds
+#Merge market_percentage with best_h2h_odds, so each outcome row also carries its match's market %
 best_h2h_odds <- merge(market_percentage, 
                        best_h2h_odds, 
                        by = c("sport", "id", "commence_time")) %>% 
+  #How to split a $100 outlay across the outcomes so every result returns the same amount.
+  #Each stake is proportional to 1/odds; when market < 100 that return exceeds $100.
+  mutate(
+    stake_per_100  = round(100 * (100 / converted_odds) / market, 2),
+    return_per_100 = round(100 * 100 / market, 2),
+    commence_time  = melbourne_time(commence_time)
+  ) %>%
   arrange(market) %>% 
   select(-id)
 ```
 
-The resulting table will show us the matches with potential arbitrage opportunities, including the best odds for each outcome, the bookmakers offering these odds, and the calculated arbitrage percentage.
+The resulting table will show us the matches with potential arbitrage opportunities, including the best odds for each outcome, the bookmakers offering these odds, and the calculated arbitrage percentage. `stake_per_100` is how much of a $100 outlay to place on each outcome so that every result returns `return_per_100`; anything above $100 is the locked-in profit. Odds move quickly, so confirm every price before placing a bet.
 
 ```{r}
 #Showcase the best markets, arranged from lowest market % to highest.
@@ -188,9 +213,9 @@ datatable(best_h2h_odds, options = list(scrollX = TRUE, pageLength = 10))
 
 # Identifying Back and Lay Arbitrage Opportunities
 
-You can also find different arbitrage opportunities with a standard back bet, and a lay bet on Betfair 
+You can also find different arbitrage opportunities with a standard back bet, and a lay bet on Betfair.
 
-Similar to how we identified arbitrage opportunities for To identify arbitrage opportunities with standard back and lay bets, we will account for commissions and convert the odds accordingly. We'll then keep the best odds for each outcome of a unique match and note the bookmakers offering these odds. Finally, we'll calculate the market percentage for each match. Arbitrage opportunities arise when the sum of the inverse of the best odds for all possible outcomes is less than 1 (or 100%).
+To identify arbitrage opportunities with standard back and lay bets, we will account for commissions and convert the odds accordingly. We'll then keep the best odds for each outcome of a unique match and note the bookmakers offering these odds. Finally, we'll calculate the market percentage for each match. Arbitrage opportunities arise when the sum of the inverse of the best odds for all possible outcomes is less than 1 (or 100%).
 
 ```{r}
 best_back_lay_odds <- sports_odds %>% 
@@ -199,12 +224,17 @@ best_back_lay_odds <- sports_odds %>%
   #From what I've observed, Betfair takes 10% from NRL matches and 5% from all other sporting events
   mutate(commission = ifelse(bookmaker == "Betfair", ifelse(sport == "rugbyleague_nrl", 10, 5), 0)) %>%
   
-  #Add a converted odds variable which adjusts odds to their odds once commission is taken into account
+  #Add a converted odds variable: what each bet really pays once commission is taken out.
+  #Back bet: commission comes off the profit (odds - 1), never the returned stake.
+  #  e.g. $3.00 at 5% commission is really 1 + 0.95 * 2 = $2.90
+  #Lay bet: you risk (odds - 1) to win 1, so it is the same as backing the opposite result at 1 + 0.95/(odds - 1).
+  #  e.g. laying at $3.00 is the same as backing "doesn't win" at 1 + 0.95/2 = $1.475
   mutate(converted_odds = ifelse(market_key == "h2h_lay", 
                                  1 + (1-commission/100)/(outcomes_price-1), 
                                  1 + (1-commission/100)*(outcomes_price-1))) %>%
   
-  #Only keep the best back odds and best lay odds for each outcome of a unique match
+  #Only keep the best back odds and best lay odds for each outcome of a unique match.
+  #Grouping by market_key as well is the change from the last section: it keeps one back and one lay price
   group_by(id, outcomes_name, home_team, away_team, market_key, sport, commence_time) %>%
   
   #Make a note of the bookmakers that offer the best odds. I will note a maximum of 4
@@ -232,7 +262,9 @@ best_back_lay_odds$bookmakers <- paste(best_back_lay_odds$bookmaker1,
 #Remove bookmaker1, bookmaker2, bookmaker3, bookmaker4 columns as they are now redundant
 best_back_lay_odds <- subset(best_back_lay_odds, select = -c(bookmaker1,bookmaker2,bookmaker3,bookmaker4))
 
-#Identify if there is a pair of back odds and lay odds for each outcome in a unique match 
+#Identify if there is a pair of back odds and lay odds for each outcome in a unique match.
+#Backing and laying the same outcome covers both results ("it wins" and "it doesn't"), so this works
+#one outcome at a time, even in a market with a draw. Without a lay price there is nothing to pair.
 back_and_lay_pair <- best_back_lay_odds %>% group_by(id, outcomes_name) %>%
   summarise(events = n()) #events will equal 2 if there is a pair, and 1 if there isn't a pair
 
@@ -242,7 +274,8 @@ best_back_lay_odds <- merge(best_back_lay_odds, back_and_lay_pair, by = c("id", 
   filter(events == 2) %>% 
   select(-events)
 
-#Identify the market % of the best odds. Anything under 100% represents an arbitrage opportunity
+#Identify the market % of each back/lay pair. Anything under 100% represents an arbitrage opportunity.
+#outcomes_name is in the grouping because the two bets cover one outcome, not the whole match.
 market_percentage <- best_back_lay_odds %>% 
   group_by(sport, id, outcomes_name, commence_time) %>% 
   summarise(
@@ -254,7 +287,9 @@ best_back_lay_odds <- merge(market_percentage,
                             best_back_lay_odds, 
                             by = c("sport", "id", "outcomes_name", "commence_time")) %>% 
   arrange(market) %>% 
+  #These two ice hockey leagues are left out of the back/lay comparison by hand
   filter(!sport %in% c("icehockey_sweden_hockey_league", "icehockey_nhl")) %>%
+  mutate(commence_time = melbourne_time(commence_time)) %>%
   select(-id)
 ```
 

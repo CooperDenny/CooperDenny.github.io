@@ -125,7 +125,7 @@ function JobRow({ job }: { job: Job }) {
 }
 ```
 
-Data shaping (tenure, contact channels, CV entries, which projects get a full entry, the hero's name and role lines) lives in `content/selectors.ts`, not in JSX. The same rule applies to the generator: `ReportPage._pipeline()` lists *what* happens to a report, and each `Transform` class holds *how*.
+Data shaping (tenure, contact channels, CV entries, the hero's name and role lines) lives in `content/selectors.ts`, not in JSX. The same rule applies to the generator: `ReportPage._pipeline()` lists *what* happens to a report, and each `Transform` class holds *how*.
 
 ### Rule 4: Extend with data or new classes, not edits (open/closed)
 
@@ -209,12 +209,12 @@ components/
     RichText.tsx                 `**…**` in copy → <strong>
     Tools.tsx · Bullets.tsx      Plain comma-separated tools line · bulleted list
     Logo.tsx                     Small organisation logo beside an entry's title
-    Section.tsx                  <section> + ink rule + plain heading from a SectionDef
+    Section.tsx                  <section> + plain heading from a SectionDef
     CricketBall.tsx              The SVG ball at the end of the hero's delivery underline
   home/                          The home page's sections
     Hero.tsx                     Profile picture, name, headline, pitch, CTAs (server-rendered)
-    Experience.tsx               Ruled job rows with promotion lines (first three highlights; the CV has all)
-    Projects.tsx                 FeaturedEntry.tsx (claim + evidence: SeasonLeaderboard.tsx or ProjectShot.tsx), ProjectRow.tsx, ProjectLinkList.tsx
+    Experience.tsx               Job rows with promotion lines (first three highlights; the CV has all)
+    Projects.tsx                 A grid of ProjectEntry.tsx, the same for every project
     Skills.tsx · Education.tsx · Contact.tsx
   layout/                        Site chrome
     Navbar.tsx                   Top bar, mobile menu ('use client')
@@ -228,7 +228,6 @@ components/
 content/
   types.ts                       Domain model (types only)
   profile.ts                     Home/CV data, including the hero's portrait
-  brownlow-results.json          Predicted and actual votes, generated from the reports
   selectors.ts                   Derived views: contact channels, link-in-bio links, tenure, homeHighlights(), CV entries, nameLines()
   sections.ts                    Section definitions, nav items, anchor(), HERO_ACTIONS_ID, CV_HREF
   catalog.ts · projects.json     Project-page catalog (shared with the generator)
@@ -259,7 +258,6 @@ public/
 scripts/
   build-project-pages.py         CLI entry point (build, or --check)
   project_pages/                 The generator package — see docs/project-pages.md
-  extract-brownlow-results.py    Published reports → content/brownlow-results.json (build, or --check)
   build-cv-pdf.mjs               Prints /cv/ to the downloadable PDF; last step of npm run build
   build-share-assets.mjs         Draws the link-preview card and home-screen icon (run by hand, commit the result)
   lib/chrome.mjs                 Headless Chrome and a local file server, shared by the two scripts above

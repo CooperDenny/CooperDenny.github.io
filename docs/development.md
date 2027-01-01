@@ -57,14 +57,13 @@ The dev server serves `public/` as-is, so project pages at `/projects/<slug>/` w
 
 ## Before you push
 
-Run all five. CI runs them on every pull request, and a failure in the last three blocks the deploy.
+Run all four. CI runs them on every pull request, and a failure in the last two blocks the deploy.
 
 ```bash
 npx tsc --noEmit                                  # 1. types
 npm run lint                                      # 2. lint — expect "No ESLint warnings or errors"
 python3 scripts/build-project-pages.py --check    # 3. generated pages current
-python3 scripts/extract-brownlow-results.py --check  # 4. home page matches the Brownlow reports
-npm run build                                     # 5. the export and the CV PDF build
+npm run build                                     # 4. the export and the CV PDF build
 ```
 
 Then look at what you changed in the browser: see the next section.

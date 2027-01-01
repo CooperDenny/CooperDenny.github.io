@@ -50,11 +50,12 @@ HAND_PAGES: dict[str, dict] = {
                     ("home-hero", "Homepage hero: “A proud past. An exciting future.” over a photo of the ground, with Register to play, Junior programs, About the club and Contact us buttons", "The hero: the club’s pitch and four calls to action, with Register to play first."),
                     ("home-news", "Latest News section with three article cards and a Gold sponsor banner below", "Latest news, followed by a dedicated banner for each Gold sponsor."),
                     ("home-programs", "Competitions and Programs cards: senior, veterans, junior and Smash Series cricket", "Competitions and programs, each linking to its own page."),
-                    ("home-fixtures", "Upcoming Fixtures grid: each club team’s next game with date, opponent, venue and start time", "Upcoming fixtures for every team, straight from Play Cricket."),
+                    ("home-fixtures", "This Weekend list of club games with teams, scores and venues, above Recent Results", "This weekend’s games, straight from Play Cricket."),
                     ("home-results", "Recent Results grid with win and loss chips and both teams’ scores", "Recent results across every team, with scores."),
                     ("home-calendar", "Club Calendar widget listing the week’s training sessions, games and events", "This week at the club: training, games and social events in one list."),
-                    ("home-records", "Club Record Holders: career leaders for runs, wickets and games, with an XI filter", "All-time record holders, filterable by XI."),
+                    ("home-records", "Club Record Holders: career leaders for runs, wickets and games, with a team picker", "All-time record holders, filterable by XI."),
                     ("home-highlights", "Latest Highlights: three video cards from the club’s YouTube channel", "The latest videos from the club’s YouTube channel."),
+                    ("home-ground", "Find Us in Rowville: a Google map of Eildon Park above the weather at the ground", "Where the ground is, and the week’s weather there."),
                     ("home-footer", "Site footer with the mailing-list sign-up form, sponsor strip, club address and links", "Every page ends with the mailing-list sign-up and the sponsor strip."),
                     ("search", "Site search open over the homepage, listing player results for the name Denny", "Site search covers players, matches and news."),
                 ],
@@ -72,7 +73,7 @@ HAND_PAGES: dict[str, dict] = {
                     ("match-highlights", "Highlights tab: a grid of playable video clips for the match’s boundaries and wickets", "Every highlight clip Play Cricket recorded for the game."),
                     ("match-graphs", "Worm graph comparing both teams’ runs by over, with Manhattan and run-rate tabs", "Worm, Manhattan and run-rate graphs."),
                     ("match-summary", "Summary tab: date, venue, format and weather, with both teams’ line-ups", "Summary: venue, weather and both line-ups."),
-                    ("match-report", "Match Report tab showing a written report headed “3rd XI Thump Ferntree Gully by 171 Runs”", "A match report, written in the admin portal and published to the game’s page."),
+                    ("match-report", "Match Report tab showing a written report headed “3rd XI Thump Ferntree Gully by 171 Runs”", "A match report, published to the game’s page."),
                 ],
             },
             "stats": {
@@ -82,12 +83,12 @@ HAND_PAGES: dict[str, dict] = {
                 "columns": 2,
                 "shots": [
                     ("stats-hub", "Player Stats header with a player search box and club totals for players, runs, wickets, hundreds and seasons", "The stats hub: search any player, with club-wide totals."),
-                    ("stats-records", "Record Holders: career leaders for runs, wickets, games and not outs, with XI filter chips", "Career record holders, for all XIs or one."),
+                    ("stats-records", "Record Holders: career leaders for runs, wickets, games and not outs, with team and season pickers", "Career record holders, for all XIs or one."),
                     ("stats-seasons", "Best seasons: most runs and most wickets in a single season", "Best single seasons."),
                     ("stats-single", "Single-game records: highest scores, best bowling, partnerships, fastest fifties, most sixes and team totals", "Single-game records from the scorecard archive, including partnerships and fastest fifties."),
                     ("stats-explorer", "Explore every player: a sortable, filterable table of career figures with export", "The explorer: every player’s career or season figures, sortable, filterable and exportable."),
-                    ("player-top", "Player page for Cooper Denny: role, career span, headline numbers and the tab bar", "A player page (mine): headline figures and all-time club ranks."),
-                    ("player-arc", "Career arc chart of runs and wickets by season, above batting, bowling and fielding summaries", "Career arc: runs and wickets season by season."),
+                    ("player-top", "Player page for Cooper Denny: photo, role, career span, headline numbers and the tab bar", "A player page (mine), opening on the headline figures."),
+                    ("player-arc", "Season by season charts of runs, wickets and games, coloured by XI, above batting, bowling and fielding summaries", "Runs, wickets and games season by season, coloured by XI."),
                     ("player-form", "Recent form strip and a list of career milestones with dates", "Recent form and every milestone, dated."),
                     ("player-with", "Most played with and most played against lists, and games by XI", "Teammates and opponents they’ve played most."),
                     ("player-batting", "Batting tab: career batting figures and a bar chart of every innings", "Batting: every innings from the scorecards."),
@@ -97,6 +98,29 @@ HAND_PAGES: dict[str, dict] = {
                     ("player-matches", "Matches tab: a match-by-match log with filters for XI and season", "Match by match, filterable by XI and season."),
                     ("player-seasons", "Seasons tab: a table of season-by-season figures", "Season by season."),
                     ("player-other", "Other tab: junior, veterans, midweek T20 and cup games from Play Cricket", "Games beyond the senior XIs: juniors, veterans, T20 and cups."),
+                    ("compare", "Head to head page comparing Cooper Denny and Cody Morris: batting and bowling figures side by side as bars", "Any two players, head to head."),
+                ],
+            },
+            "history": {
+                "title": "Seasons, rivals and records",
+                "intro": "The newest part of the site turns the archive into pages people browse for fun: every season, every opponent, every ground, and a quiz written from the club’s own numbers.",
+                "folder": "tour",
+                "columns": 2,
+                "shots": [
+                    ("season", "Season So Far page: a card per team with ladder position, record, form and next game", "The season so far, for every team."),
+                    ("teams", "Our Teams page listing each side with its competition and next game", "Every team playing this season."),
+                    ("team-1st-xi", "Eildon Park 1st XI page: ladder position, record and upcoming games", "A page per team, with a calendar to subscribe to."),
+                    ("seasons", "Season by Season table: results, most runs and most wickets for each year", "Every season on record."),
+                    ("season-recap", "2025/26 season recap with the leading run scorers and wicket takers", "A recap of each season."),
+                    ("rivals", "Rivals table: played, won, lost and win rate against every club", "The record against every opponent."),
+                    ("rival-knoxfield", "Eildon Park v Knoxfield page: played, won, lost, win rate and standout games", "One rivalry in full."),
+                    ("grounds", "Ground Records table: results, highest score and best bowling at each ground", "Records at every ground."),
+                    ("ground-model", "Explore the Ground: an interactive 3D model of Eildon Park with labelled ovals, nets and clubrooms", "A 3D model of the ground, to drag around."),
+                    ("thrillers", "Thrillers, Thrashings and Streaks: closest finishes, biggest wins and heaviest losses", "Closest finishes, biggest wins, heaviest losses."),
+                    ("milestones", "Milestone Watch: cards showing how many runs or games each player needs", "Who is closing in on a milestone."),
+                    ("on-this-day", "On 14 November: past five-wicket hauls and big scores made on that date", "Big days on any date in club history."),
+                    ("quiz", "Panthers Quiz start page with Quick Ten and Today’s Ten rounds", "The Panthers Quiz, generated from the club’s stats."),
+                    ("quiz-question", "A quiz question with four answers and a countdown", "Ten questions, against the clock."),
                 ],
             },
             "club": {
@@ -113,6 +137,7 @@ HAND_PAGES: dict[str, dict] = {
                     ("about-people", "Our People: committee and key contacts", "The people who run the club."),
                     ("about-life", "Life Members honour board", "The Life Members honour board."),
                     ("about-exec", "Club Executive honour board: office bearers by season", "Office bearers, season by season."),
+                    ("about-teams", "Honour Teams: the Thirty Year Anniversary Team and Teams of the Decade", "Honour teams, picked by decade."),
                     ("contact-org", "Club organisation chart: executive, general committee and cricket operations", "The full organisation chart."),
                     ("sponsors", "Our Sponsors page opening with the Gold sponsor", "Sponsors, ordered by tier."),
                     ("sponsors-silver", "Silver and Bronze sponsor tiers with logos and descriptions", "Silver and Bronze tiers."),
@@ -121,9 +146,11 @@ HAND_PAGES: dict[str, dict] = {
                     ("register-training", "Weekly training times for every program", "Training times for every program."),
                     ("register-faq", "Common questions: an FAQ about joining the club", "The FAQ, also published as structured data for search."),
                     ("juniors", "Junior Cricket page introducing Cricket Blast", "Junior pathway: Cricket Blast first."),
+                    ("cricket-blast", "Cricket Blast page with registration and email buttons and an at-a-glance panel", "Cricket Blast, the entry-level program."),
                     ("juniors-comp", "Junior Competitive Cricket section with age groups and training", "Junior competitive teams."),
                     ("seniors", "Senior Cricket program page", "Senior cricket."),
                     ("smash", "Smash Series Cricket page for women and girls", "Smash Series for women and girls."),
+                    ("womens", "Women’s and Girls’ Cricket page with a team photo and training times", "The women’s and girls’ program."),
                     ("veterans", "Veterans Cricket program page", "Veterans cricket."),
                     ("governance", "Governance page with the constitution", "Governance: the constitution first."),
                     ("governance-safety", "Child Safety and Member Protection documents with previews", "Child-safety and member-protection policies."),
@@ -148,6 +175,8 @@ HAND_PAGES: dict[str, dict] = {
                     ("phone-stats", "Stats hub on a phone with player search and club totals", "Stats hub."),
                     ("phone-player", "Player page header on a phone", "Player page."),
                     ("phone-player-2", "Player page Overview tab with the career arc chart on a phone", "Career arc."),
+                    ("phone-quiz", "Panthers Quiz on a phone with a Start a quick ten button", "The club quiz."),
+                    ("phone-ground", "Interactive 3D model of the ground on a phone", "Explore the ground."),
                     ("phone-events", "Events calendar on a phone", "Calendar."),
                     ("phone-register", "Registration page on a phone", "Registration."),
                     ("phone-juniors", "Junior Cricket page on a phone", "Juniors."),
@@ -163,12 +192,12 @@ HAND_PAGES: dict[str, dict] = {
                 "columns": 3,
                 "shots": [
                     ("tv-sponsor", "TV slide spotlighting the Gold sponsor", "Gold sponsor spotlight."),
+                    ("tv-silver", "TV slide for a Silver sponsor", "Silver sponsors."),
                     ("tv-seniors", "TV slide: upcoming senior games", "Upcoming senior games."),
-                    ("tv-juniors", "TV slide: upcoming junior games", "Upcoming junior games."),
-                    ("tv-forecast", "TV slide: 7-day forecast with game days marked", "7-day forecast, game days marked."),
-                    ("tv-sixes", "TV slide: a highlight clip of a six from the weekend", "Sixes from the weekend, as muted clips."),
+                    ("tv-forecast", "TV slide: 7-day forecast at the ground", "7-day forecast at the ground."),
+                    ("tv-quiz", "TV slide: a Panthers Quiz question with four answers", "A quiz question…"),
+                    ("tv-quiz-answer", "TV slide: the same quiz question with the right answer in green", "…and its answer."),
                     ("tv-news", "TV slide: latest news with a QR code", "Latest news, with a QR code."),
-                    ("tv-results", "TV slide: latest results for every team", "Every team’s latest result."),
                     ("tv-roundup-1st", "TV slide: 1st XI round-up with scorecard and ladder", "Team round-up: result and ladder."),
                     ("tv-roundup-t20", "TV slide: T20 XI round-up", "T20 round-up."),
                     ("tv-roundup-fast9s", "TV slide: Fast 9s round-up", "Junior round-up."),
@@ -179,36 +208,13 @@ HAND_PAGES: dict[str, dict] = {
                     ("tv-records-team", "TV slide: all-time records by team", "All-time records by team."),
                     ("tv-records-club", "TV slide: club record holders with career averages", "Club record holders."),
                     ("tv-milestones", "TV slide: Senior Milestone Watch, runs and games to go", "Milestone watch."),
-                    ("tv-on-this-day", "TV slide: On This Day, past fifties, hundreds and wicket hauls on today’s date", "On this day in club history."),
                     ("tv-committee", "TV slide: club committee", "The committee."),
+                    ("tv-general-committee", "TV slide: general committee and their roles", "The general committee."),
                     ("tv-operations", "TV slide: cricket operations roles", "Cricket operations."),
                     ("tv-socials", "TV slide: the club’s social accounts", "Socials."),
                     ("tv-mailing-list", "TV slide: join the mailing list, with a QR code", "Mailing-list QR code."),
                     ("tv-review", "TV slide: leave a Google review, with a QR code", "Google review QR code."),
                     ("tv-join", "TV slide: Join the Panthers, with a registration QR code", "Registration QR code."),
-                ],
-            },
-            "admin": {
-                "title": "Admin portal",
-                "intro": "The invite-only portal the committee runs the club from. Shown here from a local copy with an empty demo database, so no members’ details appear; the highlights screens use real Play Cricket data.",
-                "folder": "tour",
-                "columns": 2,
-                "shots": [
-                    ("admin-dashboard", "Admin portal news posts screen with the dark sidebar", "News posts: live, scheduled and drafts."),
-                    ("admin-create-post", "Write a news post form: headline, author, teams, cover photo, rich-text editor and publish options", "Writing a post, with scheduling and an optional email to the list."),
-                    ("admin-match-reports", "Match reports list of completed games with a write-the-report link on each", "Every completed game, ready for a report."),
-                    ("admin-match-report-editor", "Match report editor with the game banner, rich-text editor and a panel to drop in highlight clips", "Match report editor, with highlight clips to drop in."),
-                    ("admin-highlights-list", "Match highlights list of games that have video, filtered by team and season", "Games with video, ready to cut."),
-                    ("admin-highlights-editor", "Highlights editor: video type, clip length, format, intro and sponsor settings above a viewer showing the branded match intro card", "The highlights editor, on its branded intro card. It renders the MP4 in the browser."),
-                    ("admin-highlights-reel", "Highlights editor in Reel 9:16 format with the vertical intro card", "The same video as a 9:16 reel for TikTok and Instagram."),
-                    ("admin-player-highlights", "Player highlights clip checklist for Cooper Denny, grouped by game, with five clips ticked", "Career reels: tick clips from any game a player has played."),
-                    ("admin-events", "Club calendar admin screen", "The club calendar."),
-                    ("admin-create-event", "Add an event form with audience, repeat options, date and location", "One-off and recurring events."),
-                    ("admin-players", "Player profiles grid with search and filters", "Player profiles."),
-                    ("admin-player-profile", "Player profile editor: headshot, bio and sponsor fields", "Headshot, bio and a player sponsor."),
-                    ("admin-send-email", "Send an email composer: Written update or Flyer, recipients, timing and a message editor", "Composing an email: who gets it and when."),
-                    ("admin-sent-emails", "Email history screen with filters for sent and scheduled emails", "Email history."),
-                    ("admin-subscribers", "Mailing list screen: add a person, CSV import, filters and the subscriber table", "The mailing list, with PlayHQ imports and segments."),
                 ],
             },
             "email": {
@@ -221,8 +227,6 @@ HAND_PAGES: dict[str, dict] = {
                     ("email-match-report", "Match report email with a link to the full write-up", "A match report email."),
                     ("email-flyer", "Flyer email: a full-width poster image and a call to action", "A flyer email."),
                     ("email-welcome", "Welcome email for new subscribers", "The welcome email for new sign-ups."),
-                    ("email-admin-invite", "Admin invite email with a set-up-your-sign-in button", "An admin invite."),
-                    ("email-admin-notification", "Admin notification of a new mailing-list sign-up", "A new-sign-up alert for admins."),
                 ],
             },
         },
@@ -240,33 +244,34 @@ HAND_PAGES: dict[str, dict] = {
 <p>I made the case to the committee for a site the club owns, not a page on a platform, and built a working prototype in the first ten days (65 commits). The alternatives on the table were a site builder at $360–$420 a year, or $2,000+ up front for an agency site that would cost more every time it changed. The plan instead was free hosting (GitHub and Netlify), with the domain the only fixed cost. And the goal was never just a website: it was one place for the club’s history, its weekly cricket and its communications, documented well enough that it doesn’t depend on me.</p>
 
 <h2 id="tour">What’s on it</h2>
-<p>The highlights are below. The <a href="#feature-tour">feature tour</a> at the end of the page has every screen: 120 screenshots of the public site, the clubroom TV, the admin portal and the emails.</p>
+<p>The highlights are below. The <a href="#feature-tour">feature tour</a> at the end of the page has every public screen: 124 screenshots of the site, the clubroom TV and the emails.</p>
 <div class="cd-gallery">
   <figure class="cd-figure">
-    <img src="player-profile.webp" width="1600" height="950" loading="lazy" alt="Player page for Cooper Denny: 108 games, 1,433 runs, 117 wickets, all-time club ranks, and tabs for batting, bowling, fielding, teammates, matches and seasons">
-    <figcaption>A player page (mine): career figures, all-time club ranks, and tabs for batting, bowling, fielding, teammates, matches and seasons. Every player has one.</figcaption>
+    <img src="player-profile.webp" width="1600" height="950" loading="lazy" alt="Player page for Cooper Denny: 111 games, 1,451 runs, 118 wickets, and tabs for batting, bowling, fielding, teammates, matches and seasons">
+    <figcaption>A player page (mine): career figures, and tabs for batting, bowling, fielding, teammates, matches and seasons. Every player has one.</figcaption>
   </figure>
   <figure class="cd-figure">
-    <img src="phone-views.webp" width="1600" height="1125" loading="lazy" alt="Three phone screenshots of epcc.org.au: the homepage with a Register to play button, a match centre showing Eildon Park 2nd XI 6/124 beating FTG Footballers 122, and the stats hub showing 818 players, 320,731 runs and 15,631 wickets over 37 seasons">
-    <figcaption>Built for the phone first: homepage, a match centre, and the stats hub (818 players, 320,731 runs, 15,631 wickets).</figcaption>
+    <img src="phone-views.webp" width="1600" height="1125" loading="lazy" alt="Three phone screenshots of epcc.org.au: the homepage with a Register to play button, a match centre showing Eildon Park 1st XI 5/178 beating Knoxfield 174, and the stats hub showing 819 players, 321,917 runs and 15,709 wickets over 37 seasons">
+    <figcaption>Built for the phone first: homepage, a match centre, and the stats hub (819 players, 321,917 runs, 15,709 wickets in January 2027).</figcaption>
   </figure>
   <div class="cd-gallery cd-gallery--2">
     <figure class="cd-figure">
-      <img src="record-holders.webp" width="1600" height="718" loading="lazy" alt="Record holders: career leaders for runs, wickets, games and not outs, filterable by XI">
+      <img src="record-holders.webp" width="1600" height="788" loading="lazy" alt="Record holders: career leaders for runs, wickets, games and not outs, filterable by XI">
       <figcaption>Record holders: career leaders, best seasons and single-game records, filterable by XI.</figcaption>
     </figure>
     <figure class="cd-figure">
-      <img src="match-centre-worm.webp" width="1600" height="708" loading="lazy" alt="Match centre worm graph comparing both teams' runs by over, with wickets marked">
+      <img src="match-centre-worm.webp" width="1600" height="788" loading="lazy" alt="Match centre worm graph comparing both teams' runs by over, with wickets marked">
       <figcaption>Match centre: worm, Manhattan and run-rate graphs from Play Cricket’s ball-by-ball data.</figcaption>
     </figure>
   </div>
   <figure class="cd-figure">
-    <img src="clubroom-tv.webp" width="1600" height="902" loading="lazy" alt="Four slides from the clubroom TV: a 1st XI round-up with scorecard and ladder, upcoming senior games, the latest results for every team, and a 7-day forecast with game days marked">
+    <img src="clubroom-tv.webp" width="1600" height="902" loading="lazy" alt="Four slides from the clubroom TV: a 1st XI round-up with scorecard and ladder, upcoming senior games, players closing in on milestones, and a 7-day forecast">
     <figcaption>The clubroom TV at <code>/tv</code>: a self-refreshing slideshow of live scores, round-ups, ladders, results, forecasts, milestones and sponsors, on the TV in the clubrooms.</figcaption>
   </figure>
 </div>
 <ul>
   <li><strong>Stats hub</strong>: club totals, record holders, an explorer of every career and season, and a page per player with match-by-match deep dives (every innings and spell, worms, dismissals, partnerships, teammates, milestones).</li>
+  <li><strong>Seasons, rivals and records</strong>: a page per season, opponent and ground, milestones to watch, on this day, and a quiz generated from the club’s own stats.</li>
   <li><strong>Match centre</strong> for every game: scorecard, ball-by-ball, highlight clips, graphs, weather, line-ups and the match report.</li>
   <li><strong>Admin portal</strong>, invite-only with three roles: news with scheduled publishing, match reports, the events calendar, player profiles, and a mailing list with segments and PlayHQ registration imports.</li>
   <li><strong>Email platform</strong> on Amazon SES: branded News and Flyer templates, segment-targeted and scheduled sends, inbox previews, self-service unsubscribe, sent history.</li>
@@ -400,14 +405,14 @@ HAND_PAGES: dict[str, dict] = {
 </ol>
 
 <h2 id="feature-tour">Feature tour</h2>
-<p>Every part of the site, screen by screen. Public pages were captured from the live site in November 2026. The admin portal was rendered from the same code on a local copy with an empty demo database, so no member’s details appear. Emails use the repository’s sample content. Select any screenshot to open it full size.</p>
+<p>Every part of the public site, screen by screen. Open a group to see its screenshots. Public pages were captured from the live site in January 2027. The admin portal is invite-only, so it isn’t shown. Emails use the repository’s sample content. Select a screenshot for the full-size version.</p>
 <!-- cd:gallery:home -->
 <!-- cd:gallery:match -->
 <!-- cd:gallery:stats -->
+<!-- cd:gallery:history -->
 <!-- cd:gallery:club -->
 <!-- cd:gallery:phone -->
 <!-- cd:gallery:tv -->
-<!-- cd:gallery:admin -->
 <!-- cd:gallery:email -->
 """,
     },
@@ -604,8 +609,8 @@ REPORT_PAGES: dict[str, dict] = {
         ],
     },
     "h2h-arbitrage-finder": {
-        "description": "An R pipeline by Cooper Denny that pulls live head-to-head odds from 12 Australian bookmakers via The Odds API and flags guaranteed-profit (arbitrage) markets.",
-        "lede": "An R pipeline that pulls live head-to-head odds from 12 Australian bookmakers through The Odds API, adjusts for exchange commission, and flags any market where backing every outcome locks in a profit.",
+        "description": "An R pipeline by Cooper Denny that pulls live head-to-head odds from 13 Australian bookmakers via The Odds API and flags guaranteed-profit (arbitrage) markets.",
+        "lede": "An R pipeline that pulls live head-to-head odds from 13 Australian bookmakers through The Odds API, adjusts for exchange commission, and flags any market where backing every outcome locks in a profit.",
         "meta": None,  # filled in from the report: "Snapshot: <date> · …"
         "stack": ["R", "REST API (The Odds API)", "oddsapiR", "tidyverse", "DT"],
         "actions": [
@@ -615,7 +620,7 @@ REPORT_PAGES: dict[str, dict] = {
         "glance": {
             "question": "Bookmakers price the same game differently. How often do those gaps add up to a guaranteed profit, and how big is it?",
             "did": [
-                "Queried every active sport through The Odds API and collected head-to-head odds from 12 Australian bookmakers.",
+                "Queried every active sport through The Odds API and collected head-to-head odds from 13 Australian bookmakers.",
                 "Kept the best price for each outcome, netted off Betfair commission, and converted lay odds to their back-bet equivalent.",
                 "Summed the implied probabilities. Any market whose book adds up to under 100% is an arbitrage.",
             ],

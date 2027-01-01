@@ -80,9 +80,7 @@ body.cd-report {
   line-height: 0.95 !important;
   letter-spacing: 0.005em;
   text-transform: uppercase;
-  margin: 48px 0 14px !important;
-  padding-top: 14px;
-  border-top: 2px solid var(--rule-heavy);
+  margin: 56px 0 14px !important;
 }
 .cd-report .section.level2 > h2 {
   font-size: 1.1875rem !important;

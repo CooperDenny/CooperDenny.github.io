@@ -42,11 +42,11 @@ export type Link = {
   href: string;
 };
 
-/** A project row on the home page (and optionally the CV). */
+/** A project on the home page (and optionally the CV). */
 export type Project = {
   slug: string;
   title: string;
-  /** One sentence for the home-page row. Full detail lives on the project page. */
+  /** One sentence for the home page. Full detail lives on the project page. */
   oneLiner: string;
   /** Longer description, used on the CV. */
   summary: string;
@@ -56,38 +56,11 @@ export type Project = {
   onResume?: boolean;
   /** CV bullets for a bigger project; without them the CV shows `summary` as one bullet. */
   resumeBullets?: string[];
-  /** With a screenshot, the home page gives the project a full entry instead of a row. */
-  shot?: Screenshot;
 };
 
-/** A titled, compact list of secondary projects (rendered as links, not cards). */
-export type ProjectList = {
-  title: string;
-  projects: Project[];
-};
-
-/** One player's season: the model's tally, the votes they polled, and where that placed them. */
-export type PlayerResult = { player: string; team: string; predicted: number; actual: number; rank: number };
-
-/** A season the model was tested on without having seen it. */
-export type ModelSeason = {
-  year: number;
-  /** What it got right and wrong, in a sentence or two. */
-  note: string;
-  /** How often it found the best player on the ground. */
-  hitRate: string;
-  /** From content/brownlow-results.json, in the model's order. */
-  results: PlayerResult[];
-};
-
-/** A screenshot shown as evidence beside a project. */
-export type Screenshot = { src: string; width: number; height: number; alt: string; caption: string };
-
-/** The featured project: a project plus its results and how it improved. */
+/** The project that leads the CV: a project plus its results and how it improved. On the home page it is one of many (D41). */
 export type FeaturedProject = Project & {
   metrics: Metric[];
-  /** The home page's evidence: the model's picks against the real count, by season. */
-  leaderboard: { title: string; seasons: ModelSeason[]; initial: number };
   iteration: string;
 };
 

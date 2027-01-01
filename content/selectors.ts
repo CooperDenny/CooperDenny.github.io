@@ -7,11 +7,9 @@ import type {
   ContactLinks,
   FeaturedProject,
   Job,
-  ModelSeason,
   Profile,
   Project,
   ResumeEntry,
-  Screenshot,
   SkillGroup,
 } from '@/content/types';
 
@@ -67,31 +65,8 @@ export const HOME_HIGHLIGHTS = 3;
 /** A job's leading highlights for the home page (put the strongest first in profile.ts). */
 export const homeHighlights = (job: Job) => job.highlights.slice(0, HOME_HIGHLIGHTS);
 
-/** Projects with a screenshot get a full entry on the home page; the rest are rows. */
-export const projectsWithShots = (projects: Project[]) =>
-  projects.filter((p): p is Project & { shot: Screenshot } => p.shot !== undefined);
-export const projectsWithoutShots = (projects: Project[]) => projects.filter((p) => !p.shot);
-
-/** The biggest tally across every season, so each season's leaderboard is drawn to the same scale. */
-const maxVotes = (seasons: ModelSeason[]) =>
-  Math.max(...seasons.flatMap((s) => s.results.flatMap((r) => [r.predicted, r.actual])));
-
-/** Where one leaderboard row's two marks sit, as shares of the longest line. */
-export type RowMarks = { model: number; actual: number; from: number; length: number };
-
-/**
- * Row `row`'s marks in every season, in season order. Each row carries all of them, so CSS alone can slide
- * the marks from one season to the next (D38).
- */
-export function rowMarks(seasons: ModelSeason[], row: number): RowMarks[] {
-  const max = maxVotes(seasons);
-  return seasons.map(({ results }) => {
-    const r = results[row];
-    const model = (r?.predicted ?? 0) / max;
-    const actual = (r?.actual ?? 0) / max;
-    return { model, actual, from: Math.min(model, actual), length: Math.abs(model - actual) };
-  });
-}
+/** Every project on the home page, in display order. All of them get the same entry (D41). */
+export const homeProjects = (featured: FeaturedProject, projects: Project[]): Project[] => [featured, ...projects];
 
 /** "Data Scientist at PlayHQ": the hero's plain role line. */
 export const roleAt = (p: Pick<Profile, 'role' | 'employer'>) => `${p.role} at ${p.employer}`;

@@ -4,8 +4,8 @@ import Experience from '@/components/home/Experience';
 import Hero from '@/components/home/Hero';
 import Projects from '@/components/home/Projects';
 import Skills from '@/components/home/Skills';
+import { homeProjects } from '@/content/selectors';
 import {
-  earlierProjects,
   education,
   experience,
   featuredProject,
@@ -21,10 +21,10 @@ export default function Home() {
     <>
       <Hero profile={profile} />
       <Experience jobs={experience} />
-      <Projects featured={featuredProject} projects={projects} earlier={earlierProjects} />
+      <Projects projects={homeProjects(featuredProject, projects)} />
       <Skills groups={skills} />
       <Education education={education} />
-      <Contact name={profile.name} contact={profile.contact} />
+      <Contact contact={profile.contact} />
     </>
   );
 }

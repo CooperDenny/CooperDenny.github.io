@@ -3,7 +3,7 @@ import { SECTIONS } from '@/content/sections';
 import type { SkillGroup } from '@/content/types';
 import { commaList } from '@/lib/format';
 
-/** Skills section: one ruled row per group, the skills as a plain comma-separated line (keyword-scannable). */
+/** Skills section: one row per group, the skills as a plain comma-separated line (keyword-scannable). */
 export default function Skills({ groups }: { groups: SkillGroup[] }) {
   return (
     <Section section={SECTIONS.skills}>
