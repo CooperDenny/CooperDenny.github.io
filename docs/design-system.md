@@ -193,7 +193,7 @@ Home-page and CV styles live in `app/globals.css`, in BEM-style blocks (`.block_
 | `.entry__head` | Experience, Education | Small logo beside the title and organisation |
 | `.hero__photo`, `.hero__role` | Hero | The round profile picture with its ink ring; the plain role line |
 | `.delivery` | Hero + `ui/CricketBall` | The name's underline: an ink rule that draws as the SVG ball rolls to rest just past its end |
-| `.projects`, `.project` | Projects, ProjectEntry | One grid, two columns from 861px; a 16:9 picture above each, every project at the same size ([D42](decisions.md#d42-every-project-gets-even-weight)) |
+| `.projects`, `.project` | Projects, ProjectEntry | One grid, two columns from 600px with a 16:9 picture above each (phones get text only), every project at the same size ([D42](decisions.md#d42-every-project-gets-even-weight)) |
 | `.contact`, `.footer` | Contact, Footer | The navy close of the page: page tokens remapped to `--close-*`, kept to one short block |
 | `.contact__list`, `.contact__item` | Contact | Rows: icon, label, value (label above value on phones) |
 | `.logo` (+ `--wide`) | `ui/Logo` | Small white logo tile with a hairline edge |

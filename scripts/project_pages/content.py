@@ -403,8 +403,8 @@ HAND_PAGES: dict[str, dict] = {
 """,
     },
     "melbourne-pedestrian-counting": {
-        "description": "Interactive Power BI dashboard by Cooper Denny analysing hourly pedestrian counts from about 100 City of Melbourne sensors since 2010.",
-        "lede": "An interactive Power BI dashboard over the City of Melbourne’s pedestrian sensor network (hourly counts from about 100 locations, January 2010 to October 2024), built to show how foot traffic shifts by hour, weekday and year.",
+        "description": "A static Power BI dashboard by Cooper Denny on hourly pedestrian counts from about 100 City of Melbourne sensors, January 2010 to October 2024, built to keep developing data visualisation skills.",
+        "lede": "A static dashboard I created to keep building my data visualisation skills in Power BI. It covers the City of Melbourne’s pedestrian sensors (hourly counts from about 100 locations, January 2010 to October 2024) and shows how foot traffic shifts by hour, weekday and year. The data doesn’t refresh; the filters still work.",
         "stack": ["Python", "Jupyter", "Power BI", "DAX"],
         "actions": [
             {"label": "Open dashboard full screen", "href": "https://app.powerbi.com/view?r=eyJrIjoiMTdlMDVjYTItODBmMC00ZWQxLWFhNmItYzQ3NzMxYzlmNzJmIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9&pageName=61de34a7e603f2eee3b6", "icon": "external"},
@@ -443,20 +443,20 @@ HAND_PAGES: dict[str, dict] = {
 """,
     },
     "victorian-property-prices-dashboard": {
-        "description": "Interactive Power BI report by Cooper Denny on Victorian property sales: median prices, year-on-year change and suburb-level maps.",
-        "lede": "An interactive Power BI report on Victorian residential property sales. Compare median prices and year-on-year change by region, suburb and property type, and see every sale on a map.",
+        "description": "A static Power BI dashboard by Cooper Denny on 944 Victorian property sales from October and November 2018, built to keep developing data visualisation skills.",
+        "lede": "A static dashboard I created to keep building my data visualisation skills in Power BI. It covers 944 Victorian property sales from 26 October to 6 November 2018: compare median prices by region, suburb and property type, and see the sales on a map. The data doesn’t refresh; the filters still work.",
         "stack": ["Power BI", "Power Query", "DAX"],
         "actions": [
             {"label": "Open dashboard full screen", "href": "https://app.powerbi.com/view?r=eyJrIjoiMmM1YmQwNzMtMzkwOS00NWYxLWJlZDItZTAzOWZiMTQ0MmFkIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9", "icon": "external"},
         ],
         "glance": {
-            "question": "How do property prices differ across Victoria’s regions and suburbs, and which way are they moving?",
+            "question": "How did property prices differ across Victoria’s regions and suburbs over two weeks in late 2018?",
             "did": [
-                "Cleaned a Kaggle dataset of Victorian property sales in Power Query: removed irrelevant rows, fixed data errors, and reshaped columns for geographic and time analysis.",
-                "Wrote DAX measures for median sale price and year-on-year change.",
+                "Cleaned a Kaggle dataset of Victorian property sales in Power Query: removed irrelevant rows, fixed data errors, and reshaped columns for geographic analysis.",
+                "Wrote a DAX measure for median sale price.",
                 "Built a map of sold properties with slicers for region, suburb and property attributes.",
             ],
-            "outcome": "A self-serve report where anyone can drill from the whole state down to a single suburb and see prices, recent sales and the trend in a few clicks.",
+            "outcome": "A one-page dashboard where anyone can filter from the whole state down to a single suburb and see its sales and median price in a few clicks.",
         },
         "body": """
 <h2>The dashboard</h2>
@@ -471,14 +471,14 @@ HAND_PAGES: dict[str, dict] = {
   <li><strong>Map</strong>: every sold property plotted across Victoria.</li>
   <li><strong>Filter</strong> by region, suburb and property attributes with slicers.</li>
   <li><strong>Compare</strong> prices, locations and key attributes in interactive tables.</li>
-  <li><strong>Track</strong> median prices and year-on-year change with calculated measures.</li>
+  <li><strong>See the median price</strong> update as you filter.</li>
 </ul>
 
 <h2>Data and preparation</h2>
 <p>The source is a Kaggle dataset of Victorian property sales, with location, price, property type and sale date for each sale. Preparation was done entirely in Power BI:</p>
 <ul>
-  <li><strong>Power Query</strong>: filtered out irrelevant entries, corrected data errors, and transformed columns to support geographic and time-based analysis.</li>
-  <li><strong>DAX</strong>: calculated columns and measures for median prices and year-on-year trends.</li>
+  <li><strong>Power Query</strong>: filtered out irrelevant entries, corrected data errors, and transformed columns to support geographic analysis.</li>
+  <li><strong>DAX</strong>: calculated columns and a measure for median price.</li>
 </ul>
 """,
     },

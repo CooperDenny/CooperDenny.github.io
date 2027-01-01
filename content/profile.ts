@@ -198,9 +198,9 @@ export const projects: Project[] = [
     links: [{ label: 'View on GitHub', href: 'https://github.com/CooperDenny/CricketStatsHub' }],
   },
   pageProject('melbourne-pedestrian-counting', {
-    oneLiner: 'Python pipeline over ~100 city sensors (hourly, 2010 to 2024) into a Power BI dashboard with rolling trends.',
+    oneLiner: 'A static dashboard I created to keep building my data visualisation skills: hourly counts from ~100 city sensors, 2010 to 2024, prepared in Python.',
     summary:
-      'Python pipeline over the City of Melbourne’s hourly sensor files (~100 sensors, January 2010 to October 2024) feeding an interactive Power BI dashboard with 4- and 52-week rolling averages and mapped sensor locations.',
+      'Python pipeline over the City of Melbourne’s hourly sensor files (~100 sensors, January 2010 to October 2024) feeding a static Power BI dashboard with 4- and 52-week rolling averages and mapped sensor locations.',
     stack: ['Python', 'Jupyter', 'Power BI'],
     image: {
       src: '/images/projects/pedestrians.webp',
@@ -209,9 +209,9 @@ export const projects: Project[] = [
     linkLabel: 'Open the dashboard',
   }),
   pageProject('victorian-property-prices-dashboard', {
-    oneLiner: 'Power BI view of 944 Victorian property sales from late 2018: cleaned in Power Query, median prices in DAX, every sale on a map.',
+    oneLiner: 'A static dashboard I created to keep building my data visualisation skills: 944 Victorian property sales from late 2018, with median prices and a map.',
     summary:
-      'Interactive Power BI view of Victorian property sales: Power Query cleaning, DAX measures for median prices and year-on-year change, and suburb-level mapping.',
+      'Static Power BI dashboard of 944 Victorian property sales from late 2018: Power Query cleaning, median prices in DAX and a map of the sales.',
     stack: ['Power BI', 'DAX', 'Power Query'],
     image: {
       src: '/images/projects/property.webp',

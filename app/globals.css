@@ -779,7 +779,8 @@ a:hover > .drawn {
 }
 
 /* ---------- Projects ----------
-   One grid, every project at the same size (D42): picture, title, a sentence, tools, links. */
+   One grid, every project at the same size (D42): picture, title, a sentence, tools, links.
+   Phones get no picture: too small to read, and six of them cost a screen and a half (D44). */
 
 .projects {
   display: grid;
@@ -791,6 +792,7 @@ a:hover > .drawn {
   flex-direction: column;
 }
 .project__image {
+  display: none; /* lazy, so phones don't download it either */
   width: 100%;
   height: auto;
   margin-bottom: 16px;
@@ -817,9 +819,17 @@ a:hover > .drawn {
   margin-top: auto; /* links line up along a row */
   padding-top: 4px;
 }
-@media (min-width: 861px) {
+@media (min-width: 600px) {
   .projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 28px;
+  }
+  .project__image {
+    display: block;
+  }
+}
+@media (min-width: 861px) {
+  .projects {
     gap: 56px 48px;
     margin-top: 32px;
   }

@@ -528,6 +528,8 @@ When editing the page, keep to these rules; then it needs no routine refresh. Sc
 
 **Decision.** Each project opens on one 16:9 picture of the real thing. The club platform and the two Power BI dashboards are screenshots. The Brownlow and arbitrage pictures are charts that `scripts/build-project-images.mjs` draws from the published reports, so they can't disagree with them. CricketStatsHub has no public page to capture, so its picture is a sketch of what goes in and comes out, all from its own summary.
 
+Pictures show from 600px, where the grid has two columns. Phones get none: at that width the charts can't be read, and six pictures took 3.5 screens where the text alone takes under two.
+
 **Consequences.** A new project needs a picture before it can be listed (`image` is required). The drawn ones need re-running after a re-knit. Dashboard screenshots bring their own colours, which D40 allows.
 
 ### D45. The case study is skimmable first
