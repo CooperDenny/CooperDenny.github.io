@@ -572,13 +572,15 @@ body.cd-page {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-/* Each screenshot gallery is a native <details> drop-down, closed until asked for (D43). */
-.cd-tour {
+/* Drop-downs: screenshot galleries and the case study's detail, native <details>, closed until asked for (D43, D45). */
+.cd-tour,
+.cd-fold {
   margin: 8px 0 0;
   background: var(--bg-alt);
   border-radius: var(--radius-sm);
 }
-.cd-tour > summary {
+.cd-tour > summary,
+.cd-fold > summary {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -587,24 +589,29 @@ body.cd-page {
   cursor: pointer;
   list-style: none;
 }
-.cd-tour > summary::-webkit-details-marker {
+.cd-tour > summary::-webkit-details-marker,
+.cd-fold > summary::-webkit-details-marker {
   display: none;
 }
-.cd-tour > summary h3 {
+.cd-tour > summary h3,
+.cd-fold > summary h3 {
   margin: 0;
 }
-.cd-tour > summary:hover h3 {
+.cd-tour > summary:hover h3,
+.cd-fold > summary:hover h3 {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
-.cd-tour__count {
+.cd-tour__count,
+.cd-fold__note {
   margin-left: auto;
   font-size: 0.875rem;
   color: var(--text-muted);
   white-space: nowrap;
 }
-.cd-tour > summary::after {
+.cd-tour > summary::after,
+.cd-fold > summary::after {
   content: '';
   flex: none;
   width: 8px;
@@ -614,7 +621,8 @@ body.cd-page {
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
-.cd-tour[open] > summary::after {
+.cd-tour[open] > summary::after,
+.cd-fold[open] > summary::after {
   margin-top: 4px;
   transform: rotate(225deg);
 }
@@ -625,7 +633,8 @@ body.cd-page {
 .cd-tour > p {
   margin-block: 4px;
 }
-.cd-tour[open] {
+.cd-tour[open],
+.cd-fold[open] {
   padding-bottom: 20px;
 }
 .cd-tour .cd-gallery {
@@ -835,42 +844,21 @@ body.cd-page {
   }
 }
 
-/* ---------- Entries: decisions, war stories (rows, not cards) ---------- */
-.cd-cards {
-  display: grid;
+/* ---------- Entries: decisions, war stories (folded rows; .cd-fold is styled with .cd-tour) ---------- */
+.cd-folds {
   margin: 16px 0 24px;
 }
-.cd-card {
-  padding: 12px 0;
+.cd-fold > :not(summary) {
+  margin-inline: 16px;
 }
-.cd-card h3 {
-  margin: 0 !important;
-  font-size: 1.0625rem !important;
-}
-.cd-card p {
-  margin: 0 0 8px !important;
-  font-size: 0.9375rem !important;
-  line-height: 1.55 !important;
-}
-.cd-card p:last-child {
-  margin-bottom: 0 !important;
-}
-/* The record's number and area: a plain line under its heading. */
-.cd-card .cd-card__tag {
-  margin: 2px 0 8px !important;
-  font-size: 0.8125rem !important;
-  color: var(--text-faint) !important;
+.cd-fold p {
+  margin-block: 0 10px;
+  font-size: 0.9375rem;
 }
 .cd-card__k {
   margin-right: 6px;
   font-weight: 700;
   color: var(--text);
-}
-@media (min-width: 600px) {
-  .cd-cards--2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 32px;
-  }
 }
 
 /* ---------- Timeline: a ledger, the period in the left column ---------- */

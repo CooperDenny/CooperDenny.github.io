@@ -52,13 +52,15 @@ export type Project = {
   summary: string;
   stack: string[];
   links: Link[];
+  /** The home page's picture of it: 960×540, in public/images/projects/ (D44). */
+  image: { src: string; alt: string };
   /** Include on the printed CV. */
   onResume?: boolean;
   /** CV bullets for a bigger project; without them the CV shows `summary` as one bullet. */
   resumeBullets?: string[];
 };
 
-/** The project that leads the CV: a project plus its results and how it improved. On the home page it is one of many (D41). */
+/** The project that leads the CV: a project plus its results and how it improved. On the home page it is one of many (D42). */
 export type FeaturedProject = Project & {
   metrics: Metric[];
   iteration: string;

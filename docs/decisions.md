@@ -49,6 +49,8 @@ Each record has the **context** (the problem), the **decision**, and its **conse
 | [D41](#d41-grey-and-paper-sections-instead-of-rules) | Grey and paper sections instead of rules (*replaces D32's ruled rows and D38's ending on the name*) |
 | [D42](#d42-every-project-gets-even-weight) | Every project gets even weight on the home page (*replaces D20 and D36*) |
 | [D43](#d43-the-feature-tour-folds-away-and-leaves-out-the-admin-portal) | The feature tour folds away and leaves out the admin portal (*amends D23*) |
+| [D44](#d44-every-project-has-one-picture-the-same-size) | Every project has one picture, the same size (*amends D42*) |
+| [D45](#d45-the-case-study-is-skimmable-first) | The cricket club case study is skimmable first; the home page is 960px wide |
 
 ---
 
@@ -508,7 +510,7 @@ When editing the page, keep to these rules; then it needs no routine refresh. Sc
 
 **Decision.** One grid, one entry component: title, one sentence, tools, links. The Brownlow model is still a single entry linking to every season, and comes first only by order. "Earlier work" is merged into the same list. There is no separate Projects page: with six projects it would repeat the home page and add a click. The leaderboard, its generated results file, the script that made it and its CI check are deleted; git history has them.
 
-**Consequences.** The home page no longer shows results or a product screenshot, so each one-liner has to carry its project. The evidence is one click away, on the project pages. The CV is unaffected: it still leads with the Brownlow model and its metrics.
+**Consequences.** [D44](#d44-every-project-has-one-picture-the-same-size) later gave each project one picture. The CV is unaffected: it still leads with the Brownlow model and its metrics.
 
 ### D43. The feature tour folds away and leaves out the admin portal
 
@@ -519,3 +521,21 @@ When editing the page, keep to these rules; then it needs no routine refresh. Sc
 - Each gallery is a native `<details>`, closed by default, labelled with its screenshot count. It needs no JavaScript, and a closed gallery's images are never downloaded.
 
 **Consequences.** Visitors see the five large images under "What's on it" and open what interests them. The old admin screenshots remain in git history.
+
+### D44. Every project has one picture, the same size
+
+**Context.** With D42's even weight, Projects was six blocks of text and nothing to look at.
+
+**Decision.** Each project opens on one 16:9 picture of the real thing. The club platform and the two Power BI dashboards are screenshots. The Brownlow and arbitrage pictures are charts that `scripts/build-project-images.mjs` draws from the published reports, so they can't disagree with them. CricketStatsHub has no public page to capture, so its picture is a sketch of what goes in and comes out, all from its own summary.
+
+**Consequences.** A new project needs a picture before it can be listed (`image` is required). The drawn ones need re-running after a re-knit. Dashboard screenshots bring their own colours, which D40 allows.
+
+### D45. The case study is skimmable first
+
+**Context.** On desktop the home page's text stopped well short of the right edge, and the cricket club case study was too long for most recruiters to finish.
+
+**Decision.**
+- `--container` is 960px, down from 1120px, so the 14rem date column plus a comfortable line of text fills the page.
+- The case study's decisions, hard problems and timeline are drop-downs: the headings read as a summary, and the detail is one click away. The brief is shorter, two of the workflow points are cut, and the main screens are a 2×2 grid. About 1,000 words show by default, down from about 1,850.
+
+**Consequences.** Headings on folded entries must make sense alone, because most readers see only those.

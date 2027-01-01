@@ -779,7 +779,7 @@ a:hover > .drawn {
 }
 
 /* ---------- Projects ----------
-   One grid, every project at the same size (D41): title, a sentence, tools, links. */
+   One grid, every project at the same size (D42): picture, title, a sentence, tools, links. */
 
 .projects {
   display: grid;
@@ -789,6 +789,13 @@ a:hover > .drawn {
 .project {
   display: flex;
   flex-direction: column;
+}
+.project__image {
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
 }
 .project h3 {
   font-family: var(--font-display);
@@ -813,7 +820,7 @@ a:hover > .drawn {
 @media (min-width: 861px) {
   .projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 48px 64px;
+    gap: 56px 48px;
     margin-top: 32px;
   }
   .project h3 {

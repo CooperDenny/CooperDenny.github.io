@@ -92,7 +92,7 @@ The navy hero and its `--hero-*` tokens ([D31](decisions.md#d31-the-hero-is-a-na
 | `--ease-out` / `--ease-ball` | cubic-béziers | General easing / a ball decelerating |
 | `--dur-fast` / `--dur` | `160ms` / `280ms` | Colour changes / movement |
 | `--tap` | `44px` | Minimum touch-target size |
-| `--container` | `1120px` | Max content width (home page) |
+| `--container` | `960px` | Max content width (home page) |
 | `--gutter` | `16px` → `24px` at ≥ 600px | Horizontal page padding |
 | `--nav-h` | `56px` → `64px` at ≥ 861px | Sticky nav height (also offsets anchor scrolling) |
 | `--section-y` | `48px` → `64px` → `80px` | Vertical section padding |
@@ -193,7 +193,7 @@ Home-page and CV styles live in `app/globals.css`, in BEM-style blocks (`.block_
 | `.entry__head` | Experience, Education | Small logo beside the title and organisation |
 | `.hero__photo`, `.hero__role` | Hero | The round profile picture with its ink ring; the plain role line |
 | `.delivery` | Hero + `ui/CricketBall` | The name's underline: an ink rule that draws as the SVG ball rolls to rest just past its end |
-| `.projects`, `.project` | Projects, ProjectEntry | One grid, two columns from 861px; every project at the same size ([D42](decisions.md#d42-every-project-gets-even-weight)) |
+| `.projects`, `.project` | Projects, ProjectEntry | One grid, two columns from 861px; a 16:9 picture above each, every project at the same size ([D42](decisions.md#d42-every-project-gets-even-weight)) |
 | `.contact`, `.footer` | Contact, Footer | The navy close of the page: page tokens remapped to `--close-*`, kept to one short block |
 | `.contact__list`, `.contact__item` | Contact | Rows: icon, label, value (label above value on phones) |
 | `.logo` (+ `--wide`) | `ui/Logo` | Small white logo tile with a hairline edge |

@@ -3,7 +3,7 @@ import Section from '@/components/ui/Section';
 import { SECTIONS } from '@/content/sections';
 import type { Project } from '@/content/types';
 
-/** Projects section: one grid, every project at the same size (D41). */
+/** Projects section: one grid, every project at the same size (D42). */
 export default function Projects({ projects }: { projects: Project[] }) {
   return (
     <Section section={SECTIONS.projects}>

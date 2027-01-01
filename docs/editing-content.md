@@ -113,7 +113,7 @@ Put the file in `public/images/` as `logo-<name>.webp`, **at most 240px on the l
 
 ## Projects
 
-The home page shows every project in one grid, each at the same size: title, one sentence, tools and links ([why](decisions.md#d42-every-project-gets-even-weight)). The list is `featuredProject` (the Brownlow model, which also leads the CV) followed by `projects`, in order, all in [`content/profile.ts`](../content/profile.ts). To move a project up or down, move its entry.
+The home page shows every project in one grid, each at the same size: picture, title, one sentence, tools and links ([why](decisions.md#d42-every-project-gets-even-weight)). The list is `featuredProject` (the Brownlow model, which also leads the CV) followed by `projects`, in order, all in [`content/profile.ts`](../content/profile.ts). To move a project up or down, move its entry.
 
 ### Edit a project
 
@@ -158,6 +158,7 @@ External links open in a new tab automatically, because `https://` URLs are dete
         oneLiner: 'One sentence a recruiter will read.',
      summary: 'Two sentences for the CV.',
      stack: ['Python', 'dbt'],
+     image: { src: '/images/projects/my-project.webp', alt: 'What the picture shows' },
      linkLabel: 'Read the write-up',
    }),
    ```
@@ -165,6 +166,10 @@ External links open in a new tab automatically, because `https://` URLs are dete
 The sitemap picks up the new page automatically. If you register a page in `projects.json` but give it no copy, the generator refuses to run and names the page. A `pageProject` slug that isn't in `projects.json` fails the Next build with `Unknown project page "<slug>"`.
 
 To put a project on the printed CV, add `onResume: true` to its card, and check the CV still [fits two pages](#the-cv). The CV shows its `summary` as one bullet; for a bigger project, give it `resumeBullets: ['…', '…']` instead (the club platform has four).
+
+### Project pictures
+
+Every project needs an `image` (`src` and `alt`): a 960×540 WebP in `public/images/projects/`, showing the real thing ([why](decisions.md#d44-every-project-has-one-picture-the-same-size)). `brownlow`, `arbitrage` and `cricket-stats-hub` are drawn by `node scripts/build-project-images.mjs`; run it after re-knitting the 2024 Brownlow or arbitrage report, and update the `alt` if the numbers changed. The other three are screenshots: replace the file.
 
 ### The Brownlow model
 

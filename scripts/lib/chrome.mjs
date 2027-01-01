@@ -1,5 +1,5 @@
 // Headless Chrome, driven from the command line, so the scripts need no npm dependency.
-// Used by build-cv-pdf.mjs and build-share-assets.mjs.
+// Used by build-cv-pdf.mjs, build-project-images.mjs and build-share-assets.mjs.
 
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';

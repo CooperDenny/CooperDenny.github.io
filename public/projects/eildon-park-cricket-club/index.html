@@ -60,33 +60,27 @@
 <nav class="cd-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#brief">The brief</a></li><li><a href="#tour">What’s on it</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#data">The data</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#problems">Hard problems</a></li><li><a href="#workflow">How I build it</a></li><li><a href="#iterating">Still iterating</a></li><li><a href="#feature-tour" class="cd-toc__key">Feature tour</a></li></ol></nav>
 <article class="cd-article">
 <h2 id="brief">The brief</h2>
-<p>Eildon Park is a community club in Rowville, in Melbourne’s south-east, with senior, veteran, junior and women’s teams. In early 2026 its online presence was Facebook, Instagram and a dormant Team App page. Nobody searching for a club to join would find it, sponsors had nothing to be shown on, and match reports disappeared down a feed within a week.</p>
-<p>I made the case to the committee for a site the club owns, not a page on a platform, and built a working prototype in the first ten days (65 commits). The alternatives on the table were a site builder at $360–$420 a year, or $2,000+ up front for an agency site that would cost more every time it changed. The plan instead was free hosting (GitHub and Netlify), with the domain the only fixed cost. And the goal was never just a website: it was one place for the club’s history, its weekly cricket and its communications, documented well enough that it doesn’t depend on me.</p>
+<p>Eildon Park is a community club in Rowville, in Melbourne’s south-east, with senior, veteran, junior and women’s teams. In early 2026 it had Facebook, Instagram and a dormant Team App page: nobody searching for a club would find it, sponsors had nothing to be shown on, and match reports were gone from the feed within a week.</p>
+<p>I made the case to the committee for a site the club owns and built a working prototype in the first ten days. The alternatives were a site builder at $360–$420 a year, or $2,000+ up front for an agency. This runs on free hosting, with the domain the only fixed cost, and is documented well enough that it doesn’t depend on me.</p>
 
 <h2 id="tour">What’s on it</h2>
 <p>The highlights are below. The <a href="#feature-tour">feature tour</a> at the end of the page has every public screen: 124 screenshots of the site, the clubroom TV and the emails.</p>
-<div class="cd-gallery">
+<div class="cd-gallery cd-gallery--2">
   <figure class="cd-figure">
     <img src="player-profile.webp" width="1600" height="950" loading="lazy" alt="Player page for Cooper Denny: 111 games, 1,451 runs, 118 wickets, and tabs for batting, bowling, fielding, teammates, matches and seasons">
-    <figcaption>A player page (mine): career figures, and tabs for batting, bowling, fielding, teammates, matches and seasons. Every player has one.</figcaption>
+    <figcaption>A player page (mine): career figures and seven tabs of detail. Every player has one.</figcaption>
   </figure>
   <figure class="cd-figure">
     <img src="phone-views.webp" width="1600" height="1125" loading="lazy" alt="Three phone screenshots of epcc.org.au: the homepage with a Register to play button, a match centre showing Eildon Park 1st XI 5/178 beating Knoxfield 174, and the stats hub showing 819 players, 321,917 runs and 15,709 wickets over 37 seasons">
     <figcaption>Built for the phone first: homepage, a match centre, and the stats hub (819 players, 321,917 runs, 15,709 wickets in January 2027).</figcaption>
   </figure>
-  <div class="cd-gallery cd-gallery--2">
-    <figure class="cd-figure">
-      <img src="record-holders.webp" width="1600" height="788" loading="lazy" alt="Record holders: career leaders for runs, wickets, games and not outs, filterable by XI">
-      <figcaption>Record holders: career leaders, best seasons and single-game records, filterable by XI.</figcaption>
-    </figure>
     <figure class="cd-figure">
       <img src="match-centre-worm.webp" width="1600" height="788" loading="lazy" alt="Match centre worm graph comparing both teams' runs by over, with wickets marked">
       <figcaption>Match centre: worm, Manhattan and run-rate graphs from Play Cricket’s ball-by-ball data.</figcaption>
     </figure>
-  </div>
   <figure class="cd-figure">
     <img src="clubroom-tv.webp" width="1600" height="902" loading="lazy" alt="Four slides from the clubroom TV: a 1st XI round-up with scorecard and ladder, upcoming senior games, players closing in on milestones, and a 7-day forecast">
-    <figcaption>The clubroom TV at <code>/tv</code>: a self-refreshing slideshow of live scores, round-ups, ladders, results, forecasts, milestones and sponsors, on the TV in the clubrooms.</figcaption>
+    <figcaption>The clubroom TV at <code>/tv</code>: a self-refreshing slideshow on the TV in the clubrooms.</figcaption>
   </figure>
 </div>
 <ul>
@@ -141,64 +135,55 @@
 <p>Adding a season takes no work at all: the leaderboards, profiles and records follow the games.</p>
 
 <h2 id="decisions">Decisions that hold it up</h2>
-<p>Each load-bearing choice is written down as an architecture decision record: the context that forced it, the decision, and what it costs. Six of them:</p>
-<div class="cd-cards cd-cards--2">
-  <div class="cd-card">
-    <h3>Public pages are static</h3>
-    <p class="cd-card__tag">ADR 0003 · Performance</p>
+<p>Each load-bearing choice is written down as an architecture decision record: the context that forced it, the decision, and what it costs. Open any of these six:</p>
+<div class="cd-folds">
+  <details class="cd-fold">
+    <summary><h3>Public pages are static</h3> <span class="cd-fold__note">Performance</span></summary>
     <p><span class="cd-card__k">Why</span>The homepage once took 1.7–3.5 s to first byte, because one Supabase client read cookies, which silently makes a whole route render per request.</p>
     <p><span class="cd-card__k">Cost</span>Data can be up to one cache window old, so every write refreshes exactly the pages it changes.</p>
-  </div>
-  <div class="cd-card">
-    <h3>The unofficial API fails soft</h3>
-    <p class="cd-card__tag">ADR 0007 · Reliability</p>
+  </details>
+  <details class="cd-fold">
+    <summary><h3>The unofficial API fails soft</h3> <span class="cd-fold__note">Reliability</span></summary>
     <p><span class="cd-card__k">Why</span>Play Cricket’s API is reverse-engineered, with no documentation or SLA, and endpoints that disagree on shape.</p>
     <p><span class="cd-card__k">Cost</span>In an outage a section renders empty, never a broken page. New fields are checked against live responses before they’re used.</p>
-  </div>
-  <div class="cd-card">
-    <h3>Invite-only, checked twice</h3>
-    <p class="cd-card__tag">ADR 0004 · Security</p>
+  </details>
+  <details class="cd-fold">
+    <summary><h3>Invite-only, checked twice</h3> <span class="cd-fold__note">Security</span></summary>
     <p><span class="cd-card__k">Why</span>The site holds a mailing list of members’ and parents’ emails. A login only proves someone has an account.</p>
     <p><span class="cd-card__k">Cost</span>Every Server Action checks the admin’s role, and every database policy checks it again. Personal data has no public read path.</p>
-  </div>
-  <div class="cd-card">
-    <h3>Sends are resumable batches</h3>
-    <p class="cd-card__tag">ADR 0006 · Email</p>
+  </details>
+  <details class="cd-fold">
+    <summary><h3>Sends are resumable batches</h3> <span class="cd-fold__note">Email</span></summary>
     <p><span class="cd-card__k">Why</span>400+ recipients at SES’s 14 a second outlasts a serverless function. A killed send once left no record of who was missed.</p>
     <p><span class="cd-card__k">Cost</span>At most one batch of 60 can be duplicated if a process dies mid-batch.</p>
-  </div>
-  <div class="cd-card">
-    <h3>Archive plus live, one model</h3>
-    <p class="cd-card__tag">ADR 0008 · Data</p>
+  </details>
+  <details class="cd-fold">
+    <summary><h3>Archive plus live, one model</h3> <span class="cd-fold__note">Data</span></summary>
     <p><span class="cd-card__k">Why</span>Thirty-six seasons predate Play Cricket’s data, and Play Cricket’s own figures are sometimes wrong.</p>
     <p><span class="cd-card__k">Cost</span>Two sources to reconcile, by a name map and an explicit override rule rather than by hand.</p>
-  </div>
-  <div class="cd-card">
-    <h3>An MCP server, hand-written</h3>
-    <p class="cd-card__tag">ADR 0011 · AI</p>
+  </details>
+  <details class="cd-fold">
+    <summary><h3>An MCP server, hand-written</h3> <span class="cd-fold__note">AI</span></summary>
     <p><span class="cd-card__k">Why</span>Assistants answer from whatever page they happen to fetch, which can’t answer “how many runs has X made?” for 800+ players.</p>
     <p><span class="cd-card__k">Cost</span>About 100 lines, no dependency, checked against the official SDK client. Read-only and public data only, so it needs no auth.</p>
-  </div>
+  </details>
 </div>
 
 <h2 id="problems">Hard problems</h2>
-<p>The bugs worth telling are the ones that changed how the system is built.</p>
-<div class="cd-cards">
-  <div class="cd-card">
-    <h3>Middleware doesn’t protect Server Actions</h3>
-    <p class="cd-card__tag">Security</p>
+<p>The bugs worth telling are the ones that changed how the system is built. Three of them:</p>
+<div class="cd-folds">
+  <details class="cd-fold">
+    <summary><h3>Middleware doesn’t protect Server Actions</h3> <span class="cd-fold__note">Security</span></summary>
     <p>Next.js makes every export of a <code>'use server'</code> module callable from any page that imports one of them, so an admin-only write behind a protected route isn’t protected at all. I closed it by checking the admin at the top of every action and on uploads, split the actions into one module per domain, and made “every action starts with an auth check” the first rule in the rulebook, with row-level security in Postgres as the backstop.</p>
-  </div>
-  <div class="cd-card">
-    <h3>A rendering bug only production could see</h3>
-    <p class="cd-card__tag">In-browser video</p>
+  </details>
+  <details class="cd-fold">
+    <summary><h3>A rendering bug only production could see</h3> <span class="cd-fold__note">In-browser video</span></summary>
     <p>The highlights editor renders MP4s in the browser: hls.js streams each clip into a hidden video element, frames go through WebCodecs’ <code>VideoEncoder</code> into <code>mp4-muxer</code>, and the animated intros are rasterised through SVG <code>&lt;foreignObject&gt;</code>. On the live site, every intro frame failed with “The source image cannot be decoded”. The cause: production’s minified CSS writes font variables in double quotes, which cut an inline <code>style=""</code> attribute short. Development CSS uses single quotes, so it never showed up locally. Moving the declarations into a <code>&lt;style&gt;</code> block fixed it. The same feature also taught me that the muxer rejects every chunk unless the first frame sits at timestamp exactly zero.</p>
-  </div>
-  <div class="cd-card">
-    <h3>Dates that lie about their time zone</h3>
-    <p class="cd-card__tag">Data</p>
+  </details>
+  <details class="cd-fold">
+    <summary><h3>Dates that lie about their time zone</h3> <span class="cd-fold__note">Data</span></summary>
     <p>Older Play Cricket records store local Melbourne times labelled <code>+00:00</code>, and Netlify runs in UTC, so a naive conversion puts games on the wrong day. Play Cricket dates are now read exactly as written, club-side dates go through one Melbourne time-zone module, and the single-match endpoint, which isn’t shaped like the team list, has its quirks recorded where the next change will see them.</p>
-  </div>
+  </details>
 </div>
 
 <h2 id="workflow">How I build it</h2>
@@ -207,9 +192,7 @@
   <li><strong>A rulebook, not a wiki.</strong> <code>CLAUDE.md</code> holds the non-negotiable rules, each one there because breaking it caused, or would cause, an outage, a security hole or silent data loss, and each linked to the doc that explains it.</li>
   <li><strong>Decisions on record.</strong> Architecture decision records (eleven by November 2026), so a later change can’t quietly undo what an earlier one was protecting.</li>
   <li><strong>Docs ship with the code.</strong> 40+ Markdown documents (architecture, features, runbooks, a design system, a security model), updated in the same pull request as the change they describe.</li>
-  <li><strong>A definition of done.</strong> Lint, type-check and production build clean, the change tried in a browser at phone width, and a pull-request template that lists any manual steps outside the code.</li>
   <li><strong>Repeatable jobs as skills.</strong> A custom Claude Code skill writes a match report from a game’s Play Cricket scorecard, with season context from both teams’ earlier rounds, and publishes it to the database.</li>
-  <li><strong>Cost discipline.</strong> Netlify build minutes are rationed, so documentation-only pushes skip the build, and player pages render on first visit rather than at build time.</li>
 </ul>
 
 <h2 id="iterating">Still iterating</h2>
@@ -219,6 +202,8 @@
   <ol class="cd-chart__bars" style="--n:9"><li class="cd-chart__bar" style="--v:0.455"><span class="cd-chart__value">65<span class="cd-sr"> commits</span></span><span class="cd-chart__fill" aria-hidden="true"></span><span class="cd-chart__label">Mar</span></li><li class="cd-chart__bar" style="--v:0.105"><span class="cd-chart__value">15<span class="cd-sr"> commits</span></span><span class="cd-chart__fill" aria-hidden="true"></span><span class="cd-chart__label">Apr</span></li><li class="cd-chart__bar" style="--v:0.280"><span class="cd-chart__value">40<span class="cd-sr"> commits</span></span><span class="cd-chart__fill" aria-hidden="true"></span><span class="cd-chart__label">May</span></li><li class="cd-chart__bar" style="--v:0.091"><span class="cd-chart__value">13<span class="cd-sr"> commits</span></span><span class="cd-chart__fill" aria-hidden="true"></span><span class="cd-chart__label">Jun</span></li><li class="cd-chart__bar" style="--v:1.000"><span class="cd-chart__value">143<span class="cd-sr"> commits</span></span><span class="cd-chart__fill" aria-hidden="true"></span><span class="cd-chart__label">Jul</span></li><li class="cd-chart__bar" style="--v:0.762"><span class="cd-chart__value">109<span class="cd-sr"> commits</span></span><span class="cd-chart__fill" aria-hidden="true"></span><span class="cd-chart__label">Aug</span></li><li class="cd-chart__bar" style="--v:0.140"><span class="cd-chart__value">20<span class="cd-sr"> commits</span></span><span class="cd-chart__fill" aria-hidden="true"></span><span class="cd-chart__label">Sep</span></li><li class="cd-chart__bar" style="--v:0.629"><span class="cd-chart__value">90<span class="cd-sr"> commits</span></span><span class="cd-chart__fill" aria-hidden="true"></span><span class="cd-chart__label">Oct</span></li><li class="cd-chart__bar" style="--v:0.252"><span class="cd-chart__value">36<span class="cd-sr"> commits</span></span><span class="cd-chart__fill" aria-hidden="true"></span><span class="cd-chart__label">Nov</span></li></ol>
   <figcaption>531 commits from 22 March to 16 November 2026, merge commits included. The peaks are the Play Cricket integration and email platform (July–August) and the highlights editor, live stats and clubroom TV (October). November is a part month.</figcaption>
 </figure>
+<details class="cd-fold">
+  <summary><h3>What shipped, month by month</h3></summary>
 <ol class="cd-timeline">
   <li><span class="cd-timeline__when">March</span><h3>Prototype for the committee</h3><p>News, the first stats page, committee, sponsors, weather and a season countdown, in ten days.</p></li>
   <li><span class="cd-timeline__when">April – June</span><h3>Foundations</h3><p>SEO and analytics, a formal design system with tokens and primitives, governance documents, and the first <code>CLAUDE.md</code>.</p></li>
@@ -227,6 +212,7 @@
   <li><span class="cd-timeline__when">November</span><h3>Hardening and AI discoverability</h3><p>Admin actions split by domain, the documentation restructured around eleven ADRs, then <code>/llms.txt</code>, a club FAQ, one structured-data entity and the public MCP server.</p></li>
   <li class="cd-timeline__now"><span class="cd-timeline__when">Since</span><h3>The same loop</h3><p>Fixes and features through each season, every one through a pull request, and every lesson into the rulebook.</p></li>
 </ol>
+</details>
 
 <h2 id="feature-tour">Feature tour</h2>
 <p>Every part of the public site, screen by screen. Open a group to see its screenshots. Public pages were captured from the live site in January 2027. The admin portal is invite-only, so it isn’t shown. Emails use the repository’s sample content. Select a screenshot for the full-size version.</p>

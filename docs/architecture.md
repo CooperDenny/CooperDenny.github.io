@@ -259,8 +259,9 @@ scripts/
   build-project-pages.py         CLI entry point (build, or --check)
   project_pages/                 The generator package — see docs/project-pages.md
   build-cv-pdf.mjs               Prints /cv/ to the downloadable PDF; last step of npm run build
+  build-project-images.mjs       Draws three of the home page's project pictures from the reports (run by hand, commit the result)
   build-share-assets.mjs         Draws the link-preview card and home-screen icon (run by hand, commit the result)
-  lib/chrome.mjs                 Headless Chrome and a local file server, shared by the two scripts above
+  lib/chrome.mjs                 Headless Chrome and a local file server, shared by the three scripts above
 
 next.config.js                   output: 'export', trailingSlash: true
 tailwind.config.ts               Preflight disabled (see decision D03)

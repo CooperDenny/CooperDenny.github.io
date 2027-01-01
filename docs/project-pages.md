@@ -105,7 +105,7 @@ Hand-page bodies are plain HTML using these `site.css` classes (all token-colour
 | `cd-figure`, `cd-gallery`, `cd-gallery--2` | Screenshots with captions; `--2` puts two side by side from 861px |
 | `cd-embed`, `cd-embed-actions` | A Power BI iframe with a full-screen link |
 | `cd-arch`, `cd-arch__lane`, `cd-arch__lane--core`, `cd-arch__nodes` | A system map: lanes under ink rules (navy for `--core`), parts as ruled rows; lanes stack with ↓ arrows on phones and sit in three columns with → arrows from 861px |
-| `cd-cards`, `cd-cards--2`, `cd-card`, `cd-card__tag`, `cd-card__k` | Ruled entries (not boxes) for decisions or problems; `--2` is two columns from 600px. Put `__tag` (e.g. "ADR 0003 · Performance") as a `<p>` **after** the `<h3>`, never above it; `__k` is a bold inline label such as "Why" |
+| `cd-folds`, `cd-fold`, `cd-fold__note`, `cd-card__k` | Decisions or problems as drop-downs: a `<details class="cd-fold">` whose `<summary>` holds the `<h3>` and a short `__note` (e.g. "Security") after it; `__k` is a bold inline label such as "Why" ([D45](decisions.md#d45-the-case-study-is-skimmable-first)) |
 | `cd-timeline`, `cd-timeline__when`, `cd-timeline__now` | A ruled timeline: the period in a left column from 600px; `__now` marks the latest period in navy |
 | `cd-sr` | Visually hidden text for screen readers |
 | `cd-tour`, `cd-gallery--3`, `cd-figure__zoom` | Rendered by the generator for `galleries` (don't hand-write them): a titled grid, three columns from 861px (two from 600px), and thumbnails that link to their full-size copy |

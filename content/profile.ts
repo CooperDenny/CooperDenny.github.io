@@ -107,7 +107,7 @@ export const experience: Job[] = [
   },
 ];
 
-/** The Brownlow model: one entry for every season. It leads the CV; on the home page it is one project of many (D41). */
+/** The Brownlow model: one entry for every season. It leads the CV; on the home page it is one project of many (D42). */
 export const featuredProject: FeaturedProject = {
   slug: 'afl-brownlow',
   title: 'AFL Brownlow Medal Prediction Model',
@@ -138,6 +138,10 @@ export const featuredProject: FeaturedProject = {
   iteration:
     'v1 (2023) over-rated ruckmen such as Max Gawn; v2 (2024) added player position, lifting r from 0.885 to 0.928 and cutting MAE from 2.17 to 2.01. In 2025 it found the 3-vote player in 59% of games, its best yet.',
   stack: ['R', 'Ordinal regression', 'tidyverse', 'Feature engineering'],
+  image: {
+    src: '/images/projects/brownlow.webp',
+    alt: 'The 2024 model’s top five players, predicted and actual votes: Patrick Cripps and Nick Daicos first and second in both',
+  },
   onResume: true,
   links: [
     { label: '2024 write-up', href: pageHref('afl-brownlow-2024') },
@@ -154,6 +158,10 @@ export const projects: Project[] = [
       'Built and run epcc.org.au solo with Claude Code (531 commits and 131 PRs in its first eight months): 36 seasons of club records joined to 1,100+ Play Cricket scorecards and live data for 800+ player pages, plus an invite-only admin portal, SES email platform, in-browser MP4 highlights editor and a public MCP server.',
     stack: ['Data modelling', 'Play Cricket API', 'Next.js', 'Supabase', 'Claude Code'],
     linkLabel: 'Read the case study',
+    image: {
+      src: '/images/projects/eildon-park.webp',
+      alt: 'A player page on epcc.org.au: photo, career figures and tabs for batting, bowling and fielding',
+    },
     moreLinks: [{ label: 'Visit epcc.org.au', href: 'https://epcc.org.au' }],
     onResume: true,
     resumeBullets: [
@@ -168,6 +176,10 @@ export const projects: Project[] = [
     summary:
       'Pulls live head-to-head odds from 13 Australian bookmakers via The Odds API, adjusts for exchange commission and back/lay pricing, and flags any market where the best implied probabilities sum to under 100%.',
     stack: ['R', 'REST API', 'tidyverse'],
+    image: {
+      src: '/images/projects/arbitrage.webp',
+      alt: 'Histogram of 498 betting markets by the cost of a guaranteed $100 back: one costs under $100, the rest cost more',
+    },
     linkLabel: 'Read the write-up',
     onResume: true,
   }),
@@ -178,6 +190,10 @@ export const projects: Project[] = [
     summary:
       'R library over Cricsheet (via cricketdata) that returns tidy ball-by-ball, per-innings batting and bowling, and match data for 40+ men’s and women’s international and domestic competitions, with a Big Bash League dashboard built on it.',
     stack: ['R', 'cricketdata', 'Data cleaning'],
+    image: {
+      src: '/images/projects/cricket-stats-hub.webp',
+      alt: 'Cricsheet data for 40+ competitions goes into the CricketStatsHub R library, which returns ball-by-ball, batting, bowling and match tables and feeds a BBL dashboard',
+    },
     onResume: true,
     links: [{ label: 'View on GitHub', href: 'https://github.com/CooperDenny/CricketStatsHub' }],
   },
@@ -186,13 +202,21 @@ export const projects: Project[] = [
     summary:
       'Python pipeline over the City of Melbourne’s hourly sensor files (~100 sensors, January 2010 to October 2024) feeding an interactive Power BI dashboard with 4- and 52-week rolling averages and mapped sensor locations.',
     stack: ['Python', 'Jupyter', 'Power BI'],
+    image: {
+      src: '/images/projects/pedestrians.webp',
+      alt: 'Power BI dashboard: a map of Melbourne’s pedestrian sensors beside charts of average hourly counts by weekday and year',
+    },
     linkLabel: 'Open the dashboard',
   }),
   pageProject('victorian-property-prices-dashboard', {
-    oneLiner: 'Power BI view of Victorian sales: cleaned in Power Query, DAX medians and year-on-year change, suburb maps.',
+    oneLiner: 'Power BI view of 944 Victorian property sales from late 2018: cleaned in Power Query, median prices in DAX, every sale on a map.',
     summary:
       'Interactive Power BI view of Victorian property sales: Power Query cleaning, DAX measures for median prices and year-on-year change, and suburb-level mapping.',
     stack: ['Power BI', 'DAX', 'Power Query'],
+    image: {
+      src: '/images/projects/property.webp',
+      alt: 'Power BI dashboard: 944 properties sold at a $651K median, with a sales table and a map of Victoria',
+    },
     linkLabel: 'Open the dashboard',
   }),
 ];

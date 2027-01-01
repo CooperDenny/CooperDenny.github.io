@@ -65,7 +65,7 @@ export const HOME_HIGHLIGHTS = 3;
 /** A job's leading highlights for the home page (put the strongest first in profile.ts). */
 export const homeHighlights = (job: Job) => job.highlights.slice(0, HOME_HIGHLIGHTS);
 
-/** Every project on the home page, in display order. All of them get the same entry (D41). */
+/** Every project on the home page, in display order. All of them get the same entry (D42). */
 export const homeProjects = (featured: FeaturedProject, projects: Project[]): Project[] => [featured, ...projects];
 
 /** "Data Scientist at PlayHQ": the hero's plain role line. */
