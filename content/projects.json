@@ -27,6 +27,11 @@
       "teaser": "A club’s whole platform, designed, built and run solo with Claude Code."
     },
     {
+      "slug": "cricket-stats-hub",
+      "title": "CricketStatsHub",
+      "teaser": "Ball-by-ball cricket data, cleaned into batting, bowling and match tables."
+    },
+    {
       "slug": "melbourne-pedestrian-counting",
       "title": "Melbourne Pedestrian Traffic Dashboard",
       "teaser": "~100 city sensors, hourly from 2010 to 2024, in Power BI."

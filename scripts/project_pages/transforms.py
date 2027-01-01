@@ -96,6 +96,37 @@ class SetTitle(Transform):
         return re.sub(r"<title>.*?</title>", f"<title>{html.escape(self.title)}</title>", src, count=1, flags=re.S)
 
 
+class SetLanguage(Transform):
+    """knitr leaves <html> without a language, so screen readers guess the accent."""
+
+    def apply(self, src: str) -> str:
+        return src.replace("<html>", '<html lang="en">', 1)
+
+
+class MarkMain(Transform):
+    """Make rmarkdown's container the page's main landmark, as <main> is on hand pages."""
+
+    def apply(self, src: str) -> str:
+        return src.replace('<div class="container-fluid main-container">', '<div class="container-fluid main-container" role="main">', 1)
+
+
+class DescribePlot(Transform):
+    """Alt text for a report's plot. knitr writes none; an image that has some is left alone."""
+
+    def __init__(self, alt: str):
+        self.alt = html.escape(alt, quote=True)
+
+    def apply(self, src: str) -> str:
+        def describe(m: "re.Match[str]") -> str:
+            tag = m.group(0)
+            if re.search(r'\salt="[^"]', tag):
+                return tag
+            tag = re.sub(r'\s(?:alt|aria-label|role)(?:="[^"]*")?(?=[\s/>])', "", tag)
+            return tag.replace("<img", f'<img alt="{self.alt}"', 1)
+
+        return re.sub(r'<img\b[^>]*\ssrc="data:image[^>]*>', describe, src)
+
+
 class RemoveLegacyHeadAssets(Transform):
     """The per-folder rmd-styles.css, old Google Fonts link and Font Awesome are replaced by shared assets."""
 

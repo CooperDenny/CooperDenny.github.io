@@ -51,6 +51,10 @@ Each record has the **context** (the problem), the **decision**, and its **conse
 | [D43](#d43-the-feature-tour-folds-away-and-leaves-out-the-admin-portal) | The feature tour folds away and leaves out the admin portal (*amends D23*) |
 | [D44](#d44-every-project-has-one-picture-the-same-size) | Every project has one picture, the same size (*amends D42*) |
 | [D45](#d45-the-case-study-is-skimmable-first) | The cricket club case study is skimmable first; the home page is 960px wide |
+| [D46](#d46-small-things-that-make-it-shareable) | Link previews per project, page cross-fades, a ball you can bowl again, and `/llms.txt` |
+| [D47](#d47-cricketstatshub-is-about-the-cleaning-and-datasets-live-with-their-code) | CricketStatsHub is about the cleaning, and datasets live with their code |
+| [D48](#d48-the-write-ups-have-something-to-try) | The write-ups have something to try |
+| [D49](#d49-power-bi-loads-when-asked-for) | Power BI loads when asked for |
 
 ---
 
@@ -526,7 +530,7 @@ When editing the page, keep to these rules; then it needs no routine refresh. Sc
 
 **Context.** With D42's even weight, Projects was six blocks of text and nothing to look at.
 
-**Decision.** Each project opens on one 16:9 picture of the real thing. The club platform and the two Power BI dashboards are screenshots. The Brownlow and arbitrage pictures are charts that `scripts/build-project-images.mjs` draws from the published reports, so they can't disagree with them. CricketStatsHub has no public page to capture, so its picture is a sketch of what goes in and comes out, all from its own summary.
+**Decision.** Each project opens on one 16:9 picture of the real thing. The club platform and the two Power BI dashboards are screenshots. The Brownlow and arbitrage pictures are charts that `scripts/build-project-images.mjs` draws from the published reports, so they can't disagree with them. CricketStatsHub is a function with no screen of its own, so its picture is a sketch of what goes in and comes out.
 
 Pictures show from 600px, where the grid has two columns. Phones get none: at that width the charts can't be read, and six pictures took 3.5 screens where the text alone takes under two.
 
@@ -541,3 +545,46 @@ Pictures show from 600px, where the grid has two columns. Phones get none: at th
 - The case study's decisions, hard problems and timeline are drop-downs: the headings read as a summary, and the detail is one click away. The brief is shorter, two of the workflow points are cut, and the main screens are a 2×2 grid. About 1,000 words show by default, down from about 1,850.
 
 **Consequences.** Headings on folded entries must make sense alone, because most readers see only those.
+
+### D46. Small things that make it shareable
+
+**Context.** Every page shared the same link preview, moving between pages flashed, and an AI assistant asked about Cooper had to piece the answer together from HTML.
+
+**Decision.**
+- Each project page has its own link-preview card: its title beside its picture. `scripts/build-project-images.mjs` draws them as JPEGs, because not every app previews WebP. The generator fails if a page's card is missing.
+- Pages cross-fade with CSS `@view-transition`, and the nav holds still. No JavaScript: browsers without it load pages as before, and it is off under reduced motion. The rule is in both `app/globals.css` and `public/projects/site.css`, because it must be on both pages to run.
+- Tapping the ball in the hero bowls it again. It is decoration, so screen readers and the Tab key skip it.
+- `/llms.txt` gives AI assistants the CV and projects as Markdown. `lib/llms.ts` builds it from the same content as the pages, with the professional contacts only.
+
+**Consequences.** A new project page needs an entry in the script's `PICTURES` list before the generator will build it.
+
+### D47. CricketStatsHub is about the cleaning, and datasets live with their code
+
+**Decision.**
+- CricketStatsHub has its own write-up: a pipeline diagram, the rules it applies and how the output is checked. It leaves out the repository's Big Bash dashboard, which Cooper wants redesigned before it is shown.
+- The two Brownlow CSVs (71 MB) are gone from `public/`. The 2023 and 2024 pages link to the [AFLBrownlowPredictor](https://github.com/CooperDenny/AFLBrownlowPredictor) repository instead, as 2025 already did.
+
+**Consequences.** Every figure on the CricketStatsHub page comes from that repository's README and commit history. The CSVs remain in this repository's git history, so a full clone is no smaller.
+
+### D48. The write-ups have something to try
+
+**Context.** The Brownlow write-ups each told one season's story, and the arbitrage page explained a sum the reader couldn't try.
+
+**Decision.**
+- All three Brownlow write-ups share an "All three seasons" section: a scorecard and a player lookup. `BrownlowSeasons` computes it from the season tables inside the reports, so it can't disagree with them. The one exception is the 3-vote rate, which comes from the pages' own metrics.
+- The scorecard leaves out accuracy, for the reasons in D11.
+- The arbitrage page has a two-way calculator. Its starting odds are made up, and the page says so.
+- Both sit in the generated header, above the untouched report. `public/projects/widgets.js` runs them, and each arrives with a worked example in the HTML, so nothing is blank without JavaScript.
+- The 404 page is a missing value.
+
+**Consequences.** Re-knitting one Brownlow report changes the section on all three pages, so commit all three.
+
+### D49. Power BI loads when asked for
+
+**Context.** An audit of every page at 390px and 1280px found each Power BI page downloading about 6 MB, nearly all of it the embedded dashboard. It also found the knitr reports without a page language, a main landmark, alt text on their plot, or a way to scroll wide tables by keyboard.
+
+**Decision.**
+- The two Power BI pages open on a picture of the dashboard that links to the full-screen version. The live embed is in a drop-down and loads when it is opened. The pages now download about 0.4 MB.
+- `SetLanguage`, `MarkMain` and `DescribePlot` fix the reports from outside, without touching their text. `widgets.js` makes their scrolling tables reachable by keyboard.
+
+**Consequences.** One minor finding is left: DataTables' row-number column has an empty heading, which comes from knitr.

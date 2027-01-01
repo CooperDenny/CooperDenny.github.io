@@ -279,7 +279,15 @@ a:hover > .drawn {
 
 /* ---------- Navigation ---------- */
 
+/* Cross-fade between pages where the browser supports it; public/projects/site.css has the same rule (D46).
+   The nav is named, so it holds still while the page under it fades. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
 .nav {
+  view-transition-name: nav;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -501,6 +509,33 @@ a:hover > .drawn {
   margin-top: -11px;
   filter: drop-shadow(0 2px 3px rgba(26, 23, 24, 0.3));
   animation: roll 900ms var(--ease-ball) 380ms both;
+}
+/* Tap the ball to bowl it again. The target is 44px however small the ball is. */
+.delivery__ball {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.delivery__ball::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--tap);
+  height: var(--tap);
+  transform: translate(-50%, -50%);
+}
+.delivery__ball svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.delivery--again .delivery__trail,
+.delivery--again .delivery__ball {
+  animation-delay: 0ms;
 }
 /* Motion only, never opacity: if animations stall (a background tab), the text is still there.
    It all runs once, in under two seconds, so the hero needs no pause button. */

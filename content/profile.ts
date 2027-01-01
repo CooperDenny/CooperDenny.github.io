@@ -136,7 +136,7 @@ export const featuredProject: FeaturedProject = {
     },
   ],
   iteration:
-    'v1 (2023) over-rated ruckmen such as Max Gawn; v2 (2024) added player position, lifting r from 0.885 to 0.928 and cutting MAE from 2.17 to 2.01. In 2025 it found the 3-vote player in 59% of games, its best yet.',
+    'v1 (2023) over-rated ruckmen such as Max Gawn; v2 (2024) added player position and scored r = 0.928 on its unseen season, against 0.885 for v1. In 2025 it found the 3-vote player in 59% of games, its best yet.',
   stack: ['R', 'Ordinal regression', 'tidyverse', 'Feature engineering'],
   image: {
     src: '/images/projects/brownlow.webp',
@@ -183,20 +183,18 @@ export const projects: Project[] = [
     linkLabel: 'Read the write-up',
     onResume: true,
   }),
-  {
-    slug: 'cricket-stats-hub',
-    title: 'CricketStatsHub',
-    oneLiner: 'An R library that fetches clean ball-by-ball, batting, bowling and match data for 40+ cricket competitions, plus a BBL dashboard.',
+  pageProject('cricket-stats-hub', {
+    oneLiner: 'An R function that extracts raw ball-by-ball data and cleans it into batting, bowling and match tables for 40+ cricket competitions.',
     summary:
-      'R library over Cricsheet (via cricketdata) that returns tidy ball-by-ball, per-innings batting and bowling, and match data for 40+ men’s and women’s international and domestic competitions, with a Big Bash League dashboard built on it.',
-    stack: ['R', 'cricketdata', 'Data cleaning'],
+      'R function that extracts Cricsheet’s ball-by-ball files and cleans them into tidy batting, bowling and match tables for 40+ men’s and women’s competitions, tested by reconciling 2,363 innings to their team totals.',
+    stack: ['R', 'tidyverse', 'cricketdata', 'Data cleaning'],
     image: {
       src: '/images/projects/cricket-stats-hub.webp',
-      alt: 'Cricsheet data for 40+ competitions goes into the CricketStatsHub R library, which returns ball-by-ball, batting, bowling and match tables and feeds a BBL dashboard',
+      alt: 'Raw Cricsheet data for 40+ competitions goes through CricketStatsHub, an R function, and comes out as ball-by-ball, batting, bowling and match tables',
     },
+    linkLabel: 'Read the write-up',
     onResume: true,
-    links: [{ label: 'View on GitHub', href: 'https://github.com/CooperDenny/CricketStatsHub' }],
-  },
+  }),
   pageProject('melbourne-pedestrian-counting', {
     oneLiner: 'A static dashboard I created to keep building my data visualisation skills: hourly counts from ~100 city sensors, 2010 to 2024, prepared in Python.',
     summary:

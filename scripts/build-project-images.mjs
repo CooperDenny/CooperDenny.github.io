@@ -1,4 +1,4 @@
-// Draws the home page's project images that aren't screenshots (D44), at 2x of their largest display size:
+// Draws the project pictures that aren't screenshots (D44), at 2x of their largest display size:
 //   brownlow.webp   the 2024 report's top five, predicted and actual votes
 //   arbitrage.webp  the arbitrage report's markets, by what backing every outcome costs
 //   cricket-stats-hub.webp  what the library takes in and returns
@@ -6,8 +6,9 @@
 // either report, look at the result, and commit it:
 //   node scripts/build-project-images.mjs
 // The other three (eildon-park, pedestrians, property) are screenshots, replaced by hand.
+// Then draws public/images/share/<slug>.jpg for every project page: its link-preview card, title beside picture (D46).
 
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findChrome, runChrome, withServer } from './lib/chrome.mjs';
@@ -18,7 +19,10 @@ const [WIDTH, HEIGHT] = [960, 540];
 
 const chrome = findChrome();
 if (!chrome) throw new Error('Chrome not found. Install Chrome or set CHROME_PATH.');
-const site = JSON.parse(await readFile(join(ROOT, 'config', 'site.json'), 'utf8'));
+const readJson = async (...path) => JSON.parse(await readFile(join(ROOT, ...path), 'utf8'));
+const site = await readJson('config', 'site.json');
+const who = await readJson('content', 'identity.json');
+const { pages } = await readJson('content', 'projects.json');
 
 /** The first data table in a report that has every named column, as one object per row. */
 async function table(slug, columns) {
@@ -47,10 +51,9 @@ const sheet = (css, body) => `<!DOCTYPE html>
 ${body}`;
 
 // Brownlow: one line per player, predicted against actual, from zero.
-const votes = (await table('afl-brownlow-2024', ['Player', 'Predicted.Votes', 'Actual.Votes'])).slice(0, 5);
 const MAX_VOTES = 50;
 const at = (v) => `${(100 * v) / MAX_VOTES}%`;
-const brownlow = sheet(
+const leaderboard = async (year) => sheet(
   `.key { display: flex; gap: 32px; margin: 8px 0 20px; }
    .key span { display: flex; align-items: center; gap: 12px; }
    .dot { width: 24px; height: 24px; border-radius: 50%; border: 5px solid var(--text); background: var(--bg-alt); }
@@ -61,9 +64,10 @@ const brownlow = sheet(
    .line i { position: absolute; top: 50%; transform: translate(-50%, -50%); }
    .line b { position: absolute; top: -2px; height: 6px; background: var(--text-faint); }
    .n { text-align: right; } .n--model { color: var(--accent); font-weight: 700; }`,
-  `<h1>Votes per player, 2024: the model’s top five</h1>
+  `<h1>Votes per player, ${year}: the model’s top five</h1>
    <p class="key"><span><i class="dot dot--model"></i>Predicted</span><span><i class="dot"></i>Actual</span></p>
-   <ul>${votes
+   <ul>${(await table(`afl-brownlow-${year}`, ['Player', 'Predicted.Votes', 'Actual.Votes']))
+     .slice(0, 5)
      .map(({ Player: name, 'Predicted.Votes': p, 'Actual.Votes': a }) => `<li><span>${name}</span>
        <span class="line"><b style="left:${at(Math.min(p, a))};width:${at(Math.abs(p - a))}"></b>
          <i class="dot" style="left:${at(a)}"></i><i class="dot dot--model" style="left:${at(p)}"></i></span>
@@ -112,23 +116,67 @@ const statsHub = sheet(
    ul { display: grid; gap: 12px; padding: 0; list-style: none; }
    li { padding: 14px 18px; border-radius: 8px; background: var(--surface); font-weight: 600; }`,
   `<div><p class="big">Cricsheet</p><p class="muted">40+ men’s and women’s competitions</p></div><div class="arrow">→</div>
-   <div class="lib"><p class="big">Cricket<br>StatsHub</p><p>An R library</p></div><div class="arrow">→</div>
-   <ul><li>Ball by ball</li><li>Batting innings</li><li>Bowling innings</li><li>Matches</li><li>BBL dashboard</li></ul>`,
+   <div class="lib"><p class="big">Cricket<br>StatsHub</p><p>An R function</p></div><div class="arrow">→</div>
+   <ul><li>Ball by ball</li><li>Batting innings</li><li>Bowling innings</li><li>Matches</li></ul>`,
 );
 
-const images = { brownlow, arbitrage, 'cricket-stats-hub': statsHub };
-await withServer(
-  PUBLIC,
-  (origin) =>
-    Promise.all(
-      Object.keys(images).map((name) =>
-        runChrome(chrome, [
-          `--window-size=${WIDTH},${HEIGHT}`,
-          `--screenshot=${join(PUBLIC, 'images', 'projects', `${name}.webp`)}`,
-          `${origin}/__${name}`,
-        ]),
-      ),
-    ),
-  Object.fromEntries(Object.entries(images).map(([name, html]) => [`/__${name}`, html])),
+const images = { brownlow: await leaderboard(2024), arbitrage, 'cricket-stats-hub': statsHub };
+
+// Link previews. Pictures come from public/images/projects/, except two seasons only the cards need.
+const CARD = { width: 1200, height: 630 };
+const PICTURES = {
+  'afl-brownlow-2024': 'brownlow',
+  'h2h-arbitrage-finder': 'arbitrage',
+  'eildon-park-cricket-club': 'eildon-park',
+  'cricket-stats-hub': 'cricket-stats-hub',
+  'melbourne-pedestrian-counting': 'pedestrians',
+  'victorian-property-prices-dashboard': 'property',
+};
+const extra = { 'afl-brownlow-2025': await leaderboard(2025), 'afl-brownlow-2023': await leaderboard(2023) };
+const undrawn = pages.filter(({ slug }) => !PICTURES[slug] && !extra[slug]);
+if (undrawn.length) throw new Error(`No picture for ${undrawn.map((p) => p.slug).join(', ')}: add it to PICTURES`);
+
+const card = ({ slug, title }) => `<!DOCTYPE html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="${site.fontsHref}">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { display: grid; grid-template-columns: minmax(0, 1fr) 736px; gap: 44px; align-items: center; width: ${CARD.width}px; height: ${CARD.height}px;
+         padding: 0 48px; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+  h1 { font: 900 68px/0.92 var(--font-display); text-transform: uppercase; }
+  p { margin-top: 28px; font-size: 30px; font-weight: 600; line-height: 1.25; color: var(--accent); }
+  .frame { width: 736px; height: 414px; overflow: hidden; border: 1px solid var(--rule); border-radius: 12px; }
+  .frame > * { display: block; width: ${WIDTH}px; height: ${HEIGHT}px; border: 0; transform: scale(${736 / WIDTH}); transform-origin: 0 0; }
+</style>
+<div><h1>${title.replace(/(?<=[a-z])(?=[A-Z])/g, '<wbr>')}</h1><p>${who.name}</p></div>
+<div class="frame">${extra[slug] ? `<iframe src="/__${slug}"></iframe>` : `<img src="/images/projects/${PICTURES[slug]}.webp" alt="">`}</div>`;
+
+const onServer = (pagesByPath, shots) =>
+  withServer(
+    PUBLIC,
+    async (origin) => {
+      // Four at a time: each is a whole Chrome.
+      for (let i = 0; i < shots.length; i += 4) {
+        await Promise.all(
+          shots.slice(i, i + 4).map(({ path, file, width, height }) =>
+            runChrome(chrome, [`--window-size=${width},${height}`, `--screenshot=${join(PUBLIC, 'images', file)}`, `${origin}${path}`]),
+          ),
+        );
+      }
+    },
+    pagesByPath,
+  );
+const inMemory = (entries) => Object.fromEntries(entries.map(([name, html]) => [`/__${name}`, html]));
+
+await mkdir(join(PUBLIC, 'images', 'share'), { recursive: true });
+await onServer(
+  inMemory(Object.entries(images)),
+  Object.keys(images).map((name) => ({ path: `/__${name}`, file: `projects/${name}.webp`, width: WIDTH, height: HEIGHT })),
+);
+await onServer(
+  inMemory([...Object.entries(extra), ...pages.map((page) => [`card-${page.slug}`, card(page)])]),
+  pages.map(({ slug }) => ({ path: `/__card-${slug}`, file: `share/${slug}.jpg`, ...CARD })),
 );
 console.log(`✓ public/images/projects/{${Object.keys(images).join(',')}}.webp (${costs.length} markets, ${under} under $100)`);
+console.log(`✓ public/images/share/: ${pages.length} link-preview cards`);

@@ -55,6 +55,24 @@ def read_datatables(src: str) -> list[DataTable]:
 
 # --- the arbitrage finder ------------------------------------------------------------
 
+# Arrives with a worked example; public/projects/widgets.js recalculates it as you type (D48).
+CALCULATOR = """<section class="cd-extra" id="calculator" aria-labelledby="cd-calc-title">
+  <h2 id="cd-calc-title">Try the maths</h2>
+  <p>Put in the best price for each side of a two-way market. These example odds are made up, and real ones are rarely this generous.</p>
+  <form class="cd-form" id="cd-calc">
+    <label>First team’s odds <input type="text" inputmode="decimal" name="a" value="2.10" autocomplete="off"></label>
+    <label>Second team’s odds <input type="text" inputmode="decimal" name="b" value="2.05" autocomplete="off"></label>
+    <label>Total to stake ($) <input type="text" inputmode="decimal" name="total" value="100" autocomplete="off"></label>
+  </form>
+  <div id="cd-calc-result" aria-live="polite"><dl class="cd-metrics">\
+<div class="cd-metric"><dt>Combined book (under 100% is an arbitrage)</dt><dd>96.40%</dd></div>\
+<div class="cd-metric"><dt>Stake on the first team</dt><dd>$49.40</dd></div>\
+<div class="cd-metric"><dt>Stake on the second team</dt><dd>$50.60</dd></div>\
+<div class="cd-metric"><dt>Paid back, whoever wins</dt><dd>$103.73</dd></div>\
+<div class="cd-metric"><dt>Guaranteed profit</dt><dd>$3.73 (3.73%)</dd></div></dl></div>
+  <p class="cd-extra__note">Ignores exchange commission, stake limits and prices moving between bets.</p>
+</section>"""
+
 @dataclass(frozen=True)
 class MarketScan:
     """Summary of one results table: one row per outcome, grouped into markets."""
@@ -91,7 +109,8 @@ class ArbitrageFacts(ReportExtension):
 
     def enrich(self, copy: PageCopy, src: str) -> PageCopy:
         h2h, back_lay = self._scans(src)
-        return copy.with_results(meta=self._meta(src), metrics=self._metrics(h2h, back_lay), note=self._finding(h2h, back_lay))
+        found = copy.with_results(meta=self._meta(src), metrics=self._metrics(h2h, back_lay), note=self._finding(h2h, back_lay))
+        return found.with_extra(CALCULATOR)
 
     def transforms(self) -> list[Transform]:
         return [RemoveUpdatedBullet()]

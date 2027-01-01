@@ -371,3 +371,13 @@ body.cd-report {
 .cd-report .rmd-download-bar {
   display: none !important;
 }
+
+/* Links in running text are underlined, not only coloured: the references, and links in the page header. */
+.cd-report #refs a,
+.cd-report .section p a,
+.cd-report .section li a,
+.cd-report .cd-glance a {
+  color: var(--accent) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}

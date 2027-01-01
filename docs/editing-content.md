@@ -181,7 +181,7 @@ Every project needs an `image` (`src` and `alt`): a 960×540 WebP in `public/ima
 
 ## Project pages
 
-All seven `/projects/<slug>/` pages are produced by a generator. **Don't edit their HTML by hand**: it gets overwritten, and the deploy fails if the pages are out of date. Full reference: [docs/project-pages.md](project-pages.md).
+All eight `/projects/<slug>/` pages are produced by a generator. **Don't edit their HTML by hand**: it gets overwritten, and the deploy fails if the pages are out of date. Full reference: [docs/project-pages.md](project-pages.md).
 
 ### Edit a project page's wording
 
@@ -249,7 +249,7 @@ The nav menu is generated from this list, in this order. Changing an `id` update
 
 ## The link-preview card
 
-LinkedIn, Slack and messages show `public/images/share-card.png` (1200 × 630) when someone shares any page. After changing the photo, the design tokens, the favicon or `identity.json`, run `node scripts/build-share-assets.mjs` and commit the images. LinkedIn caches old previews: refresh them with its [Post Inspector](https://www.linkedin.com/post-inspector/).
+LinkedIn, Slack and messages show a 1200 × 630 picture when someone shares a page: `public/images/share-card.png` for the home page and CV, and `public/images/share/<slug>.jpg` for each project page ([D46](decisions.md#d46-small-things-that-make-it-shareable)). Project cards are drawn by `node scripts/build-project-images.mjs`, which takes a new page's picture from its `PICTURES` list; re-run it after changing a title, a project picture or a Brownlow report. For the home card: After changing the photo, the design tokens, the favicon or `identity.json`, run `node scripts/build-share-assets.mjs` and commit the images. LinkedIn caches old previews: refresh them with its [Post Inspector](https://www.linkedin.com/post-inspector/).
 
 ## Site settings: URL, analytics, fonts
 

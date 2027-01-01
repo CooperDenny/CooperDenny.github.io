@@ -2,7 +2,7 @@
 
 Instructions for AI coding agents working in this repository. Humans: start with [README.md](README.md).
 
-**What this is:** Cooper Denny's portfolio and CV — Next.js 14 (App Router, TypeScript strict), statically exported to GitHub Pages, plus seven project pages produced by a Python generator. Audience: data-science recruiters and hiring managers. Live at <https://cooperdenny.github.io>.
+**What this is:** Cooper Denny's portfolio and CV — Next.js 14 (App Router, TypeScript strict), statically exported to GitHub Pages, plus eight project pages produced by a Python generator. Audience: data-science recruiters and hiring managers. Live at <https://cooperdenny.github.io>.
 
 ## Read before changing
 

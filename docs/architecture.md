@@ -34,7 +34,7 @@ flowchart LR
 ```
 
 - **The Next.js app** renders the home page (`/`), the CV (`/cv/`) and the unlisted link-in-bio page (`/links/`) from `content/profile.ts`, then exports everything to static HTML in `out/`.
-- **The Python generator** produces the seven project pages under `public/projects/`. Three are generated in full; four are R Markdown (knitr) reports that it enhances in place. Next copies `public/` into `out/` unchanged.
+- **The Python generator** produces the eight project pages under `public/projects/`. Four are generated in full; four are R Markdown (knitr) reports that it enhances in place. Next copies `public/` into `out/` unchanged.
 - **The shared files** (tokens and JSON) are why both kinds of page have the same look, nav and facts, with nothing defined twice.
 
 There is no server, database or runtime API: every page is static HTML ([decision D01](decisions.md#d01-static-export-to-github-pages)).
@@ -178,7 +178,8 @@ The site is server-rendered HTML; JavaScript only adds behaviour.
 | `Navbar` (`'use client'`) | Home, CV | Mobile menu open/close (and Escape key); border once scrolled |
 | `MobileCta` (`'use client'`) | Home, CV | Shows the sticky CV/LinkedIn bar between the hero and Contact on phones |
 | Google Analytics | Every page | Page-view analytics |
-| knitr's bundled jQuery/DataTables | The three report pages | Interactive tables |
+| `public/projects/widgets.js` | The four report pages | Brownlow player lookup, arbitrage calculator, keyboard access to scrolling tables |
+| knitr's bundled jQuery/DataTables | The four report pages | Interactive tables |
 
 Nothing hides content until JavaScript runs ([decision D08](decisions.md#d08-no-scroll-triggered-reveal-animations)). With JavaScript off, every page still shows everything; the hero has no JavaScript at all.
 
@@ -213,6 +214,7 @@ components/
     CricketBall.tsx              The SVG ball at the end of the hero's delivery underline
   home/                          The home page's sections
     Hero.tsx                     Profile picture, name, headline, pitch, CTAs (server-rendered)
+    Delivery.tsx                 The name's underline and ball; tap the ball to bowl it again ('use client')
     Experience.tsx               Job rows with promotion lines (first three highlights; the CV has all)
     Projects.tsx                 A grid of ProjectEntry.tsx, the same for every project
     Skills.tsx · Education.tsx · Contact.tsx
@@ -242,24 +244,27 @@ lib/
   format.ts                      dateRange(), listSentence(), commaList(), cx()
   links.ts                       isExternal(), externalAttrs(), waHref(), prettyUrl()
   seo.ts                         Metadata, viewport, JSON-LD
+  llms.ts                        /llms.txt: the CV and projects as Markdown
 
 public/
   tokens.css                     Design tokens
   favicon.svg · .nojekyll        CD on the accent navy · stops GitHub Pages running Jekyll over _next/
   images/                        Hero profile picture (576px WebP; small screens can get the 160px /links/ avatar), logos, PNG for the share card and JSON-LD
   apple-touch-icon.png           Home-screen icon, drawn by scripts/build-share-assets.mjs
-  images/share-card.png          Link-preview card, drawn by the same script
+  images/share-card.png          Link-preview card for the home page and CV, drawn by the same script
+  images/share/                  Link-preview card per project page, drawn by scripts/build-project-images.mjs
   resume/index.html              Redirects the old /resume/ URL to /cv/ (D27)
   projects/
     site.css                     Shared project-page chrome (cd- prefixed)
     report.css                   Overrides for knitr / Bootstrap 3 / DataTables
-    <slug>/index.html            Generated pages (don't hand-edit), plus images, datasets, .Rmd
+    widgets.js                   The report pages' two small tools (D48)
+    <slug>/index.html            Generated pages (don't hand-edit), plus images, .Rmd
 
 scripts/
   build-project-pages.py         CLI entry point (build, or --check)
   project_pages/                 The generator package — see docs/project-pages.md
   build-cv-pdf.mjs               Prints /cv/ to the downloadable PDF; last step of npm run build
-  build-project-images.mjs       Draws three of the home page's project pictures from the reports (run by hand, commit the result)
+  build-project-images.mjs       Draws three of the home page's project pictures and every project page's link-preview card (run by hand, commit the result)
   build-share-assets.mjs         Draws the link-preview card and home-screen icon (run by hand, commit the result)
   lib/chrome.mjs                 Headless Chrome and a local file server, shared by the three scripts above
 

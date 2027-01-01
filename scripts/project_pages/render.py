@@ -43,7 +43,10 @@ class Renderer:
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{s.url}{s.share_image}">
+<meta property="og:image" content="{s.url}{s.share_card(copy.slug)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{title}">
 <meta name="twitter:card" content="summary_large_image">"""
 
     def fonts(self) -> str:
@@ -83,16 +86,17 @@ class Renderer:
 
     def hero(self, copy: PageCopy) -> str:
         """Project header: title, lede, meta line, the plain tools line, action buttons (D32: no kicker, no chips)."""
+        title = re.sub(r"(?<=[a-z])(?=[A-Z])", "<wbr>", copy.title)  # lets CricketStatsHub wrap on small phones
         meta = f'<p class="cd-hero__meta">{copy.meta}</p>' if copy.meta else ""
-        return f"""<header class="cd-hero">
+        return f"""<div class="cd-hero">
   <div class="cd-wrap">
-    <h1>{copy.title}</h1>
+    <h1>{title}</h1>
     <p class="cd-hero__lede">{copy.lede}</p>
     {meta}
     <p class="cd-tools"><span class="cd-tools__label">Tools</span> {", ".join(copy.stack)}</p>
     <div class="cd-hero__actions">{self._actions(copy)}</div>
   </div>
-</header>"""
+</div>"""
 
     def summary(self, copy: PageCopy) -> str:
         """The "At a glance" panel followed by the "On this page" jump links."""
