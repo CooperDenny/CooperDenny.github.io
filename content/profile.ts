@@ -136,7 +136,7 @@ export const featuredProject: FeaturedProject = {
     },
   ],
   iteration:
-    'v1 (2023) over-rated ruckmen such as Max Gawn; v2 (2024) added player position, lifting r from 0.885 to 0.928 and cutting MAE from 2.17 to 2.01. In 2025 it found the 3-vote player in 59% of games, its best yet.',
+    'v1 (2023) over-rated ruckmen such as Max Gawn; v2 (2024) added player position and scored r = 0.928 on its unseen season, against 0.885 for v1. In 2025 it found the 3-vote player in 59% of games, its best yet.',
   stack: ['R', 'Ordinal regression', 'tidyverse', 'Feature engineering'],
   image: {
     src: '/images/projects/brownlow.webp',

@@ -695,7 +695,7 @@ REPORT_PAGES: dict[str, dict] = {
                 "Fitted an ordinal logistic regression (cumulative link model) on 2015–2022 home-and-away games.",
                 "Allocated 3-2-1 within each game from expected votes and compared it with the umpires’ actual votes.",
             ],
-            "outcome": "Ruckmen such as Max Gawn and Tim English came out well above what they actually polled. That finding drove the <strong>player position</strong> variable in the 2024 model, which lifted correlation from 0.885 to 0.928.",
+            "outcome": "Ruckmen such as Max Gawn and Tim English came out well above what they actually polled. That finding drove the <strong>player position</strong> variable in the 2024 model, which scored 0.928 on its own unseen season, against 0.885 here.",
             "metrics": [
                 ("r = 0.885", "Predicted vs actual season tallies"),
                 ("2.17", "Mean absolute error, votes per player"),
