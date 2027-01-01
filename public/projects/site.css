@@ -144,7 +144,14 @@ body.cd-page {
 
 /* ---------- Nav (no JS, no hamburger: three items fit at 320px) ---------- */
 
+/* Cross-fade between pages where the browser supports it; app/globals.css has the same rule (D46). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
 .cd-nav {
+  view-transition-name: nav;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -511,6 +518,7 @@ body.cd-page {
   color: var(--accent);
   text-underline-offset: 3px;
 }
+.cd-glance code,
 .cd-article code {
   font-family: var(--font-mono);
   font-variant-ligatures: none;
@@ -842,6 +850,102 @@ body.cd-page {
     top: 2px;
     left: -28px;
   }
+}
+
+/* ---------- Pipeline diagram: numbered steps joined by arrows, down on phones, across on desktop ---------- */
+.cd-article .cd-flow {
+  display: grid;
+  gap: 32px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.cd-flow > li {
+  position: relative;
+  margin: 0;
+  padding: 16px;
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+  counter-increment: step;
+}
+.cd-flow > li + li::before {
+  content: '↓';
+  position: absolute;
+  top: -26px;
+  left: 16px;
+  font: 600 1.125rem/1 var(--font-sans);
+  color: var(--accent);
+}
+.cd-article .cd-flow h3 {
+  margin: 0 0 6px;
+  font: 800 1.5rem/1 var(--font-display);
+}
+.cd-flow h3::before {
+  content: counter(step) ' ';
+  color: var(--accent);
+}
+.cd-article .cd-flow p,
+.cd-article .cd-flow li li {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.cd-article .cd-flow p {
+  margin-bottom: 8px;
+}
+.cd-article .cd-flow ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+@media (min-width: 861px) {
+  .cd-article .cd-flow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .cd-flow > li + li::before {
+    content: '→';
+    top: 20px;
+    left: -25px;
+  }
+}
+
+/* ---------- Two-column rules table and code block (hand pages) ---------- */
+.cd-table {
+  margin: 20px 0 24px;
+  overflow-x: auto;
+}
+.cd-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.cd-table th,
+.cd-table td {
+  width: 50%;
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+.cd-table th {
+  font-weight: 600;
+  color: var(--text);
+}
+.cd-table td {
+  color: var(--text-muted);
+}
+.cd-article pre {
+  margin: 16px 0 24px;
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+  line-height: 1.6;
+}
+.cd-article pre code {
+  padding: 0;
+  background: none;
 }
 
 /* ---------- Entries: decisions, war stories (folded rows; .cd-fold is styled with .cd-tour) ---------- */

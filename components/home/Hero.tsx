@@ -1,5 +1,5 @@
+import Delivery from '@/components/home/Delivery';
 import ActionLink from '@/components/ui/ActionLink';
-import CricketBall from '@/components/ui/CricketBall';
 import { CV_HREF, HERO_ACTIONS_ID } from '@/content/sections';
 import { contactChannel, nameLines, roleAt } from '@/content/selectors';
 import type { Profile } from '@/content/types';
@@ -40,10 +40,7 @@ export default function Hero({ profile }: { profile: HeroProfile }) {
           <span className="hero__name-line">
             <span className="hero__name-ball">
               {rest}
-              <span className="delivery" aria-hidden="true">
-                <span className="delivery__trail" />
-                <CricketBall className="delivery__ball" />
-              </span>
+              <Delivery />
             </span>
           </span>
         </h1>

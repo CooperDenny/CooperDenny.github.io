@@ -1,6 +1,6 @@
 # Project pages
 
-The seven write-ups under `/projects/<slug>/` are static HTML files produced by a Python generator, [`scripts/project_pages/`](../scripts/project_pages/). This doc covers using it, the R Markdown workflow, how it works, and how to extend it.
+The eight write-ups under `/projects/<slug>/` are static HTML files produced by a Python generator, [`scripts/project_pages/`](../scripts/project_pages/). This doc covers using it, the R Markdown workflow, how it works, and how to extend it.
 
 ## Contents
 
@@ -43,7 +43,7 @@ python3 scripts/build-project-pages.py --check   # change nothing; exit 1 if any
 
 | | Hand pages | Report pages |
 |---|---|---|
-| Pages | `eildon-park-cricket-club`, `melbourne-pedestrian-counting`, `victorian-property-prices-dashboard` | `afl-brownlow-2025`, `afl-brownlow-2024`, `afl-brownlow-2023`, `h2h-arbitrage-finder` |
+| Pages | `eildon-park-cricket-club`, `cricket-stats-hub`, `melbourne-pedestrian-counting`, `victorian-property-prices-dashboard` | `afl-brownlow-2025`, `afl-brownlow-2024`, `afl-brownlow-2023`, `h2h-arbitrage-finder` |
 | Source | Copy in `HAND_PAGES` | R Markdown knitted to HTML (~2 MB, with jQuery, Bootstrap 3 and DataTables embedded) |
 | The generator… | writes the whole page | wraps the existing knitr HTML in the shared chrome; **the report body is never modified** |
 | Class | `HandPage` | `ReportPage` |
@@ -70,7 +70,7 @@ A freshly knitted report and an already-enhanced one produce **byte-identical** 
 
 ### Add a page
 
-See [Editing content → Add a project](editing-content.md#add-a-project). In short: register it in `content/projects.json`, add its copy to `HAND_PAGES` or `REPORT_PAGES`, and run the generator. The generator refuses to run if `projects.json` lists a page that has no copy.
+See [Editing content → Add a project](editing-content.md#add-a-project). In short: register it in `content/projects.json`, add its copy to `HAND_PAGES` or `REPORT_PAGES`, and run the generator. Then add its picture to `PICTURES` in `scripts/build-project-images.mjs` and run that script, which draws its link-preview card. The generator refuses to run if `projects.json` lists a page that has no copy or no card.
 
 ---
 

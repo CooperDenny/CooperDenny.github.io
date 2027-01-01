@@ -402,6 +402,111 @@ HAND_PAGES: dict[str, dict] = {
 <!-- cd:gallery:email -->
 """,
     },
+    "cricket-stats-hub": {
+        "description": "An R function by Cooper Denny that extracts Cricsheet’s ball-by-ball files and cleans them into batting, bowling and match tables for 40+ cricket competitions.",
+        "lede": "One R function that downloads raw ball-by-ball cricket data and returns clean batting, bowling or match tables for 40+ men’s and women’s competitions. Most of the work is in the cleaning: making the numbers agree with the scorecard.",
+        "stack": ["R", "tidyverse", "cricketdata", "Data cleaning"],
+        "actions": [
+            {"label": "Code on GitHub", "href": "https://github.com/CooperDenny/CricketStatsHub", "icon": "external"},
+        ],
+        "glance": {
+            "question": "How do you turn a file with one row per ball into batting and bowling figures you can trust?",
+            "did": [
+                "Wrote <code>fetch_cricket_data()</code>, one function for every competition, replacing a separate download script for each category.",
+                "Turned the scorecard conventions into code: who batted, who was out, which wickets and runs belong to the bowler, and what a super over counts towards.",
+                "Wrote a reader for Cricsheet’s match files, because the package I relied on fails on the current ones.",
+                "Checked the output against itself: batting runs plus extras equal the team total in every Big Bash and Women’s Big Bash innings tested.",
+            ],
+            "metrics": [
+                ("40+", "Competitions, men’s and women’s"),
+                ("4", "Tables: ball by ball, batting, bowling, matches"),
+                ("2,363", "Innings reconciled to the team total"),
+            ],
+        },
+        "toc": [
+            ("How it works", "pipeline", True),
+            ("Extraction", "extraction", False),
+            ("Cleaning", "cleaning", False),
+            ("Checking", "checking", False),
+            ("Using it", "usage", False),
+        ],
+        "body": """
+<h2 id="pipeline">How it works</h2>
+<ol class="cd-flow">
+  <li>
+    <h3>Extract</h3>
+    <p>Download the competition’s files from <a href="https://cricsheet.org" target="_blank" rel="noopener noreferrer">Cricsheet</a></p>
+    <ul><li>Ball-by-ball file: one row per delivery</li><li>Match files: one per game</li></ul>
+  </li>
+  <li>
+    <h3>Clean</h3>
+    <p>Fix what the raw files leave ambiguous</p>
+    <ul><li>Empty text that isn’t missing</li><li>Super overs</li><li>Columns some competitions lack</li></ul>
+  </li>
+  <li>
+    <h3>Apply the rules</h3>
+    <p>Group deliveries into innings, by the Laws</p>
+    <ul><li>Who batted and who was out</li><li>Runs and wickets charged to the bowler</li></ul>
+  </li>
+  <li>
+    <h3>Return</h3>
+    <p>One tidy table, whichever you ask for</p>
+    <ul><li>Ball by ball</li><li>Batting per innings</li><li>Bowling per innings</li><li>Matches</li></ul>
+  </li>
+</ol>
+
+<h2 id="extraction">Extraction</h2>
+<p>Cricsheet publishes free, structured data for international and domestic cricket. Each competition has a short code, such as <code>bbl</code> or <code>ipl</code>, and the function takes that code, the table you want and a gender.</p>
+<ul>
+  <li><strong>Ball by ball</strong> comes through the <code>cricketdata</code> R package. Batting and bowling are both built from it.</li>
+  <li><strong>Matches</strong> needed their own reader. Cricsheet added a <code>match_id</code> row to its files, which collides with the one <code>cricketdata</code> 0.3.0 adds and stops it loading. Mine downloads the zip to a temporary folder, reads every match’s file, whose rows run from three to five fields, and pivots them into one row per match.</li>
+  <li><strong>Nothing is saved to disk.</strong> The first version, in 2024, kept a folder of CSVs in the repository that had to be refreshed by hand. Now every call fetches the current data.</li>
+</ul>
+
+<h2 id="cleaning">Cleaning</h2>
+<p>A ball-by-ball file doesn’t say what a batter averaged or how many wickets a bowler took. Each of those follows conventions a scorer knows and the data doesn’t spell out.</p>
+<div class="cd-table" role="region" aria-label="Cleaning rules" tabindex="0">
+<table>
+  <thead><tr><th scope="col">In the raw data</th><th scope="col">What the function does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">“No dismissal” is empty text, not a missing value</th><td>Treats both as no dismissal, so an ordinary ball isn’t counted as a wicket</td></tr>
+    <tr><th scope="row">A batter can be out without facing a ball</th><td>Lists everyone who came to the crease, at either end, and looks for run outs at both</td></tr>
+    <tr><th scope="row">Retired hurt is recorded like a dismissal</th><td>Counts it as not out; retired out is out</td></tr>
+    <tr><th scope="row">A wicket isn’t always the bowler’s</th><td>Credits only bowled, caught, caught and bowled, lbw, stumped and hit wicket</td></tr>
+    <tr><th scope="row">Wides and no-balls are rows too</th><td>Leaves wides out of balls faced, both out of the bowler’s overs, and charges their runs to the bowler</td></tr>
+    <tr><th scope="row">Byes and leg byes add to the total</th><td>Keeps them out of the bowler’s figures</td></tr>
+    <tr><th scope="row">Four runs isn’t always a boundary</th><td>Leaves out fours that were all run</td></tr>
+    <tr><th scope="row">A super over looks like a third innings</th><td>Drops it from player figures, except in multi-day cricket, where a third innings is real</td></tr>
+    <tr><th scope="row">A tie can still have a winner</th><td>Records the super-over winner and flags how the match was won</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="checking">Checking</h2>
+<p><strong>One bowler had 271 wickets in 12 innings.</strong> That was an earlier version’s answer for the 2025/26 Big Bash; the real figure was 19. Cricsheet stores “nobody was out” as empty text, and the code only checked for missing values, so nearly every ball counted as a wicket. The same review found 274 run outs at the non-striker’s end recorded as not out.</p>
+<p>So the output is now tested against the game itself, across 1,318 Big Bash and 1,045 Women’s Big Bash innings:</p>
+<ul>
+  <li>batting runs plus extras equal the team total in every innings;</li>
+  <li>batters marked out equal the dismissals recorded.</li>
+</ul>
+<p>Cricsheet doesn’t cover every match, so some are missing. I fixed and tested this version with Claude Code.</p>
+
+<h2 id="usage">Using it</h2>
+<pre tabindex="0"><code>source("fetch_cricket_data.R")
+
+# Batting, one row per batter per innings
+fetch_cricket_data("bbl", type = "batting")
+
+# Bowling in men's T20 internationals
+fetch_cricket_data("t20s", type = "bowling", gender = "male")
+
+# Every ball of the IPL
+fetch_cricket_data("ipl", type = "bbb")
+
+# One row per match; women-only competitions need no gender
+fetch_cricket_data("wbb", type = "match")</code></pre>
+""",
+    },
     "melbourne-pedestrian-counting": {
         "description": "A static Power BI dashboard by Cooper Denny on hourly pedestrian counts from about 100 City of Melbourne sensors, January 2010 to October 2024, built to keep developing data visualisation skills.",
         "lede": "A static dashboard I created to keep building my data visualisation skills in Power BI. It covers the City of Melbourne’s pedestrian sensors (hourly counts from about 100 locations, January 2010 to October 2024) and shows how foot traffic shifts by hour, weekday and year. The data doesn’t refresh; the filters still work.",
@@ -532,7 +637,7 @@ REPORT_PAGES: dict[str, dict] = {
         "meta": "Trained on 2015–2023 · Tested on 2024 · Written in R",
         "stack": ["R", "ordinal (CLM)", "tidyverse", "DT", "Feature engineering"],
         "actions": [
-            {"label": "Download the dataset (CSV)", "href": "brownlow_data_2024.csv", "icon": "download", "download": True},
+            {"label": "Code and data on GitHub", "href": "https://github.com/CooperDenny/AFLBrownlowPredictor/tree/main/2024", "icon": "external"},
             {"label": "See the 2025 model", "href": "/projects/afl-brownlow-2025/", "icon": "arrowRight"},
             {"label": "See the 2023 model", "href": "/projects/afl-brownlow-2023/", "icon": "arrowRight"},
         ],
@@ -566,7 +671,7 @@ REPORT_PAGES: dict[str, dict] = {
         "meta": "Trained on 2015–2022 · Tested on 2023 · Written in R",
         "stack": ["R", "ordinal (CLM)", "tidyverse", "DT"],
         "actions": [
-            {"label": "Download the dataset (CSV)", "href": "brownlow_data.csv", "icon": "download", "download": True},
+            {"label": "Code and data on GitHub", "href": "https://github.com/CooperDenny/AFLBrownlowPredictor/tree/main/2023", "icon": "external"},
             {"label": "See the improved 2024 model", "href": "/projects/afl-brownlow-2024/", "icon": "arrowRight"},
         ],
         "glance": {
