@@ -526,11 +526,17 @@ fetch_cricket_data("wbb", type = "match")</code></pre>
         },
         "body": """
 <h2>The dashboard</h2>
-<div class="cd-embed">
+<figure class="cd-figure">
+  <a class="cd-figure__zoom" href="https://app.powerbi.com/view?r=eyJrIjoiMTdlMDVjYTItODBmMC00ZWQxLWFhNmItYzQ3NzMxYzlmNzJmIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9&amp;pageName=61de34a7e603f2eee3b6" target="_blank" rel="noopener noreferrer"><img src="/images/projects/pedestrians.webp" width="960" height="540" loading="lazy" decoding="async" alt="The dashboard: a map of Melbourne’s pedestrian sensors beside charts of average hourly counts by hour, weekday and year. Opens full screen."></a>
+  <figcaption>On a phone, it’s easiest full screen and rotated to landscape.</figcaption>
+</figure>
+<details class="cd-fold">
+  <summary><h3>Use it on this page</h3> <span class="cd-fold__note">Loads Power BI, about 6 MB</span></summary>
+  <div class="cd-embed">
   <iframe title="Melbourne pedestrian traffic dashboard (Power BI)" loading="lazy" allowfullscreen
     src="https://app.powerbi.com/view?r=eyJrIjoiMTdlMDVjYTItODBmMC00ZWQxLWFhNmItYzQ3NzMxYzlmNzJmIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9&amp;pageName=61de34a7e603f2eee3b6"></iframe>
 </div>
-<p class="cd-embed-actions">On a phone? The report is easier to use <a href="https://app.powerbi.com/view?r=eyJrIjoiMTdlMDVjYTItODBmMC00ZWQxLWFhNmItYzQ3NzMxYzlmNzJmIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9&amp;pageName=61de34a7e603f2eee3b6" target="_blank" rel="noopener noreferrer">full screen</a>, rotated to landscape.</p>
+</details>
 
 <h3>Two pages</h3>
 <ul>
@@ -565,11 +571,17 @@ fetch_cricket_data("wbb", type = "match")</code></pre>
         },
         "body": """
 <h2>The dashboard</h2>
-<div class="cd-embed">
+<figure class="cd-figure">
+  <a class="cd-figure__zoom" href="https://app.powerbi.com/view?r=eyJrIjoiMmM1YmQwNzMtMzkwOS00NWYxLWJlZDItZTAzOWZiMTQ0MmFkIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9" target="_blank" rel="noopener noreferrer"><img src="/images/projects/property.webp" width="960" height="540" loading="lazy" decoding="async" alt="The dashboard: 944 properties sold at a $651K median, with a sales table and a map of Victoria. Opens full screen."></a>
+  <figcaption>On a phone, it’s easiest full screen and rotated to landscape.</figcaption>
+</figure>
+<details class="cd-fold">
+  <summary><h3>Use it on this page</h3> <span class="cd-fold__note">Loads Power BI, about 6 MB</span></summary>
+  <div class="cd-embed">
   <iframe title="Victorian property prices dashboard (Power BI)" loading="lazy" allowfullscreen
     src="https://app.powerbi.com/view?r=eyJrIjoiMmM1YmQwNzMtMzkwOS00NWYxLWJlZDItZTAzOWZiMTQ0MmFkIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9"></iframe>
 </div>
-<p class="cd-embed-actions">On a phone? The report is easier to use <a href="https://app.powerbi.com/view?r=eyJrIjoiMmM1YmQwNzMtMzkwOS00NWYxLWJlZDItZTAzOWZiMTQ0MmFkIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9" target="_blank" rel="noopener noreferrer">full screen</a>, rotated to landscape.</p>
+</details>
 
 <h3>What you can do with it</h3>
 <ul>
@@ -623,6 +635,7 @@ REPORT_PAGES: dict[str, dict] = {
             "note": BROWNLOW_NOTE,
         },
         "toc": [
+            ("All three seasons", "seasons", True),
             ("Introduction", "introduction", False),
             ("Data", "data-preparation", False),
             ("Model", "model-training", False),
@@ -657,6 +670,7 @@ REPORT_PAGES: dict[str, dict] = {
             "note": BROWNLOW_NOTE,
         },
         "toc": [
+            ("All three seasons", "seasons", True),
             ("Introduction", "introduction", False),
             ("Data", "data-preparation", False),
             ("Model", "model-training", False),
@@ -691,6 +705,7 @@ REPORT_PAGES: dict[str, dict] = {
             "note": BROWNLOW_NOTE,
         },
         "toc": [
+            ("All three seasons", "seasons", True),
             ("Introduction", "introduction", False),
             ("Data", "data-preparation", False),
             ("Model", "model-training", False),
@@ -718,6 +733,7 @@ REPORT_PAGES: dict[str, dict] = {
             # metrics + note computed from the report data in arbitrage_facts()
         },
         "toc": [
+            ("Calculator", "calculator", False),
             ("Introduction", "introduction", False),
             ("Collecting odds", "extracting-head-to-head-odds", False),
             ("Head-to-head results", "identifying-head-to-head-arbitrage-opportunities", True),

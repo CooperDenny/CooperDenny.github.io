@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html>
+<html lang="en">
 
 <head>
 
@@ -2896,14 +2896,14 @@ display: none;
 <!-- /cd:nav -->
 
 
-<div class="container-fluid main-container">
+<div class="container-fluid main-container" role="main">
 
 
 
 
 <!-- cd:header -->
 <div id="cd-main">
-<header class="cd-hero">
+<div class="cd-hero">
   <div class="cd-wrap">
     <h1>Australian Betting Arbitrage Finder</h1>
     <p class="cd-hero__lede">An R pipeline that pulls live head-to-head odds from 13 Australian bookmakers through The Odds API, adjusts for exchange commission, and flags any market where backing every outcome locks in a profit.</p>
@@ -2911,7 +2911,7 @@ display: none;
     <p class="cd-tools"><span class="cd-tools__label">Tools</span> R, REST API (The Odds API), oddsapiR, tidyverse, DT</p>
     <div class="cd-hero__actions"><a href="#identifying-head-to-head-arbitrage-opportunities" class="cd-btn cd-btn--primary"><svg class="cd-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg> Jump to the results</a><a href="H2H-Arbitrage-Finder.Rmd" class="cd-btn cd-btn--ghost" download><svg class="cd-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg> Download the R Markdown</a></div>
   </div>
-</header>
+</div>
 <section class="cd-glance" aria-labelledby="cd-glance-title">
   <h2 id="cd-glance-title">At a glance</h2>
   <div class="cd-glance__grid">
@@ -2922,8 +2922,20 @@ display: none;
   <dl class="cd-metrics"><div class="cd-metric"><dt>Head-to-head markets scanned, 47 sports</dt><dd>498</dd></div><div class="cd-metric"><dt>Head-to-head arbitrages found</dt><dd>1</dd></div><div class="cd-metric"><dt>Best guaranteed return (head-to-head)</dt><dd>0.36%</dd></div><div class="cd-metric"><dt>Back/lay opportunities (best 0.68%)</dt><dd>2</dd></div></dl>
   <p class="cd-glance__note"><strong>The finding:</strong> genuine edges are rare and thin. Every opportunity in this snapshot returned under 1%. In practice this is a monitoring tool, not a money machine.</p>
 </section>
-<nav class="cd-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#introduction">Introduction</a></li><li><a href="#extracting-head-to-head-odds">Collecting odds</a></li><li><a href="#identifying-head-to-head-arbitrage-opportunities" class="cd-toc__key">Head-to-head results</a></li><li><a href="#identifying-back-and-lay-arbitrage-opportunities">Back/lay results</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+<nav class="cd-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#calculator">Calculator</a></li><li><a href="#introduction">Introduction</a></li><li><a href="#extracting-head-to-head-odds">Collecting odds</a></li><li><a href="#identifying-head-to-head-arbitrage-opportunities" class="cd-toc__key">Head-to-head results</a></li><li><a href="#identifying-back-and-lay-arbitrage-opportunities">Back/lay results</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+<section class="cd-extra" id="calculator" aria-labelledby="cd-calc-title">
+  <h2 id="cd-calc-title">Try the maths</h2>
+  <p>Put in the best price for each side of a two-way market. These example odds are made up, and real ones are rarely this generous.</p>
+  <form class="cd-form" id="cd-calc">
+    <label>First team’s odds <input type="text" inputmode="decimal" name="a" value="2.10" autocomplete="off"></label>
+    <label>Second team’s odds <input type="text" inputmode="decimal" name="b" value="2.05" autocomplete="off"></label>
+    <label>Total to stake ($) <input type="text" inputmode="decimal" name="total" value="100" autocomplete="off"></label>
+  </form>
+  <div id="cd-calc-result" aria-live="polite"><dl class="cd-metrics"><div class="cd-metric"><dt>Combined book (under 100% is an arbitrage)</dt><dd>96.40%</dd></div><div class="cd-metric"><dt>Stake on the first team</dt><dd>$49.40</dd></div><div class="cd-metric"><dt>Stake on the second team</dt><dd>$50.60</dd></div><div class="cd-metric"><dt>Paid back, whoever wins</dt><dd>$103.73</dd></div><div class="cd-metric"><dt>Guaranteed profit</dt><dd>$3.73 (3.73%)</dd></div></dl></div>
+  <p class="cd-extra__note">Ignores exchange commission, stake limits and prices moving between bets.</p>
+</section>
 </div>
+<script src="../widgets.js" defer></script>
 <!-- /cd:header -->
 
 

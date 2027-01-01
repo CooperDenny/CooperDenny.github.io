@@ -40,7 +40,7 @@
 </nav>
 <!-- /cd:nav -->
 <main id="cd-main">
-<header class="cd-hero">
+<div class="cd-hero">
   <div class="cd-wrap">
     <h1>Victorian Property Prices Dashboard</h1>
     <p class="cd-hero__lede">A static dashboard I created to keep building my data visualisation skills in Power BI. It covers 944 Victorian property sales from 26 October to 6 November 2018: compare median prices by region, suburb and property type, and see the sales on a map. The data doesn’t refresh; the filters still work.</p>
@@ -48,7 +48,7 @@
     <p class="cd-tools"><span class="cd-tools__label">Tools</span> Power BI, Power Query, DAX</p>
     <div class="cd-hero__actions"><a href="https://app.powerbi.com/view?r=eyJrIjoiMmM1YmQwNzMtMzkwOS00NWYxLWJlZDItZTAzOWZiMTQ0MmFkIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9" class="cd-btn cd-btn--primary" target="_blank" rel="noopener noreferrer"><svg class="cd-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg> Open dashboard full screen</a></div>
   </div>
-</header>
+</div>
 <div class="cd-wrap">
 <section class="cd-glance" aria-labelledby="cd-glance-title">
   <h2 id="cd-glance-title">At a glance</h2>
@@ -63,11 +63,17 @@
 
 <article class="cd-article">
 <h2>The dashboard</h2>
-<div class="cd-embed">
+<figure class="cd-figure">
+  <a class="cd-figure__zoom" href="https://app.powerbi.com/view?r=eyJrIjoiMmM1YmQwNzMtMzkwOS00NWYxLWJlZDItZTAzOWZiMTQ0MmFkIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9" target="_blank" rel="noopener noreferrer"><img src="/images/projects/property.webp" width="960" height="540" loading="lazy" decoding="async" alt="The dashboard: 944 properties sold at a $651K median, with a sales table and a map of Victoria. Opens full screen."></a>
+  <figcaption>On a phone, it’s easiest full screen and rotated to landscape.</figcaption>
+</figure>
+<details class="cd-fold">
+  <summary><h3>Use it on this page</h3> <span class="cd-fold__note">Loads Power BI, about 6 MB</span></summary>
+  <div class="cd-embed">
   <iframe title="Victorian property prices dashboard (Power BI)" loading="lazy" allowfullscreen
     src="https://app.powerbi.com/view?r=eyJrIjoiMmM1YmQwNzMtMzkwOS00NWYxLWJlZDItZTAzOWZiMTQ0MmFkIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9"></iframe>
 </div>
-<p class="cd-embed-actions">On a phone? The report is easier to use <a href="https://app.powerbi.com/view?r=eyJrIjoiMmM1YmQwNzMtMzkwOS00NWYxLWJlZDItZTAzOWZiMTQ0MmFkIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9" target="_blank" rel="noopener noreferrer">full screen</a>, rotated to landscape.</p>
+</details>
 
 <h3>What you can do with it</h3>
 <ul>

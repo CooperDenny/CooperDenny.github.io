@@ -40,7 +40,7 @@
 </nav>
 <!-- /cd:nav -->
 <main id="cd-main">
-<header class="cd-hero">
+<div class="cd-hero">
   <div class="cd-wrap">
     <h1>Melbourne Pedestrian Traffic Dashboard</h1>
     <p class="cd-hero__lede">A static dashboard I created to keep building my data visualisation skills in Power BI. It covers the City of Melbourne’s pedestrian sensors (hourly counts from about 100 locations, January 2010 to October 2024) and shows how foot traffic shifts by hour, weekday and year. The data doesn’t refresh; the filters still work.</p>
@@ -48,7 +48,7 @@
     <p class="cd-tools"><span class="cd-tools__label">Tools</span> Python, Jupyter, Power BI, DAX</p>
     <div class="cd-hero__actions"><a href="https://app.powerbi.com/view?r=eyJrIjoiMTdlMDVjYTItODBmMC00ZWQxLWFhNmItYzQ3NzMxYzlmNzJmIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9&pageName=61de34a7e603f2eee3b6" class="cd-btn cd-btn--primary" target="_blank" rel="noopener noreferrer"><svg class="cd-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg> Open dashboard full screen</a><a href="https://github.com/CooperDenny/MelbournePedestrianCountingSystem" class="cd-btn cd-btn--ghost" target="_blank" rel="noopener noreferrer"><svg class="cd-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg> Python notebook on GitHub</a></div>
   </div>
-</header>
+</div>
 <div class="cd-wrap">
 <section class="cd-glance" aria-labelledby="cd-glance-title">
   <h2 id="cd-glance-title">At a glance</h2>
@@ -63,11 +63,17 @@
 
 <article class="cd-article">
 <h2>The dashboard</h2>
-<div class="cd-embed">
+<figure class="cd-figure">
+  <a class="cd-figure__zoom" href="https://app.powerbi.com/view?r=eyJrIjoiMTdlMDVjYTItODBmMC00ZWQxLWFhNmItYzQ3NzMxYzlmNzJmIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9&amp;pageName=61de34a7e603f2eee3b6" target="_blank" rel="noopener noreferrer"><img src="/images/projects/pedestrians.webp" width="960" height="540" loading="lazy" decoding="async" alt="The dashboard: a map of Melbourne’s pedestrian sensors beside charts of average hourly counts by hour, weekday and year. Opens full screen."></a>
+  <figcaption>On a phone, it’s easiest full screen and rotated to landscape.</figcaption>
+</figure>
+<details class="cd-fold">
+  <summary><h3>Use it on this page</h3> <span class="cd-fold__note">Loads Power BI, about 6 MB</span></summary>
+  <div class="cd-embed">
   <iframe title="Melbourne pedestrian traffic dashboard (Power BI)" loading="lazy" allowfullscreen
     src="https://app.powerbi.com/view?r=eyJrIjoiMTdlMDVjYTItODBmMC00ZWQxLWFhNmItYzQ3NzMxYzlmNzJmIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9&amp;pageName=61de34a7e603f2eee3b6"></iframe>
 </div>
-<p class="cd-embed-actions">On a phone? The report is easier to use <a href="https://app.powerbi.com/view?r=eyJrIjoiMTdlMDVjYTItODBmMC00ZWQxLWFhNmItYzQ3NzMxYzlmNzJmIiwidCI6ImI2YTFjNzYxLWMxN2YtNDg5OC04MGM5LTQ4YzNhZDg5MTE0ZSJ9&amp;pageName=61de34a7e603f2eee3b6" target="_blank" rel="noopener noreferrer">full screen</a>, rotated to landscape.</p>
+</details>
 
 <h3>Two pages</h3>
 <ul>

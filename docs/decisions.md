@@ -53,6 +53,8 @@ Each record has the **context** (the problem), the **decision**, and its **conse
 | [D45](#d45-the-case-study-is-skimmable-first) | The cricket club case study is skimmable first; the home page is 960px wide |
 | [D46](#d46-small-things-that-make-it-shareable) | Link previews per project, page cross-fades, a ball you can bowl again, and `/llms.txt` |
 | [D47](#d47-cricketstatshub-is-about-the-cleaning-and-datasets-live-with-their-code) | CricketStatsHub is about the cleaning, and datasets live with their code |
+| [D48](#d48-the-write-ups-have-something-to-try) | The write-ups have something to try |
+| [D49](#d49-power-bi-loads-when-asked-for) | Power BI loads when asked for |
 
 ---
 
@@ -563,3 +565,26 @@ Pictures show from 600px, where the grid has two columns. Phones get none: at th
 - The two Brownlow CSVs (71 MB) are gone from `public/`. The 2023 and 2024 pages link to the [AFLBrownlowPredictor](https://github.com/CooperDenny/AFLBrownlowPredictor) repository instead, as 2025 already did.
 
 **Consequences.** Every figure on the CricketStatsHub page comes from that repository's README and commit history. The CSVs remain in this repository's git history, so a full clone is no smaller.
+
+### D48. The write-ups have something to try
+
+**Context.** The Brownlow write-ups each told one season's story, and the arbitrage page explained a sum the reader couldn't try.
+
+**Decision.**
+- All three Brownlow write-ups share an "All three seasons" section: a scorecard and a player lookup. `BrownlowSeasons` computes it from the season tables inside the reports, so it can't disagree with them. The one exception is the 3-vote rate, which comes from the pages' own metrics.
+- The scorecard leaves out accuracy, for the reasons in D11.
+- The arbitrage page has a two-way calculator. Its starting odds are made up, and the page says so.
+- Both sit in the generated header, above the untouched report. `public/projects/widgets.js` runs them, and each arrives with a worked example in the HTML, so nothing is blank without JavaScript.
+- The 404 page is a missing value.
+
+**Consequences.** Re-knitting one Brownlow report changes the section on all three pages, so commit all three.
+
+### D49. Power BI loads when asked for
+
+**Context.** An audit of every page at 390px and 1280px found each Power BI page downloading about 6 MB, nearly all of it the embedded dashboard. It also found the knitr reports without a page language, a main landmark, alt text on their plot, or a way to scroll wide tables by keyboard.
+
+**Decision.**
+- The two Power BI pages open on a picture of the dashboard that links to the full-screen version. The live embed is in a drop-down and loads when it is opened. The pages now download about 0.4 MB.
+- `SetLanguage`, `MarkMain` and `DescribePlot` fix the reports from outside, without touching their text. `widgets.js` makes their scrolling tables reachable by keyboard.
+
+**Consequences.** One minor finding is left: DataTables' row-number column has an empty heading, which comes from knitr.

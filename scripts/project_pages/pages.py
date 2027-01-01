@@ -13,11 +13,13 @@ from .render import REPORT_CSS, SITE_CSS, TOKENS_CSS, Renderer
 from .transforms import (
     FoldCodeChunks,
     FoldLongOutputs,
+    MarkMain,
     MarkedBlock,
     Pipeline,
     RemoveLegacyChrome,
     RemoveLegacyHeadAssets,
     SetBodyClass,
+    SetLanguage,
     SetTitle,
     UpsertBlock,
     insert_after,
@@ -119,11 +121,13 @@ class ReportPage(ProjectPage):
         return Pipeline(
             [
                 *self.extension.transforms(),
+                SetLanguage(),
                 SetTitle(r.page_title(copy)),
                 RemoveLegacyHeadAssets(),
                 UpsertBlock(head, head.wrap(self._head(copy)), insert_before("</head>")),
                 SetBodyClass(self.BODY_CLASS),
                 RemoveLegacyChrome(),
+                MarkMain(),
                 UpsertBlock(nav, nav.wrap(r.nav()), insert_after(body_tag)),
                 UpsertBlock(header, header.wrap(self._header(copy)), replace_pattern(r'<div id="header">.*?</div>', "pandoc's #header block")),
                 FoldCodeChunks(),
@@ -144,4 +148,4 @@ class ReportPage(ProjectPage):
         )
 
     def _header(self, copy: PageCopy) -> str:
-        return f'<div id="cd-main">\n{self.r.hero(copy)}\n{self.r.summary(copy)}\n</div>'
+        return f'<div id="cd-main">\n{self.r.hero(copy)}\n{self.r.summary(copy)}\n{copy.extra}\n</div>\n<script src="../widgets.js" defer></script>'

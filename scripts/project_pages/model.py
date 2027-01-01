@@ -123,6 +123,8 @@ class PageCopy:
     body: str = ""
     charts: dict[str, BarChart] = field(default_factory=dict)
     galleries: dict[str, Gallery] = field(default_factory=dict)
+    extra: str = ""
+    """HTML shown after "On this page" on a report page (report extensions set it)."""
 
     @classmethod
     def from_dict(cls, slug: str, d: dict, catalog: Catalog) -> "PageCopy":
@@ -148,6 +150,10 @@ class PageCopy:
             charts={k: BarChart.from_dict(v) for k, v in d.get("charts", {}).items()},
             galleries={k: Gallery.from_dict(v) for k, v in d.get("galleries", {}).items()},
         )
+
+    def with_extra(self, extra: str) -> "PageCopy":
+        """Copy with a section to show between the page's index and the report (used by report extensions)."""
+        return replace(self, extra=extra)
 
     def with_results(self, *, meta: str, metrics: tuple[Metric, ...], note: str) -> "PageCopy":
         """Copy with computed results filled in (used by report extensions)."""

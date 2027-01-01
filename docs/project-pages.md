@@ -103,7 +103,7 @@ Hand-page bodies are plain HTML using these `site.css` classes (all token-colour
 | Class | Use |
 |---|---|
 | `cd-figure`, `cd-gallery`, `cd-gallery--2` | Screenshots with captions; `--2` puts two side by side from 861px |
-| `cd-embed`, `cd-embed-actions` | A Power BI iframe with a full-screen link |
+| `cd-embed` | A Power BI iframe. Keep it inside a closed `cd-fold` with `loading="lazy"`, under a picture that links to the full-screen version, so it loads only when asked for ([D49](decisions.md#d49-power-bi-loads-when-asked-for)) |
 | `cd-arch`, `cd-arch__lane`, `cd-arch__lane--core`, `cd-arch__nodes` | A system map: lanes under ink rules (navy for `--core`), parts as ruled rows; lanes stack with ↓ arrows on phones and sit in three columns with → arrows from 861px |
 | `cd-folds`, `cd-fold`, `cd-fold__note`, `cd-card__k` | Decisions or problems as drop-downs: a `<details class="cd-fold">` whose `<summary>` holds the `<h3>` and a short `__note` (e.g. "Security") after it; `__k` is a bold inline label such as "Why" ([D45](decisions.md#d45-the-case-study-is-skimmable-first)) |
 | `cd-timeline`, `cd-timeline__when`, `cd-timeline__now` | A ruled timeline: the period in a left column from 600px; `__now` marks the latest period in navy |
@@ -183,20 +183,22 @@ The nav and header use the same paper band as the home page ([Design system → 
 | # | Transform | Effect |
 |---|---|---|
 | 0 | *extension transforms* | e.g. `RemoveUpdatedBullet` for the arbitrage page (the date moves into the header) |
-| 1 | `SetTitle` | `<title>` becomes "Page title — Cooper Denny" |
+| 1 | `SetLanguage`, `SetTitle` | `<html lang="en">`; `<title>` becomes "Page title — Cooper Denny" |
 | 2 | `RemoveLegacyHeadAssets` | Drops the old per-folder `rmd-styles.css`, old fonts link and Font Awesome |
 | 3 | `UpsertBlock(head)` | Meta tags, fonts, `/tokens.css`, `../site.css`, `../report.css` |
 | 4 | `SetBodyClass` | `<body class="cd-page cd-report">` |
-| 5 | `RemoveLegacyChrome` | First run only: the old pasted-in nav and dataset download bar |
+| 5 | `RemoveLegacyChrome`, `MarkMain` | First run only: the old pasted-in nav and dataset download bar. Then rmarkdown's container becomes the main landmark |
 | 6 | `UpsertBlock(nav)` | The shared nav, straight after `<body>` |
-| 7 | `UpsertBlock(header)` | Replaces pandoc's `<div id="header">` with the project header, At a glance panel and jump links |
+| 7 | `UpsertBlock(header)` | Replaces pandoc's `<div id="header">` with the project header, At a glance panel, jump links, and the extension's extra section if it has one |
 | 8 | `FoldCodeChunks` | Every R chunk goes inside `<details>` ("R code"), so the narrative reads first |
 | 9 | `FoldLongOutputs` | Printed output over 14 lines goes inside `<details>`, except output containing "Confusion Matrix" |
 | 10 | `UpsertBlock(next)` | Next-project row and footer, before `</body>` |
 
 **Idempotence.** Injected blocks sit between markers such as `<!-- cd:header -->` and `<!-- /cd:header -->`. `UpsertBlock` replaces the block if its markers exist, or inserts it on the first run. The fold transforms skip chunks that are already folded. That's why re-running is always safe, and why a fresh knit and a re-run converge on the same output.
 
-**Computed facts.** `ArbitrageFacts` (a `ReportExtension`) reads the report's embedded DataTables JSON, groups outcomes into markets, and computes: markets scanned, sports covered, arbitrages found (combined book under 100%), best guaranteed return and the largest odds used. It also takes the snapshot date from knitr's "Updated as of" bullet, or on later runs from a `<!-- cd:snapshot YYYY-MM-DD -->` marker it leaves in the header.
+**Computed facts.** `ArbitrageFacts` (a `ReportExtension`) reads the report's embedded DataTables JSON, groups outcomes into markets, and computes: markets scanned, sports covered, arbitrages found (combined book under 100%), best guaranteed return and the largest odds used. It also takes the snapshot date from knitr's "Updated as of" bullet, or on later runs from a `<!-- cd:snapshot YYYY-MM-DD -->` marker it leaves in the header. It also adds the calculator.
+
+**All three seasons.** `BrownlowSeasons` (in `brownlow.py`) reads the season table from all three Brownlow reports and adds the same scorecard and player lookup to each. It also gives each report's plot its alt text (`DescribePlot`). `public/projects/widgets.js` runs the lookup and the calculator ([D48](decisions.md#d48-the-write-ups-have-something-to-try)).
 
 ---
 
@@ -225,6 +227,7 @@ flowchart TD
 | `render.py` | `Renderer`: pure functions from copy to HTML fragments (head meta, fonts, analytics, nav, hero, summary, next-project row) |
 | `transforms.py` | `Transform` ABC, `Pipeline`, `MarkedBlock`/`UpsertBlock`, and the single-purpose HTML edits |
 | `extensions.py` | `ReportExtension` hook (`enrich`, `transforms`), DataTables reader, `ArbitrageFacts` |
+| `brownlow.py` | `BrownlowSeasons`: the scorecard and player lookup shared by the three Brownlow pages |
 | `model.py` | Immutable `PageCopy`, `Glance`, `Action`, `Metric`, `TocItem`, `BarChart`, `Gallery`, `Shot`; `PageCopy.from_dict` |
 | `images.py` | `webp_size()`: a WebP's pixel size from its header, for gallery `width`/`height` and the thumbnail width check |
 | `content.py` | The copy. Data only. |
@@ -246,7 +249,7 @@ The design follows the same [rules](architecture.md#the-rules) as the React code
 
 Don't add `if slug == …` to `ReportPage`. Instead:
 
-1. Subclass `ReportExtension` in `extensions.py`. Override `enrich(copy, src)` to return the copy with computed fields (use `copy.with_results(...)`), and/or `transforms()` to add extra transforms.
+1. Subclass `ReportExtension` in `extensions.py`. Override `enrich(copy, src)` to return the copy with computed fields (use `copy.with_results(...)`, or `copy.with_extra(html)` for a section above the report), and/or `transforms()` to add extra transforms.
 2. Register it in `EXTENSIONS` in `site.py`, keyed by slug.
 
 ### Change the shared chrome

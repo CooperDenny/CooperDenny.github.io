@@ -88,7 +88,7 @@ class Renderer:
         """Project header: title, lede, meta line, the plain tools line, action buttons (D32: no kicker, no chips)."""
         title = re.sub(r"(?<=[a-z])(?=[A-Z])", "<wbr>", copy.title)  # lets CricketStatsHub wrap on small phones
         meta = f'<p class="cd-hero__meta">{copy.meta}</p>' if copy.meta else ""
-        return f"""<header class="cd-hero">
+        return f"""<div class="cd-hero">
   <div class="cd-wrap">
     <h1>{title}</h1>
     <p class="cd-hero__lede">{copy.lede}</p>
@@ -96,7 +96,7 @@ class Renderer:
     <p class="cd-tools"><span class="cd-tools__label">Tools</span> {", ".join(copy.stack)}</p>
     <div class="cd-hero__actions">{self._actions(copy)}</div>
   </div>
-</header>"""
+</div>"""
 
     def summary(self, copy: PageCopy) -> str:
         """The "At a glance" panel followed by the "On this page" jump links."""

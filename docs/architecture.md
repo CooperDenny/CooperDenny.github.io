@@ -178,7 +178,8 @@ The site is server-rendered HTML; JavaScript only adds behaviour.
 | `Navbar` (`'use client'`) | Home, CV | Mobile menu open/close (and Escape key); border once scrolled |
 | `MobileCta` (`'use client'`) | Home, CV | Shows the sticky CV/LinkedIn bar between the hero and Contact on phones |
 | Google Analytics | Every page | Page-view analytics |
-| knitr's bundled jQuery/DataTables | The three report pages | Interactive tables |
+| `public/projects/widgets.js` | The four report pages | Brownlow player lookup, arbitrage calculator, keyboard access to scrolling tables |
+| knitr's bundled jQuery/DataTables | The four report pages | Interactive tables |
 
 Nothing hides content until JavaScript runs ([decision D08](decisions.md#d08-no-scroll-triggered-reveal-animations)). With JavaScript off, every page still shows everything; the hero has no JavaScript at all.
 
@@ -256,6 +257,7 @@ public/
   projects/
     site.css                     Shared project-page chrome (cd- prefixed)
     report.css                   Overrides for knitr / Bootstrap 3 / DataTables
+    widgets.js                   The report pages' two small tools (D48)
     <slug>/index.html            Generated pages (don't hand-edit), plus images, .Rmd
 
 scripts/

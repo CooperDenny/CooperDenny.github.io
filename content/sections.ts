@@ -33,8 +33,8 @@ export const TOOLS_LABEL = 'Tools';
 
 /** The page GitHub Pages serves for any URL that doesn't exist. */
 export const NOT_FOUND = {
-  title: 'Page not found',
-  body: 'That link is broken or the page has moved. These should get you back on track.',
+  title: '404: missing value',
+  body: 'This page came back as NA. The link is broken or the page has moved, so drop this row and carry on with one of these.',
   home: 'Home page',
 };
 
