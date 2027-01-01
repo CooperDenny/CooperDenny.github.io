@@ -128,7 +128,9 @@ class ArbitrageFacts(ReportExtension):
     def _meta(self, src: str) -> str:
         """Snapshot date: from knitr's 'Updated as of' bullet (fresh knit) or our marker (re-run)."""
         date = next((m for p in self.SNAPSHOT if (m := re.search(p, src))), None)
-        meta = "Snapshot: {} · 12 bookmakers incl. Betfair exchange · Written in R"
+        books = re.search(r"Odds were returned by (\d+) bookmakers", src)
+        count = f"{books.group(1)} bookmakers" if books else "Bookmakers"
+        meta = f"Snapshot: {{}} · {count} incl. Betfair exchange · Written in R"
         if not date:
             return meta.format("latest run")
         y, mo, d = date.groups()

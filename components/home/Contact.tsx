@@ -7,10 +7,10 @@ import { contactChannel, contactChannels } from '@/content/selectors';
 import type { ContactChannel, ContactLinks } from '@/content/types';
 
 /**
- * Closing call to action (LinkedIn first, D30) plus the professional contact channels as ruled rows.
- * On solid navy, signed off with the name (decorative: the footer under it says it again) (D38).
+ * Closing call to action (LinkedIn first, D30) plus the professional contact channels as a short list.
+ * On solid navy, and kept compact (D41).
  */
-export default function Contact({ name, contact }: { name: string; contact: ContactLinks }) {
+export default function Contact({ contact }: { contact: ContactLinks }) {
   const linkedin = contactChannel(contact, 'linkedin');
   return (
     <Section section={SECTIONS.contact} className="contact">
@@ -25,9 +25,6 @@ export default function Contact({ name, contact }: { name: string; contact: Cont
         </div>
         <ChannelList channels={contactChannels(contact)} />
       </div>
-      <p className="contact__name" aria-hidden="true">
-        {name}
-      </p>
     </Section>
   );
 }

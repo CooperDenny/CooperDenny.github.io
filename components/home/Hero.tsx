@@ -11,7 +11,7 @@ type HeroProfile = Pick<
 
 // The name is the biggest thing on the site (D37), stacked with the photo beside it, and still the first
 // screen holds photo, name, role, headline, pitch and the two actions that matter (D06, D29).
-// Plain paper closed by a double ink rule, like the top of a scorebook page (D32).
+// Plain paper: the grey section under it closes it, so it needs no rule (D41).
 // Every piece is a direct grid item of .hero__inner, which places them per breakpoint.
 export default function Hero({ profile }: { profile: HeroProfile }) {
   const [first, rest] = nameLines(profile.name);

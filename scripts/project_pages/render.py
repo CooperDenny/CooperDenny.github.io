@@ -127,7 +127,9 @@ class Renderer:
         return self.SLOT.sub(fill, copy.body.strip())
 
     def gallery(self, slug: str, gallery_id: str, g: Gallery, size_of: Callable[[str], Optional[tuple[int, int]]]) -> str:
-        """A titled screenshot grid. Each thumbnail links to its full-size copy when one exists."""
+        """A titled drop-down of screenshots, closed by default (D43). Thumbnails link to full-size copies.
+
+        Native <details>: no JavaScript, and lazy images inside a closed one are never fetched."""
         limit = self.THUMB_MAX[g.columns]
         figures = []
         for s in g.shots:
@@ -142,14 +144,13 @@ class Renderer:
             if size_of(full):
                 img = f'<a class="cd-figure__zoom" href="{full}" aria-label="Full-size image: {alt}">{img}</a>'
             figures.append(f'<figure class="cd-figure">{img}<figcaption>{s.caption}</figcaption></figure>')
-        title_id = f"cd-gallery-{gallery_id}"
-        return f"""<section class="cd-tour" aria-labelledby="{title_id}">
-  <h3 id="{title_id}">{g.title}</h3>
+        return f"""<details class="cd-tour" id="cd-gallery-{gallery_id}">
+  <summary><h3>{g.title}</h3> <span class="cd-tour__count">{len(figures)} screenshots</span></summary>
   <p>{g.intro}</p>
   <div class="cd-gallery cd-gallery--{g.columns}">
     {"".join(figures)}
   </div>
-</section>"""
+</details>"""
 
     @staticmethod
     def bar_chart(chart_id: str, chart: BarChart) -> str:

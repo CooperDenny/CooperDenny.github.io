@@ -10,7 +10,7 @@ Recipes for every common change. Each one says **which file to edit**, shows **w
 - [Profile: headline, pitch, summary](#profile-headline-pitch-summary)
 - [Name, role, employer, location](#name-role-employer-location)
 - [Experience](#experience) — [add a job](#add-a-job) · [record a promotion](#record-a-promotion) · [add a logo](#add-a-logo)
-- [Projects](#projects) — [edit a project](#edit-a-project) · [add a project](#add-a-project) · [the featured project](#the-featured-project)
+- [Projects](#projects) — [edit a project](#edit-a-project) · [add a project](#add-a-project) · [the Brownlow model](#the-brownlow-model)
 - [Project pages](#project-pages) — [edit wording](#edit-a-project-pages-wording) · [update a report after re-knitting](#update-a-report-after-re-knitting-it)
 - [Skills](#skills)
 - [Education](#education)
@@ -113,11 +113,11 @@ Put the file in `public/images/` as `logo-<name>.webp`, **at most 240px on the l
 
 ## Projects
 
-The home page has one **featured project** (the Brownlow model), one ruled row per **project** (`projects`; a project with a `shot` gets a full entry), and a compact **Earlier work** list of title links (`earlierProjects`), all in [`content/profile.ts`](../content/profile.ts). Entries in both `projects` and `earlierProjects` have the same shape, so to demote or promote a project, move its entry from one list to the other ([why](decisions.md#d20-lower-signal-projects-are-listed-not-carded)).
+The home page shows every project in one grid, each at the same size: picture, title, one sentence, tools and links ([why](decisions.md#d42-every-project-gets-even-weight)). The list is `featuredProject` (the Brownlow model, which also leads the CV) followed by `projects`, in order, all in [`content/profile.ts`](../content/profile.ts). To move a project up or down, move its entry.
 
 ### Edit a project
 
-Each entry in `projects` has a `oneLiner` (the one sentence shown in its row), a `summary` (the longer version used on the CV) and a `stack`.
+Each entry in `projects` has a `oneLiner` (the one sentence shown on the home page), a `summary` (the longer version used on the CV) and a `stack`.
 
 In job `highlights` and `resumeBullets`, wrap the result to notice in `**double asterisks**`. At most one per bullet.
 
@@ -158,6 +158,7 @@ External links open in a new tab automatically, because `https://` URLs are dete
         oneLiner: 'One sentence a recruiter will read.',
      summary: 'Two sentences for the CV.',
      stack: ['Python', 'dbt'],
+     image: { src: '/images/projects/my-project.webp', alt: 'What the picture shows' },
      linkLabel: 'Read the write-up',
    }),
    ```
@@ -166,23 +167,13 @@ The sitemap picks up the new page automatically. If you register a page in `proj
 
 To put a project on the printed CV, add `onResume: true` to its card, and check the CV still [fits two pages](#the-cv). The CV shows its `summary` as one bullet; for a bigger project, give it `resumeBullets: ['…', '…']` instead (the club platform has four).
 
-### The featured project
+### Project pictures
 
-`featuredProject` is the Brownlow model. Keep it as **one consolidated entry** covering every season; don't add one per season. It shows the title, `oneLiner`, tools and links, with its `leaderboard` beside them ([why](decisions.md#d36-projects-show-their-evidence)):
+Every project needs an `image` (`src` and `alt`): a 960×540 WebP in `public/images/projects/`, showing the real thing ([why](decisions.md#d44-every-project-has-one-picture-the-same-size)). `brownlow`, `arbitrage` and `cricket-stats-hub` are drawn by `node scripts/build-project-images.mjs`; run it after re-knitting the 2024 Brownlow or arbitrage report, and update the `alt` if the numbers changed. The other three are screenshots: replace the file.
 
-| Field | Used for |
-|---|---|
-| `leaderboard.title` | The line above the season switch |
-| `leaderboard.initial` | The season shown first |
-| `leaderboard.seasons[].note` | What the model got right and wrong that season |
-| `leaderboard.seasons[].hitRate` | How often it found the best player, matching that season's write-up |
-| `leaderboard.seasons[].results` | From `content/brownlow-results.json`; never typed by hand |
+### The Brownlow model
 
-After re-knitting a Brownlow report, run `python3 scripts/extract-brownlow-results.py` to refresh the JSON (`--check` tells you if it's stale). `summary`, `iteration` and `metrics` are used on the CV, where each metric's `sentence` is joined into one line.
-
-### Show a project with a screenshot
-
-Give any entry in `projects` a `shot` (`src`, `width`, `height`, `alt`, `caption`) and it becomes a full entry with the image beside it. Use a self-hosted WebP about 1200px wide. `pageProject` also takes `moreLinks`, for example a link to the live site.
+`featuredProject` is the Brownlow model. Keep it as **one consolidated entry** covering every season, with a link per season; don't add one per season. On the home page it looks like any other project. `summary`, `iteration` and `metrics` are used on the CV, where each metric's `sentence` is joined into one line.
 
 **Never use game-level accuracy as a headline metric** for the Brownlow model. It sits at the all-zeros baseline ([decision D11](decisions.md#d11-brownlow-results-are-reported-without-headline-accuracy)).
 
@@ -214,7 +205,7 @@ All seven `/projects/<slug>/` pages are produced by a generator. **Don't edit th
 { label: 'Data engineering', items: ['dbt / dbt Cloud', 'Snowflake', 'Fivetran'] },
 ```
 
-Each group renders as one ruled row: the label, then the items as one comma-separated line. Skills are plain text on purpose: recruiters scan and search for keywords ([why](decisions.md#d07-skills-are-text-not-logos)). Don't add collaboration tools (Slack, Teams, Zoom, Google Drive, Office); they read as padding.
+Each group renders as one row: the label, then the items as one comma-separated line. Skills are plain text on purpose: recruiters scan and search for keywords ([why](decisions.md#d07-skills-are-text-not-logos)). Don't add collaboration tools (Slack, Teams, Zoom, Google Drive, Office); they read as padding.
 
 A group with `onResume: false` is shown on the website but left off the printed CV (none is, at the moment).
 

@@ -94,7 +94,7 @@ Each entry in `HAND_PAGES` / `REPORT_PAGES` is a dict, keyed by slug, that becom
 | `toc` | no | Jump links: `(label, anchor_id, is_key)` tuples; `is_key=True` highlights one (e.g. results) |
 | `body` | hand pages | The article HTML. Use the `cd-` classes from `site.css` (`cd-figure`, `cd-gallery`, `cd-embed`, …). |
 | `charts` | no | Hand pages only. `{id: {"title", "caption", "unit", "bars": [(label, value), …]}}`: a single-series bar chart, placed in `body` with `<!-- cd:chart:<id> -->`. See [Charts](#charts-in-hand-pages). |
-| `galleries` | no | Hand pages only. `{id: {"title", "intro", "folder", "columns", "shots": [(name, alt, caption), …]}}`: a titled screenshot grid, placed in `body` with `<!-- cd:gallery:<id> -->`. See [Screenshot galleries](#screenshot-galleries). |
+| `galleries` | no | Hand pages only. `{id: {"title", "intro", "folder", "columns", "shots": [(name, alt, caption), …]}}`: a titled drop-down of screenshots, placed in `body` with `<!-- cd:gallery:<id> -->`. See [Screenshot galleries](#screenshot-galleries). |
 
 ### Body building blocks
 
@@ -105,7 +105,7 @@ Hand-page bodies are plain HTML using these `site.css` classes (all token-colour
 | `cd-figure`, `cd-gallery`, `cd-gallery--2` | Screenshots with captions; `--2` puts two side by side from 861px |
 | `cd-embed`, `cd-embed-actions` | A Power BI iframe with a full-screen link |
 | `cd-arch`, `cd-arch__lane`, `cd-arch__lane--core`, `cd-arch__nodes` | A system map: lanes under ink rules (navy for `--core`), parts as ruled rows; lanes stack with ↓ arrows on phones and sit in three columns with → arrows from 861px |
-| `cd-cards`, `cd-cards--2`, `cd-card`, `cd-card__tag`, `cd-card__k` | Ruled entries (not boxes) for decisions or problems; `--2` is two columns from 600px. Put `__tag` (e.g. "ADR 0003 · Performance") as a `<p>` **after** the `<h3>`, never above it; `__k` is a bold inline label such as "Why" |
+| `cd-folds`, `cd-fold`, `cd-fold__note`, `cd-card__k` | Decisions or problems as drop-downs: a `<details class="cd-fold">` whose `<summary>` holds the `<h3>` and a short `__note` (e.g. "Security") after it; `__k` is a bold inline label such as "Why" ([D45](decisions.md#d45-the-case-study-is-skimmable-first)) |
 | `cd-timeline`, `cd-timeline__when`, `cd-timeline__now` | A ruled timeline: the period in a left column from 600px; `__now` marks the latest period in navy |
 | `cd-sr` | Visually hidden text for screen readers |
 | `cd-tour`, `cd-gallery--3`, `cd-figure__zoom` | Rendered by the generator for `galleries` (don't hand-write them): a titled grid, three columns from 861px (two from 600px), and thumbnails that link to their full-size copy |
@@ -130,19 +130,19 @@ A chart is data in the page's `charts`, never hand-written markup:
 
 ### Screenshot galleries
 
-A gallery is a titled grid of screenshots, also data rather than markup:
+A gallery is a titled drop-down (a native `<details>`, closed by default) holding a grid of screenshots, also data rather than markup. Images in a closed gallery are never downloaded ([D43](decisions.md#d43-the-feature-tour-folds-away-and-leaves-out-the-admin-portal)):
 
 ```python
 "galleries": {
-    "admin": {
-        "title": "Admin portal",
+    "stats": {
+        "title": "Stats hub and player pages",
         "intro": "One sentence on what the reader is looking at.",
         "folder": "tour",          # relative to the page's folder
         "columns": 2,              # 1, 2 or 3 on desktop
-        "shots": [("admin-dashboard", "Alt text: what the screen shows", "Short caption.")],
+        "shots": [("stats-hub", "Alt text: what the screen shows", "Short caption.")],
     },
 },
-"body": """ … <!-- cd:gallery:admin --> … """,
+"body": """ … <!-- cd:gallery:stats --> … """,
 ```
 
 Each shot is two WebP files next to the page:

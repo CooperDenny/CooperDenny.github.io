@@ -22,7 +22,7 @@
 
   /* Surfaces: a barely warm white, never cream */
   --bg: #fcfbfa;
-  --bg-alt: #f4f2f1;
+  --bg-alt: #f0eeed; /* the grey of every second home-page section (D41) */
   --surface: #ffffff;
   --surface-2: #eeebea;
   --border: #e2dedd; /* decorative only */
@@ -88,7 +88,7 @@
   --dur-fast: 160ms;
   --dur: 280ms;
   --tap: 44px; /* minimum touch-target size */
-  --container: 1120px;
+  --container: 960px;
   --gutter: 16px;
   --nav-h: 56px;
   --section-y: 48px;

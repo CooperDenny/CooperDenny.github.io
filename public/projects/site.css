@@ -207,19 +207,17 @@ body.cd-page {
 }
 /* ---------- Project header ---------- */
 
-/* Plain paper in --band tokens, closed by a double ink rule like the home hero (D32). The title is
+/* A grey band under the paper nav, like the home page's grey sections: no rules (D41). The title is
    display type with a delivery underline: an ink rule that draws, the ball at its end (CSS only,
    transform only, so the title is never hidden). */
 .cd-hero {
   position: relative;
   padding: 24px 0 0;
-  background: var(--band);
+  background: var(--bg-alt);
   color: var(--band-text);
 }
 .cd-hero > .cd-wrap {
   padding-bottom: 28px;
-  border-bottom: 3px double var(--rule-heavy);
-  /* Keep the rule inside the gutters, aligned with the text. */
   width: calc(100% - 2 * var(--gutter));
   max-width: calc(var(--cd-wrap) - 2 * var(--gutter));
   padding-left: 0;
@@ -322,13 +320,11 @@ body.cd-page {
 }
 
 /* ---------- At a glance ----------
-   No box: it opens on an ink rule like every section, and each part is a ruled row with its
-   label in a left column from 600px. The figures are a small results table. */
+   No box and no rules: each part is a row with its label in a left column from 600px.
+   The figures are a small results table, which keeps its hairlines. */
 
 .cd-glance {
   margin: 36px 0 0;
-  padding-top: 14px;
-  border-top: 2px solid var(--rule-heavy);
 }
 .cd-glance > h2 {
   margin: 0 0 4px;
@@ -339,11 +335,7 @@ body.cd-page {
   padding: 0;
 }
 .cd-glance__grid > div {
-  padding: 16px 0;
-  border-top: 1px solid var(--rule);
-}
-.cd-glance__grid > div:first-child {
-  border-top: 0;
+  padding: 12px 0;
 }
 .cd-glance h3 {
   margin: 0 0 6px;
@@ -384,8 +376,6 @@ body.cd-page {
 
 .cd-metrics {
   margin: 8px 0 0;
-  border-top: 2px solid var(--rule-heavy);
-  border-bottom: 2px solid var(--rule-heavy);
 }
 .cd-metric {
   display: flex;
@@ -432,7 +422,7 @@ body.cd-page {
   }
 }
 
-/* ---------- On this page: a ruled index ---------- */
+/* ---------- On this page: a plain index ---------- */
 
 .cd-toc {
   margin: 28px 0 0;
@@ -448,12 +438,10 @@ body.cd-page {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--rule-heavy);
 }
 .cd-toc li {
   margin: 0;
   break-inside: avoid;
-  border-bottom: 1px solid var(--rule);
 }
 .cd-toc a {
   display: flex;
@@ -484,11 +472,9 @@ body.cd-page {
 .cd-article {
   padding: 8px 0 48px;
 }
-/* Each part opens on an ink rule, like a new page of the scorebook. */
+/* Space and a display heading open each part, not a rule (D41). */
 .cd-article h2 {
-  margin: 44px 0 14px;
-  padding-top: 14px;
-  border-top: 2px solid var(--rule-heavy);
+  margin: 56px 0 14px;
   font: 800 2rem/0.95 var(--font-display);
   text-transform: uppercase;
   color: var(--text);
@@ -586,14 +572,70 @@ body.cd-page {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-.cd-tour {
-  margin: 32px 0 0;
+/* Drop-downs: screenshot galleries and the case study's detail, native <details>, closed until asked for (D43, D45). */
+.cd-tour,
+.cd-fold {
+  margin: 8px 0 0;
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
 }
-.cd-tour > h3 {
-  margin: 0 0 6px;
+.cd-tour > summary,
+.cd-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.cd-tour > summary::-webkit-details-marker,
+.cd-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.cd-tour > summary h3,
+.cd-fold > summary h3 {
+  margin: 0;
+}
+.cd-tour > summary:hover h3,
+.cd-fold > summary:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.cd-tour__count,
+.cd-fold__note {
+  margin-left: auto;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.cd-tour > summary::after,
+.cd-fold > summary::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px 4px 0 0;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.cd-tour[open] > summary::after,
+.cd-fold[open] > summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+.cd-tour > p,
+.cd-tour > .cd-gallery {
+  margin-inline: 16px;
 }
 .cd-tour > p {
-  margin: 0 0 4px;
+  margin-block: 4px;
+}
+.cd-tour[open],
+.cd-fold[open] {
+  padding-bottom: 20px;
 }
 .cd-tour .cd-gallery {
   margin-top: 16px;
@@ -778,8 +820,7 @@ body.cd-page {
 }
 .cd-arch__nodes li {
   margin: 0 !important;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 7px 0;
   font-size: 0.875rem !important;
   line-height: 1.45 !important;
 }
@@ -803,57 +844,32 @@ body.cd-page {
   }
 }
 
-/* ---------- Entries: decisions, war stories (ruled rows, not cards) ---------- */
-.cd-cards {
-  display: grid;
+/* ---------- Entries: decisions, war stories (folded rows; .cd-fold is styled with .cd-tour) ---------- */
+.cd-folds {
   margin: 16px 0 24px;
-  border-top: 1px solid var(--rule-heavy);
 }
-.cd-card {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--rule);
+.cd-fold > :not(summary) {
+  margin-inline: 16px;
 }
-.cd-card h3 {
-  margin: 0 !important;
-  font-size: 1.0625rem !important;
-}
-.cd-card p {
-  margin: 0 0 8px !important;
-  font-size: 0.9375rem !important;
-  line-height: 1.55 !important;
-}
-.cd-card p:last-child {
-  margin-bottom: 0 !important;
-}
-/* The record's number and area: a plain line under its heading. */
-.cd-card .cd-card__tag {
-  margin: 2px 0 8px !important;
-  font-size: 0.8125rem !important;
-  color: var(--text-faint) !important;
+.cd-fold p {
+  margin-block: 0 10px;
+  font-size: 0.9375rem;
 }
 .cd-card__k {
   margin-right: 6px;
   font-weight: 700;
   color: var(--text);
 }
-@media (min-width: 600px) {
-  .cd-cards--2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 32px;
-  }
-}
 
-/* ---------- Timeline: a ruled ledger, the period in the left column ---------- */
+/* ---------- Timeline: a ledger, the period in the left column ---------- */
 .cd-timeline {
   margin: 16px 0 24px !important;
   padding: 0 !important;
   list-style: none;
-  border-top: 1px solid var(--rule-heavy);
 }
 .cd-timeline > li {
   margin: 0 !important;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 12px 0;
 }
 .cd-timeline__when {
   display: block;
@@ -890,11 +906,10 @@ body.cd-page {
 
 .cd-next {
   margin: 32px 0 0;
-  padding: 0 0 32px;
+  padding: 28px 0;
+  background: var(--bg-alt);
 }
 .cd-next > .cd-wrap {
-  padding-top: 14px;
-  border-top: 2px solid var(--rule-heavy);
   width: calc(100% - 2 * var(--gutter));
   max-width: calc(var(--cd-wrap) - 2 * var(--gutter));
   padding-left: 0;
@@ -907,8 +922,7 @@ body.cd-page {
 }
 .cd-next__row {
   display: block;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 10px 0 0;
   text-decoration: none !important;
 }
 .cd-next__title {
@@ -956,7 +970,6 @@ body.cd-page {
   padding: 20px 0 28px;
   color: var(--text-faint);
   font-size: 0.875rem;
-  border-top: 1px solid var(--rule);
 }
 .cd-footer p {
   margin: 0;
