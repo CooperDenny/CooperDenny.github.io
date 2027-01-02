@@ -240,11 +240,8 @@ const PLAYER_LOGS = {"Aaron Naughton":[{"Round.Number":0,"Team.Name":"Western Bu
     return '<span class="avatar ' + cls + '" aria-hidden="true">' + initials(name) + '</span>';
   }
 
-  var PHOTOS = {"Jack Viney": "players/291902.webp", "Tom Green": "players/1009528.webp"};
-  MATCHES.forEach(function (m) {
-    (m.home_roster || []).concat(m.away_roster || []).forEach(function (p) { PHOTOS[p.Player] = p.Photo; });
-  });
-  LEADERBOARD.forEach(function (p) { PHOTOS[p.Player] = p.Photo; });
+  /* Past results: each season's own photos, so players wear that year's jumper. */
+  var SEASON_PHOTOS = {"2026": {"Patrick Cripps": "players/990704.webp", "Isaac Heeney": "players/298539.webp", "Bailey Smith": "players/1006130.webp", "Jai Newcombe": "players/1020895.webp", "Will Ashcroft": "players/1023517.webp", "Marcus Bontempelli": "players/297373.webp", "Nick Daicos": "players/1023261.webp", "Nasiah Wanganeen-Milera": "players/1015507.webp", "Jordan Dawson": "players/992242.webp", "Harry Sheezel": "players/1023518.webp", "Zak Butters": "players/1006121.webp", "Max Gawn": "players/290528.webp", "Izak Rankine": "players/1001195.webp"}, "2025": {"Nick Daicos": "players/2025/1023261.webp", "Caleb Serong": "players/2025/1009420.webp", "Andrew Brayshaw": "players/2025/1002232.webp", "Bailey Smith": "players/2025/1006130.webp", "Max Holmes": "players/2025/1015889.webp", "Jordan Dawson": "players/2025/992242.webp", "Nasiah Wanganeen-Milera": "players/2025/1015507.webp", "Tom Green": "players/2025/1009528.webp", "Max Gawn": "players/2025/290528.webp", "Noah Anderson": "players/2025/1009199.webp", "Matt Rowell": "players/2025/1009208.webp", "Zak Butters": "players/2025/1006121.webp", "Marcus Bontempelli": "players/2025/297373.webp"}, "2024": {"Isaac Heeney": "players/2024/298539.webp", "Errol Gulden": "players/2024/1013128.webp", "Lachie Neale": "players/2024/293535.webp", "Patrick Cripps": "players/2024/990704.webp", "Noah Anderson": "players/2024/1009199.webp", "Matt Rowell": "players/2024/1009208.webp", "Nick Daicos": "players/2024/1023261.webp", "Tom Green": "players/2024/1009528.webp", "Zach Merrett": "players/2024/992016.webp", "Jai Newcombe": "players/2024/1020895.webp", "Adam Treloar": "players/2024/291790.webp", "Marcus Bontempelli": "players/2024/297373.webp", "Zak Butters": "players/2024/1006121.webp", "Caleb Serong": "players/2024/1009420.webp"}, "2023": {"Patrick Cripps": "players/2023/990704.webp", "Tim Taranto": "players/2023/998172.webp", "Nick Daicos": "players/2023/1023261.webp", "Lachie Neale": "players/2023/293535.webp", "Zak Butters": "players/2023/1006121.webp", "Connor Rozee": "players/2023/1001299.webp", "Christian Petracca": "players/2023/298210.webp", "Marcus Bontempelli": "players/2023/297373.webp", "Noah Anderson": "players/2023/1009199.webp", "Errol Gulden": "players/2023/1013128.webp", "Zach Merrett": "players/2023/992016.webp", "Caleb Serong": "players/2023/1009420.webp", "Jack Viney": "players/2023/291902.webp"}};
 
   /* ---------------- Leaderboard (fully pivoted) ---------------- */
   var roundKeys = [];
@@ -635,14 +632,14 @@ const PLAYER_LOGS = {"Aaron Naughton":[{"Round.Number":0,"Team.Name":"Western Bu
     }
   ];
 
-  function historyTableHtml(title, rows, primaryIndex) {
+  function historyTableHtml(year, title, rows, primaryIndex) {
     var secondaryLabel = primaryIndex === 2 ? "Actual" : "Pred.";
     return '<div class="history-board"><h3>' + title + '</h3><div class="table-wrap">' +
       '<table class="history-table"><thead><tr><th class="num">#</th><th>Player</th><th class="num">Votes</th><th class="num">' + secondaryLabel + '</th></tr></thead><tbody>' +
       rows.map(function (r, i) {
         var rank = rows.findIndex(function (candidate) { return candidate[primaryIndex] === r[primaryIndex]; }) + 1;
         return '<tr><td class="num history-rank ' + (rank <= 3 ? 'medal' : '') + '">' + rank + '</td>' +
-          '<td><div class="player-cell">' + avatarImg(PHOTOS[r[0]], r[0], 'sm') + '<span><span class="history-player">' + r[0] + '</span><span class="history-team">' + r[1] + '</span></span></div></td>' +
+          '<td><div class="player-cell">' + avatarImg((SEASON_PHOTOS[year] || {})[r[0]], r[0], 'sm') + '<span><span class="history-player">' + r[0] + '</span><span class="history-team">' + r[1] + '</span></span></div></td>' +
           '<td class="num history-primary">' + r[primaryIndex] + '</td><td class="num">' + r[primaryIndex === 2 ? 3 : 2] + '</td></tr>';
       }).join("") + '</tbody></table></div></div>';
   }
@@ -654,8 +651,8 @@ const PLAYER_LOGS = {"Aaron Naughton":[{"Round.Number":0,"Team.Name":"Western Bu
       }).join("");
       return '<article class="history-year"><div class="history-head"><div><h2>' + season.year + ' count</h2>' +
         '<p class="history-blurb">' + season.blurb + '</p></div><div class="history-metrics">' + metrics + '</div></div>' +
-        '<div class="history-boards">' + historyTableHtml("Model leaderboard", season.predicted, 2) +
-        historyTableHtml("Official leaderboard", season.actual, 3) + '</div></article>';
+        '<div class="history-boards">' + historyTableHtml(season.year, "Model leaderboard", season.predicted, 2) +
+        historyTableHtml(season.year, "Official leaderboard", season.actual, 3) + '</div></article>';
     }).join("");
   }
 

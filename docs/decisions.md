@@ -610,7 +610,7 @@ Pictures show from 600px, where the grid has two columns. Phones get none: at th
 
 **Decision.**
 - `scripts/copy-brownlow-board.py` keeps the board's data and behaviour and replaces its look: the site's navigation and header, and `public/projects/board.css` in place of its own styles. Vote squares are shades of navy, and the boxes and chips are gone. The board in AFLBrownlowPredictor is unchanged.
-- Player photos are 112px WebP copies in `board/players/`, 2.4 MB for 670 players, loaded as they scroll into view. They are the AFL's headshots, so if the AFL objects, delete the folder and the board falls back to initials.
+- Player photos are 112px WebP copies in `board/players/`, 2.5 MB in all, loaded as they scroll into view. Past results and the older seasons' link previews use each season's own headshot, from the photo links in `brownlow_data_2026.csv`, so nobody wears a later club's jumper. They are the AFL's headshots, so if the AFL objects, delete the folder and the board falls back to initials.
 - The home-page picture shows the 2026 top five with their photos, and the metrics are 2026's: r = 0.94, MAE 1.8, 71% of 3-vote players. The reasons in D11 for leaving out accuracy still hold.
 - The CV says 2026 was the first season umpires saw player statistics before voting. It no longer says player position improved the 2024 model, because refitting without it gave almost the same result.
 

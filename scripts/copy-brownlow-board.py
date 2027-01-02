@@ -10,6 +10,7 @@ Photos it already has are kept, so only new players are downloaded. That step ne
 
 from __future__ import annotations
 
+import csv
 import html
 import io
 import json
@@ -31,9 +32,6 @@ OUT = PROJECTS_DIR / SLUG / "board"
 PHOTO_SIZE = 112  # twice the largest display size, 56px
 TITLE = "2026 Brownlow predictions"
 LEDE = "My model’s pick for the 3, 2 and 1 votes in every game of 2026, next to the votes the umpires gave."
-# In the past-results tables but not in the 2026 data: their photos, from the 2025 season's.
-ABSENT = {"Jack Viney": "291902", "Tom Green": "1009528"}
-ABSENT_URL = "https://s.afl.com.au/staticfile/AFL Tenant/AFL/Players/ChampIDImages/AFL/2025014/{}.png?im=Scale,width=0.6,height=0.6"
 PHOTO = re.compile(r'"Photo":"([^"]*/([\w-]+)\.png[^"]*)"')
 
 
@@ -57,10 +55,11 @@ def short_date(iso: str) -> str:
     return f"{day.day}\u00a0{day:%b}"
 
 
-def save_photo(player_id: str, url: str) -> None:
-    path = OUT / "players" / f"{player_id}.webp"
+def save_photo(name: str, url: str) -> None:
+    path = OUT / "players" / f"{name}.webp"
     if path.exists():
         return
+    path.parent.mkdir(parents=True, exist_ok=True)
     from PIL import Image
 
     with urllib.request.urlopen(urllib.parse.quote(url, safe=":/?=,&%"), timeout=60) as res:
@@ -110,7 +109,26 @@ def header(r: Renderer) -> str:
 </div></div>"""
 
 
-def restyle(board: str, r: Renderer) -> str:
+def past_season_photos(board: str, data: Path) -> dict[str, dict[str, tuple[str, str]]]:
+    """{season: {player: (file name without extension, AFL URL)}} for everyone in the past-results tables.
+
+    The AFL keeps a headshot per season, and the data has the link for every game a player played."""
+    history = board[board.index("var HISTORY = [") : board.index("function historyTableHtml")]
+    wanted = {part[:4]: set(re.findall(r'\["([^"]+)","[^"]+",\d+,\d+\]', part)) for part in history.split("year: ")[1:]}
+    found: dict[str, dict[str, tuple[str, str]]] = {year: {} for year in wanted}
+    with data.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            m = re.search(r"/AFL/(\d{4})014/([\w-]+)\.png", row["Photo"])
+            name = f"{row['First.Name']} {row['Surname']}"
+            if m and name in wanted.get(m.group(1), ()):
+                found[m.group(1)][name] = (f"{m.group(1)}/{m.group(2)}", row["Photo"])
+    missing = [f"{name} ({year})" for year in wanted for name in wanted[year] - found[year].keys()]
+    if missing:
+        raise SystemExit(f"No photo for {', '.join(sorted(missing))}")
+    return found
+
+
+def restyle(board: str, r: Renderer, season_photos: dict[str, dict[str, str]]) -> str:
     board = PHOTO.sub(lambda m: f'"Photo":"players/{m.group(2)}.webp"', board)
     board = re.sub(r'"([Dd]ate)":"([\d-]{10})"', lambda m: f'"{m.group(1)}":"{short_date(m.group(2))}"', board)
     board = between(board, "<title>", "</title>", "")
@@ -140,11 +158,8 @@ def restyle(board: str, r: Renderer) -> str:
     board = swap(
         board,
         "  /* ---------------- Leaderboard (fully pivoted) ---------------- */",
-        "  var PHOTOS = " + json.dumps({name: f"players/{pid}.webp" for name, pid in ABSENT.items()}) + """;
-  MATCHES.forEach(function (m) {
-    (m.home_roster || []).concat(m.away_roster || []).forEach(function (p) { PHOTOS[p.Player] = p.Photo; });
-  });
-  LEADERBOARD.forEach(function (p) { PHOTOS[p.Player] = p.Photo; });
+        "  /* Past results: each season's own photos, so players wear that year's jumper. */\n"
+        "  var SEASON_PHOTOS = " + json.dumps(season_photos, ensure_ascii=False) + """;
 
   /* ---------------- Leaderboard (fully pivoted) ---------------- */""",
     )
@@ -156,8 +171,12 @@ def restyle(board: str, r: Renderer) -> str:
     board = swap(
         board,
         "<td><span class=\"history-player\">' + r[0] + '</span><span class=\"history-team\">' + r[1] + '</span></td>",
-        "<td><div class=\"player-cell\">' + avatarImg(PHOTOS[r[0]], r[0], 'sm') + '<span><span class=\"history-player\">' + r[0] + '</span><span class=\"history-team\">' + r[1] + '</span></span></div></td>",
+        "<td><div class=\"player-cell\">' + avatarImg((SEASON_PHOTOS[year] || {})[r[0]], r[0], 'sm') + '<span><span class=\"history-player\">' + r[0] + '</span><span class=\"history-team\">' + r[1] + '</span></span></div></td>",
     )
+
+    board = swap(board, "function historyTableHtml(title, rows, primaryIndex) {", "function historyTableHtml(year, title, rows, primaryIndex) {")
+    board = swap(board, 'historyTableHtml("Model leaderboard"', 'historyTableHtml(season.year, "Model leaderboard"')
+    board = swap(board, 'historyTableHtml("Official leaderboard"', 'historyTableHtml(season.year, "Official leaderboard"')
 
     # Keyboard access: names are buttons, sortable headings take Enter, and the pop-up takes and returns focus.
     for name in ("p.Player", "v.Player"):
@@ -182,13 +201,14 @@ def main() -> None:
         raise SystemExit(__doc__)
     board = (Path(sys.argv[1]) / "2026" / "AFL.Brownlow.Predicted.Votes.2026.html").read_text(encoding="utf-8")
     photos = {m.group(2): m.group(1) for m in PHOTO.finditer(board)}
-    photos |= {pid: ABSENT_URL.format(pid) for pid in ABSENT.values()}
-    (OUT / "players").mkdir(parents=True, exist_ok=True)
+    past = past_season_photos(board, Path(sys.argv[1]) / "2026" / "brownlow_data_2026.csv")
+    past["2026"] = {name: (file.split("/")[1], url) for name, (file, url) in past["2026"].items()}  # the same pictures as above
+    photos |= dict(photo for season in past.values() for photo in season.values())
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(lambda p: save_photo(*p), photos.items()))
 
     renderer = Renderer(Settings.load(), Catalog.load(CONTENT_DIR / "projects.json"), IconSet.load(CONTENT_DIR / "icons.json"))
-    page = restyle(board, renderer)
+    page = restyle(board, renderer, {year: {name: f"players/{file}.webp" for name, (file, _) in season.items()} for year, season in past.items()})
     (OUT / "index.html").write_text(page, encoding="utf-8")
     print(f"✓ board/index.html ({len(page) / 1e6:.1f} MB) and {len(photos)} player photos")
 
