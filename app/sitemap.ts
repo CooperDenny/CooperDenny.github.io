@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${url}/`, lastModified: built, changeFrequency: 'monthly', priority: 1.0 },
     { url: `${url}${CV_HREF}`, lastModified: built, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${url}/projects/cricket-stats-hub/records/`, changeFrequency: 'monthly', priority: 0.7 }, // a tool, so not in the catalog
     ...catalogPages.map((page) => ({
       url: `${url}${pageHref(page.slug)}`,
       changeFrequency: 'yearly' as const,

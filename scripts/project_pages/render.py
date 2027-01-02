@@ -43,7 +43,7 @@ class Renderer:
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{s.url}{s.share_card(copy.slug)}">
+<meta property="og:image" content="{s.url}{s.share_card(copy.slug.split("/")[0])}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{title}">

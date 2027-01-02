@@ -48,6 +48,7 @@ Use `npm ci` rather than `npm install`: it installs exactly what `package-lock.j
 | `python3 scripts/build-project-pages.py` | Regenerates the project pages; only rewrites pages that changed |
 | `node scripts/build-share-assets.mjs` | Redraws the link-preview card and home-screen icon; commit the result |
 | `python3 scripts/build-project-pages.py --check` | Exit 1 if any project page is out of date (CI runs this) |
+| `node scripts/check-cricket-records.mjs` | Checks the cricket records finder against known records (CI runs this) |
 
 `next start` doesn't work with a static export ([decision D01](decisions.md#d01-static-export-to-github-pages)). Use `npm run start`, which serves the exported files the way GitHub Pages will.
 
