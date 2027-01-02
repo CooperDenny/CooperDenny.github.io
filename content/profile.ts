@@ -112,35 +112,35 @@ export const featuredProject: FeaturedProject = {
   slug: 'afl-brownlow',
   title: 'AFL Brownlow Medal Prediction Model',
   oneLiner:
-    'Predicts the 3-2-1 umpire votes for every player in every game. Picked two of the last three winners: Patrick Cripps in 2024 and Nick Daicos in 2026.',
+    'Predicts the 3-2-1 umpire votes for every player in every game. Before the 2026 count it had Nick Daicos winning on 50 votes. He won with a record 47.',
   summary:
-    'Predicts the 3-2-1 umpire votes for every player in every AFL game, then rolls them up into a season leaderboard. Picked two of the last three winners, Patrick Cripps in 2024 and Nick Daicos in 2026.',
+    'Predicts the 3-2-1 umpire votes for every player in every AFL game, then rolls them up into a season leaderboard. Before the 2026 count it had Nick Daicos winning on 50 votes; he won with a record 47.',
   metrics: [
     {
-      value: 'r = 0.93',
-      label: 'Predicted vs actual season vote tallies (2024)',
+      value: 'r = 0.94',
+      label: 'Predicted vs actual season vote tallies (2026)',
       short: 'Season-tally correlation',
-      sentence: 'r = 0.93 between predicted and actual season tallies',
+      sentence: 'r = 0.94 between predicted and actual season tallies',
     },
     {
-      value: '2.0',
+      value: '1.8',
       label: 'Mean absolute error, votes per player',
       short: 'Avg error (votes)',
-      sentence: 'MAE of 2.0 votes per player',
+      sentence: 'MAE of 1.8 votes per player',
     },
     {
-      value: '56%',
+      value: '71%',
       label: 'Games where the model picked the 3-vote player, from 46 on the field',
       short: '3-vote player found',
-      sentence: 'the 3-vote player identified in 56% of games',
+      sentence: 'the 3-vote player identified in 71% of games',
     },
   ],
   iteration:
-    'v1 (2023) over-rated ruckmen such as Max Gawn; v2 (2024) added player position and scored r = 0.928 on its unseen season, against 0.885 for v1. Across 2018–2026 it found the 3-vote player in 62% of games, against 55% for coaches’ votes alone.',
+    'Across 2018–2026 it found the 3-vote player in 62% of games, against 55% for coaches’ votes alone. 2026 was its best season, and the first in which umpires saw player statistics before voting.',
   stack: ['R', 'Ordinal regression', 'tidyverse', 'Feature engineering'],
   image: {
     src: '/images/projects/brownlow.webp',
-    alt: 'The 2024 model’s top five players, predicted and actual votes: Patrick Cripps and Nick Daicos first and second in both',
+    alt: 'The 2026 model’s top five players with their photos, predicted and actual votes: Nick Daicos first in both, 50 predicted and 47 actual',
   },
   onResume: true,
   links: [

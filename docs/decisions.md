@@ -56,6 +56,7 @@ Each record has the **context** (the problem), the **decision**, and its **conse
 | [D48](#d48-the-write-ups-have-something-to-try) | The write-ups have something to try |
 | [D49](#d49-power-bi-loads-when-asked-for) | Power BI loads when asked for |
 | [D50](#d50-the-2026-season-a-baseline-and-the-board) | The 2026 season, a baseline and the board (*amends D18 and D48*) |
+| [D51](#d51-the-board-matches-the-site-and-2026-leads) | The board matches the site, and 2026 leads (*amends D11 and D50*) |
 
 ---
 
@@ -598,7 +599,19 @@ Pictures show from 600px, where the grid has two columns. Phones get none: at th
 - 2026 gets its own write-up, and the shared section covers four seasons.
 - **The rule change is stated wherever the 71% is.** The model's 3-vote rate jumped from 59% to 71%, but coaches' votes alone jumped from 51% to 64%, so the model can't take all the credit.
 - The shared section compares the model with coaches' votes alone, and gives the medal chance it gave each winner, misses included (Rowell 8%). The figures come from `analysis/results.json` in AFLBrownlowPredictor, copied to `content/brownlow-analysis.json`.
-- The predictions board is published at `/projects/afl-brownlow-2026/board/`, in its own style rather than the site's, like the Power BI embeds. `scripts/copy-brownlow-board.py` copies it without the player photos, which load from afl.com.au ([D04](#d04-images-are-plain-img-self-hosted-webp)).
+- The predictions board is published at `/projects/afl-brownlow-2026/board/`. `scripts/copy-brownlow-board.py` copies it. [D51](#d51-the-board-matches-the-site-and-2026-leads) gives it the site's style and hosts the player photos.
 - The home page names both winners the model picked, 2024 and 2026. The CV's metrics stay the 2024 ones (D11).
 
 **Consequences.** The board is 7 MB, about 0.7 MB compressed, and loads only when opened. The project list in `content/projects.json` puts 2026 first.
+
+### D51. The board matches the site, and 2026 leads
+
+**Context.** Cooper asked (January 2027) for the predictions board in the site's style, with a photo beside every player, and for the home page to lead with 2026 rather than 2024.
+
+**Decision.**
+- `scripts/copy-brownlow-board.py` keeps the board's data and behaviour and replaces its look: the site's navigation and header, and `public/projects/board.css` in place of its own styles. Vote squares are shades of navy, and the boxes and chips are gone. The board in AFLBrownlowPredictor is unchanged.
+- Player photos are 112px WebP copies in `board/players/`, 2.5 MB in all, loaded as they scroll into view. Past results and the older seasons' link previews use each season's own headshot, from the photo links in `brownlow_data_2026.csv`, so nobody wears a later club's jumper. They are the AFL's headshots, so if the AFL objects, delete the folder and the board falls back to initials.
+- The home-page picture shows the 2026 top five with their photos, and the metrics are 2026's: r = 0.94, MAE 1.8, 71% of 3-vote players. The reasons in D11 for leaving out accuracy still hold.
+- The CV says 2026 was the first season umpires saw player statistics before voting. It no longer says player position improved the 2024 model, because refitting without it gave almost the same result.
+
+**Consequences.** When the navigation changes, run the copy script again: `build-project-pages.py --check` doesn't cover the board.

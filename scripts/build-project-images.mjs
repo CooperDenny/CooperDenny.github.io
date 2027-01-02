@@ -53,12 +53,20 @@ ${body}`;
 // Brownlow: one line per player, predicted against actual, from zero.
 const MAX_VOTES = 50;
 const at = (v) => `${(100 * v) / MAX_VOTES}%`;
+// Photos are the board's own copies (scripts/copy-brownlow-board.py), each from that season.
+const board = await readFile(join(PUBLIC, 'projects', 'afl-brownlow-2026', 'board', 'index.html'), 'utf8');
+const photos = JSON.parse(board.match(/var SEASON_PHOTOS = (\{.*\});/)[1]);
+const photo = (year, name) => {
+  if (!photos[year]?.[name]) throw new Error(`No ${year} photo of ${name} on the board`);
+  return `/projects/afl-brownlow-2026/board/${photos[year][name]}`;
+};
 const leaderboard = async (year) => sheet(
   `.key { display: flex; gap: 32px; margin: 8px 0 20px; }
    .key span { display: flex; align-items: center; gap: 12px; }
    .dot { width: 24px; height: 24px; border-radius: 50%; border: 5px solid var(--text); background: var(--bg-alt); }
    .dot--model { background: var(--accent); border-color: var(--accent); }
-   li { display: grid; grid-template-columns: 250px 1fr 48px 48px; align-items: center; gap: 16px; height: 66px; }
+   li { display: grid; grid-template-columns: 60px 240px 1fr 40px 40px; align-items: center; gap: 14px; height: 68px; }
+   li img { width: 60px; height: 60px; border-radius: 50%; background: var(--surface-2); }
    ul { padding: 0; list-style: none; }
    .line { position: relative; height: 2px; background: var(--rule); }
    .line i { position: absolute; top: 50%; transform: translate(-50%, -50%); }
@@ -68,7 +76,7 @@ const leaderboard = async (year) => sheet(
    <p class="key"><span><i class="dot dot--model"></i>Predicted</span><span><i class="dot"></i>Actual</span></p>
    <ul>${(await table(`afl-brownlow-${year}`, ['Player', 'Predicted.Votes', 'Actual.Votes']))
      .slice(0, 5)
-     .map(({ Player: name, 'Predicted.Votes': p, 'Actual.Votes': a }) => `<li><span>${name}</span>
+     .map(({ Player: name, 'Predicted.Votes': p, 'Actual.Votes': a }) => `<li><img src="${photo(year, name)}" alt=""><span>${name}</span>
        <span class="line"><b style="left:${at(Math.min(p, a))};width:${at(Math.abs(p - a))}"></b>
          <i class="dot" style="left:${at(a)}"></i><i class="dot dot--model" style="left:${at(p)}"></i></span>
        <span class="n n--model">${p}</span><span class="n">${a}</span></li>`)
@@ -120,12 +128,12 @@ const statsHub = sheet(
    <ul><li>Ball by ball</li><li>Batting innings</li><li>Bowling innings</li><li>Matches</li></ul>`,
 );
 
-const images = { brownlow: await leaderboard(2024), arbitrage, 'cricket-stats-hub': statsHub };
+const images = { brownlow: await leaderboard(2026), arbitrage, 'cricket-stats-hub': statsHub };
 
 // Link previews. Pictures come from public/images/projects/, except three seasons only the cards need.
 const CARD = { width: 1200, height: 630 };
 const PICTURES = {
-  'afl-brownlow-2024': 'brownlow',
+  'afl-brownlow-2026': 'brownlow',
   'h2h-arbitrage-finder': 'arbitrage',
   'eildon-park-cricket-club': 'eildon-park',
   'cricket-stats-hub': 'cricket-stats-hub',
@@ -133,7 +141,7 @@ const PICTURES = {
   'victorian-property-prices-dashboard': 'property',
 };
 const extra = {
-  'afl-brownlow-2026': await leaderboard(2026),
+  'afl-brownlow-2024': await leaderboard(2024),
   'afl-brownlow-2025': await leaderboard(2025),
   'afl-brownlow-2023': await leaderboard(2023),
 };
