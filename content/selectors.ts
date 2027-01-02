@@ -84,7 +84,7 @@ export function resumeProjects(featured: FeaturedProject, projects: Project[], s
     tagline: tagline(featured),
     bullets: [
       featured.summary,
-      `Held-out 2024 season: ${listSentence(featured.metrics.map((m) => m.sentence))}.`,
+      `2026 season, predicted before the count: ${listSentence(featured.metrics.map((m) => m.sentence))}.`,
       featured.iteration,
     ],
   };

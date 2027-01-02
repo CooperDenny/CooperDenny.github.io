@@ -73,10 +73,13 @@ A freshly knitted report and an already-enhanced one produce **byte-identical** 
 Both are made in the [AFLBrownlowPredictor](https://github.com/CooperDenny/AFLBrownlowPredictor) repository. From a clone of it beside this one:
 
 ```bash
+pip install pillow                                # only for new player photos
 python3 scripts/copy-brownlow-board.py ../AFLBrownlowPredictor
 cp ../AFLBrownlowPredictor/analysis/results.json content/brownlow-analysis.json
 python3 scripts/build-project-pages.py
 ```
+
+The board's look is `public/projects/board.css`. Run the copy script again after changing the navigation in `render.py`.
 
 ### Add a page
 

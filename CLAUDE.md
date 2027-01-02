@@ -18,7 +18,7 @@ Instructions for AI coding agents working in this repository. Humans: start with
 
 **Content and claims**
 - Never invent facts or metrics. Every claim must trace to a real role, a project write-up, or a published result.
-- Never headline the Brownlow model's game-level accuracy (it equals the all-zeros baseline). Use r = 0.93, MAE 2.0, 56% 3-vote recall, and the Cripps/Daicos call ([D11](docs/decisions.md#d11-brownlow-results-are-reported-without-headline-accuracy)).
+- Never headline the Brownlow model's game-level accuracy (it equals the all-zeros baseline). Use the 2026 season: r = 0.94, MAE 1.8, 71% 3-vote recall, and Daicos picked before the count. On the CV and the write-ups, say that umpires saw player statistics for the first time that year ([D11](docs/decisions.md#d11-brownlow-results-are-reported-without-headline-accuracy)).
 - The Brownlow model is one consolidated card linking to every season's write-up. Never one card per season.
 - Don't add collaboration tools (Slack, Teams, Zoom, Drive, Office) to Skills.
 
