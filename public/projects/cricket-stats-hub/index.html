@@ -126,8 +126,8 @@
 <p>The <a href="/projects/cricket-stats-hub/records/">cricket records finder</a> answers two-part questions, such as which batters averaging 50 or more in Tests have the best strike rate in Australia. The data is stored one innings at a time, so the page can add up any mix of filters in the browser.</p>
 <p>Three things took the most care:</p>
 <ul>
-  <li><strong>Places.</strong> Cricsheet gives a city but no country, and grounds change names. I mapped every ground by hand, and the script stops if a new one appears. It caught that four early South African Tests were played at Lord’s in Durban, not London.</li>
-  <li><strong>History.</strong> Cricsheet’s Tests start in December 2001. Earlier ones come from <a href="https://huggingface.co/datasets/bhuvaneshprasad/test-cricket-dataset-1877-2014" target="_blank" rel="noopener noreferrer">a public dataset of ESPNcricinfo scorecards</a>, which I checked against Cricsheet on the 786 Tests in both: 28,640 of 28,641 batting innings agree.</li>
+  <li><strong>Places.</strong> Cricsheet gives a city but no country, and grounds change names. So a table gives every ground its country, and the script stops if a new one appears. Four early South African Tests turned out to have been played at Lord’s in Durban, not London.</li>
+  <li><strong>History.</strong> Cricsheet’s Tests start in December 2001. Earlier ones come from <a href="https://huggingface.co/datasets/bhuvaneshprasad/test-cricket-dataset-1877-2014" target="_blank" rel="noopener noreferrer">a public dataset of ESPNcricinfo scorecards</a>. In the 786 Tests found in both, 28,640 of 28,641 batting innings agree.</li>
   <li><strong>Missing balls.</strong> Old scorecards often leave out balls faced. Those innings count towards an average but not a strike rate, and a player with too many of them gets no strike rate at all.</li>
 </ul>
 
