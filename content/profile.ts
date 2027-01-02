@@ -112,9 +112,9 @@ export const featuredProject: FeaturedProject = {
   slug: 'afl-brownlow',
   title: 'AFL Brownlow Medal Prediction Model',
   oneLiner:
-    'Predicts the 3-2-1 umpire votes for every player in every game. Called Patrick Cripps breaking the all-time vote record in 2024.',
+    'Predicts the 3-2-1 umpire votes for every player in every game. Picked two of the last three winners: Patrick Cripps in 2024 and Nick Daicos in 2026.',
   summary:
-    'Predicts the 3-2-1 umpire votes for every player in every AFL game, then rolls them up into a season leaderboard. Correctly forecast Patrick Cripps breaking the all-time Brownlow vote record in 2024.',
+    'Predicts the 3-2-1 umpire votes for every player in every AFL game, then rolls them up into a season leaderboard. Picked two of the last three winners, Patrick Cripps in 2024 and Nick Daicos in 2026.',
   metrics: [
     {
       value: 'r = 0.93',
@@ -136,7 +136,7 @@ export const featuredProject: FeaturedProject = {
     },
   ],
   iteration:
-    'v1 (2023) over-rated ruckmen such as Max Gawn; v2 (2024) added player position and scored r = 0.928 on its unseen season, against 0.885 for v1. In 2025 it found the 3-vote player in 59% of games, its best yet.',
+    'v1 (2023) over-rated ruckmen such as Max Gawn; v2 (2024) added player position and scored r = 0.928 on its unseen season, against 0.885 for v1. Across 2018–2026 it found the 3-vote player in 62% of games, against 55% for coaches’ votes alone.',
   stack: ['R', 'Ordinal regression', 'tidyverse', 'Feature engineering'],
   image: {
     src: '/images/projects/brownlow.webp',
@@ -144,8 +144,9 @@ export const featuredProject: FeaturedProject = {
   },
   onResume: true,
   links: [
-    { label: '2024 write-up', href: pageHref('afl-brownlow-2024') },
+    { label: '2026 write-up', href: pageHref('afl-brownlow-2026') },
     { label: '2025 write-up', href: pageHref('afl-brownlow-2025') },
+    { label: '2024 write-up', href: pageHref('afl-brownlow-2024') },
     { label: '2023 write-up', href: pageHref('afl-brownlow-2023') },
   ],
 };

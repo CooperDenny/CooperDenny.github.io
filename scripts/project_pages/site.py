@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from .brownlow import BrownlowSeasons
 from .catalog import Catalog
 from .content import HAND_PAGES, REPORT_PAGES
@@ -14,7 +16,8 @@ from .settings import CONTENT_DIR, PROJECTS_DIR, Settings
 
 # Page-specific behaviour, plugged in by slug. Add an extension here, not an `if` in ReportPage.
 _BROWNLOW = {slug: copy for slug, copy in REPORT_PAGES.items() if slug.startswith("afl-brownlow-")}
-_SEASONS = BrownlowSeasons(PROJECTS_DIR, _BROWNLOW)
+_ANALYSIS = json.loads((CONTENT_DIR / "brownlow-analysis.json").read_text(encoding="utf-8"))
+_SEASONS = BrownlowSeasons(PROJECTS_DIR, _BROWNLOW, _ANALYSIS)
 EXTENSIONS: dict[str, ReportExtension] = {
     **{slug: _SEASONS for slug in _BROWNLOW},
     "h2h-arbitrage-finder": ArbitrageFacts(),

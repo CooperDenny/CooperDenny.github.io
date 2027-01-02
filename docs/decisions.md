@@ -55,6 +55,7 @@ Each record has the **context** (the problem), the **decision**, and its **conse
 | [D47](#d47-cricketstatshub-is-about-the-cleaning-and-datasets-live-with-their-code) | CricketStatsHub is about the cleaning, and datasets live with their code |
 | [D48](#d48-the-write-ups-have-something-to-try) | The write-ups have something to try |
 | [D49](#d49-power-bi-loads-when-asked-for) | Power BI loads when asked for |
+| [D50](#d50-the-2026-season-a-baseline-and-the-board) | The 2026 season, a baseline and the board (*amends D18 and D48*) |
 
 ---
 
@@ -588,3 +589,16 @@ Pictures show from 600px, where the grid has two columns. Phones get none: at th
 - `SetLanguage`, `MarkMain` and `DescribePlot` fix the reports from outside, without touching their text. `widgets.js` makes their scrolling tables reachable by keyboard.
 
 **Consequences.** One minor finding is left: DataTables' row-number column has an empty heading, which comes from knitr.
+
+### D50. The 2026 season, a baseline and the board
+
+**Context.** The 2026 predictions were committed on 28 August 2026 and the count was on 21 September, so 2026 is the model's first result that was public before the votes were. It was also the first season in which [umpires were given player statistics before voting](https://www.afl.com.au/news/1469148/umpires-to-be-given-statistics-in-16-categories-before-casting-brownlow-medal-votes). And no write-up had shown whether the model beats simply copying the coaches' votes.
+
+**Decision.**
+- 2026 gets its own write-up, and the shared section covers four seasons.
+- **The rule change is stated wherever the 71% is.** The model's 3-vote rate jumped from 59% to 71%, but coaches' votes alone jumped from 51% to 64%, so the model can't take all the credit.
+- The shared section compares the model with coaches' votes alone, and gives the medal chance it gave each winner, misses included (Rowell 8%). The figures come from `analysis/results.json` in AFLBrownlowPredictor, copied to `content/brownlow-analysis.json`.
+- The predictions board is published at `/projects/afl-brownlow-2026/board/`, in its own style rather than the site's, like the Power BI embeds. `scripts/copy-brownlow-board.py` copies it without the player photos, which load from afl.com.au ([D04](#d04-images-are-plain-img-self-hosted-webp)).
+- The home page names both winners the model picked, 2024 and 2026. The CV's metrics stay the 2024 ones (D11).
+
+**Consequences.** The board is 7 MB, about 0.7 MB compressed, and loads only when opened. The project list in `content/projects.json` puts 2026 first.

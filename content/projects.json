@@ -2,9 +2,14 @@
   "$comment": "Canonical list of /projects/<slug>/ pages, in 'Next project' order. Single source for page titles: read by content/profile.ts (home cards) and scripts/project_pages (page chrome).",
   "pages": [
     {
+      "slug": "afl-brownlow-2026",
+      "title": "Predicting the 2026 Brownlow Medal",
+      "teaser": "Picked Nick Daicos before the count, in the year umpires first saw the stats."
+    },
+    {
       "slug": "afl-brownlow-2025",
       "title": "Predicting the 2025 Brownlow Medal",
-      "teaser": "Year three: its best 3-vote hit rate yet, and its top pick finished runner-up."
+      "teaser": "Year three: its top pick finished runner-up, and it missed the winner."
     },
     {
       "slug": "afl-brownlow-2024",
