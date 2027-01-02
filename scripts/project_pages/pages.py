@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Optional
@@ -97,6 +98,42 @@ class HandPage(ProjectPage):
     def _image_size(self, relative: str) -> Optional[tuple[int, int]]:
         """(width, height) of a WebP next to this page, or None if it isn't there."""
         return webp_size(self.path.parent / relative)
+
+
+class RecordsPage(ProjectPage):
+    """The cricket records finder (D52): a form and an empty table, filled in by records/app.js.
+
+    `copy.body` is the form; `examples` are (label, query string) pairs, the first being the page's opening question."""
+
+    def __init__(self, copy: PageCopy, renderer: Renderer, projects_dir: Path, examples: tuple[tuple[str, str], ...]):
+        super().__init__(copy, renderer, projects_dir)
+        self.examples = examples
+
+    def render(self, current: Optional[str]) -> str:
+        c, r = self.copy, self.r
+        links = "\n".join(f'<li><a href="?{html.escape(query)}">{label}</a></li>' for label, query in self.examples)
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{r.page_title(c)}</title>
+{r.head_meta(c)}
+{r.analytics()}
+{r.fonts()}
+{r.stylesheets(TOKENS_CSS, "../../site.css", "../../records.css")}
+{GENERATED_NOTE}
+</head>
+<body class="cd-page records">
+{r.nav()}
+<main id="cd-main">
+{r.hero(c)}
+{c.body.strip().replace("<!-- examples -->", links)}
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
+"""
 
 
 class ReportPage(ProjectPage):

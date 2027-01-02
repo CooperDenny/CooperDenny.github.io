@@ -46,7 +46,7 @@
     <p class="cd-hero__lede">One R function that downloads raw ball-by-ball cricket data and returns clean batting, bowling or match tables for 40+ men’s and women’s competitions. Most of the work is in the cleaning: making the numbers agree with the scorecard.</p>
     
     <p class="cd-tools"><span class="cd-tools__label">Tools</span> R, tidyverse, cricketdata, Data cleaning</p>
-    <div class="cd-hero__actions"><a href="https://github.com/CooperDenny/CricketStatsHub" class="cd-btn cd-btn--primary" target="_blank" rel="noopener noreferrer"><svg class="cd-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg> Code on GitHub</a></div>
+    <div class="cd-hero__actions"><a href="/projects/cricket-stats-hub/records/" class="cd-btn cd-btn--primary"><svg class="cd-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg> Find a record</a><a href="https://github.com/CooperDenny/CricketStatsHub" class="cd-btn cd-btn--ghost" target="_blank" rel="noopener noreferrer"><svg class="cd-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg> Code on GitHub</a></div>
   </div>
 </div>
 <div class="cd-wrap">
@@ -60,7 +60,7 @@
   <dl class="cd-metrics"><div class="cd-metric"><dt>Competitions, men’s and women’s</dt><dd>40+</dd></div><div class="cd-metric"><dt>Tables: ball by ball, batting, bowling, matches</dt><dd>4</dd></div><div class="cd-metric"><dt>Innings reconciled to the team total</dt><dd>2,363</dd></div></dl>
   
 </section>
-<nav class="cd-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#pipeline" class="cd-toc__key">How it works</a></li><li><a href="#extraction">Extraction</a></li><li><a href="#cleaning">Cleaning</a></li><li><a href="#checking">Checking</a></li><li><a href="#usage">Using it</a></li></ol></nav>
+<nav class="cd-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#pipeline" class="cd-toc__key">How it works</a></li><li><a href="#extraction">Extraction</a></li><li><a href="#cleaning">Cleaning</a></li><li><a href="#checking">Checking</a></li><li><a href="#records">What it powers</a></li><li><a href="#usage">Using it</a></li></ol></nav>
 <article class="cd-article">
 <h2 id="pipeline">How it works</h2>
 <ol class="cd-flow">
@@ -121,6 +121,15 @@
   <li>batters marked out equal the dismissals recorded.</li>
 </ul>
 <p>Cricsheet doesn’t cover every match, so some are missing. I fixed and tested this version with Claude Code.</p>
+
+<h2 id="records">What it powers</h2>
+<p>The <a href="/projects/cricket-stats-hub/records/">cricket records finder</a> answers two-part questions, such as which batters averaging 50 or more in Tests have the best strike rate in Australia. The data is stored one innings at a time, so the page can add up any mix of filters in the browser.</p>
+<p>Three things took the most care:</p>
+<ul>
+  <li><strong>Places.</strong> Cricsheet gives a city but no country, and grounds change names. So a table gives every ground its country, and the script stops if a new one appears. Four early South African Tests turned out to have been played at Lord’s in Durban, not London.</li>
+  <li><strong>History.</strong> Cricsheet’s Tests start in December 2001. Earlier ones come from <a href="https://huggingface.co/datasets/bhuvaneshprasad/test-cricket-dataset-1877-2014" target="_blank" rel="noopener noreferrer">a public dataset of ESPNcricinfo scorecards</a>. In the 786 Tests found in both, 28,640 of 28,641 batting innings agree.</li>
+  <li><strong>Missing balls.</strong> Old scorecards often leave out balls faced. Those innings count towards an average but not a strike rate, and a player with too many of them gets no strike rate at all.</li>
+</ul>
 
 <h2 id="usage">Using it</h2>
 <pre tabindex="0"><code>source("fetch_cricket_data.R")

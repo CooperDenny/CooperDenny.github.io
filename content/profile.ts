@@ -185,15 +185,16 @@ export const projects: Project[] = [
     onResume: true,
   }),
   pageProject('cricket-stats-hub', {
-    oneLiner: 'An R function that extracts raw ball-by-ball data and cleans it into batting, bowling and match tables for 40+ cricket competitions.',
+    oneLiner: 'Ask for almost any cricket record, such as which batters averaging 50+ in Tests score fastest in Australia, from data cleaned by my own R function.',
     summary:
-      'R function that extracts Cricsheet’s ball-by-ball files and cleans them into tidy batting, bowling and match tables for 40+ men’s and women’s competitions, tested by reconciling 2,363 innings to their team totals.',
+      'R function that extracts Cricsheet’s ball-by-ball files and cleans them into tidy batting, bowling and match tables for 40+ men’s and women’s competitions, tested by reconciling 2,363 innings to their team totals. Powers an interactive records finder covering men’s Tests back to 1877.',
     stack: ['R', 'tidyverse', 'cricketdata', 'Data cleaning'],
     image: {
       src: '/images/projects/cricket-stats-hub.webp',
-      alt: 'Raw Cricsheet data for 40+ competitions goes through CricketStatsHub, an R function, and comes out as ball-by-ball, batting, bowling and match tables',
+      alt: 'The records finder’s answer to which batters averaging 50+ in Tests have the best strike rate in Australia: Harry Brook, then Viv Richards',
     },
     linkLabel: 'Read the write-up',
+    moreLinks: [{ label: 'Find a record', href: '/projects/cricket-stats-hub/records/' }],
     onResume: true,
   }),
   pageProject('melbourne-pedestrian-counting', {

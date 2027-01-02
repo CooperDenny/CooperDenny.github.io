@@ -57,6 +57,7 @@ Each record has the **context** (the problem), the **decision**, and its **conse
 | [D49](#d49-power-bi-loads-when-asked-for) | Power BI loads when asked for |
 | [D50](#d50-the-2026-season-a-baseline-and-the-board) | The 2026 season, a baseline and the board (*amends D18 and D48*) |
 | [D51](#d51-the-board-matches-the-site-and-2026-leads) | The board matches the site, and 2026 leads (*amends D11 and D50*) |
+| [D52](#d52-a-cricket-records-finder) | A cricket records finder, worked out in the browser (*adds to D47*) |
 
 ---
 
@@ -615,3 +616,18 @@ Pictures show from 600px, where the grid has two columns. Phones get none: at th
 - The CV says 2026 was the first season umpires saw player statistics before voting. It no longer says player position improved the 2024 model, because refitting without it gave almost the same result.
 
 **Consequences.** When the navigation changes, run the copy script again: `build-project-pages.py --check` doesn't cover the board.
+
+### D52. A cricket records finder
+
+**Context.** Cooper asked (January 2027) for a page where anyone can filter their way to a record, such as which batters averaging 50+ in Tests have the best strike rate in Australia, and for single innings as well as players' totals. Cricsheet's Tests only start in December 2001, so careers before then would have been missing or cut short.
+
+**Decision.**
+- It lives at `/projects/cricket-stats-hub/records/`, under CricketStatsHub, whose data it uses. It isn't in `content/projects.json`, so it adds no home-page entry and no "Next project" stop.
+- There is no server. Each format is one JSON file of innings, and `engine.js` adds them up in the browser. Nothing is precomputed, so any mix of filters works.
+- Conditions on players ("average at least 50") are judged on their whole record in the format. Filters on matches apply only to the figures being ranked.
+- Men's Tests that Cricsheet doesn't have come from [a dataset of ESPNcricinfo scorecards on Hugging Face](https://huggingface.co/datasets/bhuvaneshprasad/test-cricket-dataset-1877-2014). In the 786 Tests found in both, 28,640 of 28,641 batting innings agree. **The dataset states no licence**, and the page names and links it. To drop it, take `read_test_history()` out of CricketStatsHub's `generate_explorer_data.R` and run that again: Tests would then start in 2001.
+- The page says what is missing: Afghanistan's men's matches, which Cricsheet withholds, and anything before its records begin.
+- A strike rate needs balls faced for at least nine innings in ten. Otherwise it is blank, as for Bradman.
+- The home-page picture is the finder's answer to its opening question, drawn by the same `engine.js`.
+
+**Consequences.** The data is 11 MB, but a visitor downloads one format at a time: at most about 0.6 MB compressed. It doesn't update itself ([how to refresh it](project-pages.md#refresh-the-cricket-records-finder)). `scripts/check-cricket-records.mjs` checks known records on every pull request.

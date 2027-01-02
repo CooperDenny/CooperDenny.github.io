@@ -258,6 +258,8 @@ public/
     site.css                     Shared project-page chrome (cd- prefixed)
     report.css                   Overrides for knitr / Bootstrap 3 / DataTables
     widgets.js                   The report pages' two small tools (D48)
+    records.css                  The cricket records finder's look (D52)
+    cricket-stats-hub/records/   The finder: generated page, engine.js (the sums), app.js (the page) and data/
     <slug>/index.html            Generated pages (don't hand-edit), plus images, .Rmd
 
 scripts/
@@ -265,6 +267,7 @@ scripts/
   project_pages/                 The generator package — see docs/project-pages.md
   build-cv-pdf.mjs               Prints /cv/ to the downloadable PDF; last step of npm run build
   build-project-images.mjs       Draws three of the home page's project pictures and every project page's link-preview card (run by hand, commit the result)
+  check-cricket-records.mjs      Checks the records finder against known records (CI runs it)
   build-share-assets.mjs         Draws the link-preview card and home-screen icon (run by hand, commit the result)
   lib/chrome.mjs                 Headless Chrome and a local file server, shared by the three scripts above
 

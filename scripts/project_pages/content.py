@@ -407,6 +407,7 @@ HAND_PAGES: dict[str, dict] = {
         "lede": "One R function that downloads raw ball-by-ball cricket data and returns clean batting, bowling or match tables for 40+ men’s and women’s competitions. Most of the work is in the cleaning: making the numbers agree with the scorecard.",
         "stack": ["R", "tidyverse", "cricketdata", "Data cleaning"],
         "actions": [
+            {"label": "Find a record", "href": "/projects/cricket-stats-hub/records/", "icon": "arrowRight"},
             {"label": "Code on GitHub", "href": "https://github.com/CooperDenny/CricketStatsHub", "icon": "external"},
         ],
         "glance": {
@@ -428,6 +429,7 @@ HAND_PAGES: dict[str, dict] = {
             ("Extraction", "extraction", False),
             ("Cleaning", "cleaning", False),
             ("Checking", "checking", False),
+            ("What it powers", "records", False),
             ("Using it", "usage", False),
         ],
         "body": """
@@ -490,6 +492,15 @@ HAND_PAGES: dict[str, dict] = {
   <li>batters marked out equal the dismissals recorded.</li>
 </ul>
 <p>Cricsheet doesn’t cover every match, so some are missing. I fixed and tested this version with Claude Code.</p>
+
+<h2 id="records">What it powers</h2>
+<p>The <a href="/projects/cricket-stats-hub/records/">cricket records finder</a> answers two-part questions, such as which batters averaging 50 or more in Tests have the best strike rate in Australia. The data is stored one innings at a time, so the page can add up any mix of filters in the browser.</p>
+<p>Three things took the most care:</p>
+<ul>
+  <li><strong>Places.</strong> Cricsheet gives a city but no country, and grounds change names. So a table gives every ground its country, and the script stops if a new one appears. Four early South African Tests turned out to have been played at Lord’s in Durban, not London.</li>
+  <li><strong>History.</strong> Cricsheet’s Tests start in December 2001. Earlier ones come from <a href="https://huggingface.co/datasets/bhuvaneshprasad/test-cricket-dataset-1877-2014" target="_blank" rel="noopener noreferrer">a public dataset of ESPNcricinfo scorecards</a>. In the 786 Tests found in both, 28,640 of 28,641 batting innings agree.</li>
+  <li><strong>Missing balls.</strong> Old scorecards often leave out balls faced. Those innings count towards an average but not a strike rate, and a player with too many of them gets no strike rate at all.</li>
+</ul>
 
 <h2 id="usage">Using it</h2>
 <pre tabindex="0"><code>source("fetch_cricket_data.R")
@@ -780,4 +791,126 @@ REPORT_PAGES: dict[str, dict] = {
             ("Conclusion", "conclusion", False),
         ],
     },
+}
+
+# The cricket records finder, /projects/cricket-stats-hub/records/ (D52). Built by RecordsPage; not in projects.json,
+# because it belongs to CricketStatsHub. The data and its caveats come from records/data/ (docs/project-pages.md).
+RECORDS: dict = {
+    "title": "Cricket records finder",
+    "description": "Pick which players count, which matches to look at and what to rank them by. Men’s Tests since 1877, plus ODIs, T20Is, the Big Bash and the IPL, by Cooper Denny.",
+    "lede": "Choose who counts, which matches to look at and what to rank them by. It covers men’s Tests since 1877, plus ODIs, T20Is, the Big Bash and the IPL.",
+    "stack": ["R", "tidyverse", "JavaScript"],
+    "actions": [{"label": "How the data is made", "href": "/projects/cricket-stats-hub/", "icon": "arrowLeft"}],
+    "glance": {"question": "", "did": []},  # a tool, not a write-up: RecordsPage shows no panel
+    "examples": (
+        ("Batters averaging 50+ in Tests, by strike rate in Australia", "format=tests-men&if=average.min.50&qualifyMin=20&country=Australia&rank=strikeRate&min=10"),
+        ("Test all-rounders: 30+ with the bat, under 30 with the ball", "format=tests-men&if=average.min.30&if=bowlAverage.max.30&qualifyMin=30&rank=wickets&min=30"),
+        ("Best averages in the fourth innings of a Test", "format=tests-men&innings=4&rank=average&min=20"),
+        ("Best bowling in a Test innings", "format=tests-men&list=innings&rank=figures&min=0"),
+        ("Highest Test scores by batters averaging under 20", "format=tests-men&if=average.max.20&qualifyMin=20&list=innings&rank=score&min=0"),
+        ("Fastest-scoring Big Bash openers in run chases", "format=bbl&innings=2&position=1-2&rank=strikeRate&min=15"),
+    ),
+    "body": """
+<section class="ask ask--examples" aria-labelledby="examples-title">
+  <div class="cd-wrap examples" id="examples">
+    <h2 id="examples-title">Try one of these, or ask your own</h2>
+    <ul>
+<!-- examples -->
+    </ul>
+  </div>
+</section>
+<div class="split">
+<form class="ask" id="finder" data-reverse="false" aria-label="Your question">
+  <fieldset>
+    <legend>Show me</legend>
+    <select name="format" aria-label="Format"></select>
+    <div class="switch" role="radiogroup" aria-label="What to list">
+      <label><input type="radio" name="list" value="players" checked> Players’ totals</label>
+      <label><input type="radio" name="list" value="innings"> Single innings</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>1. Players who</legend>
+    <p class="hint">Judged on every match they played in this format.</p>
+    <div id="conditions"></div>
+    <label class="sample" id="qualify-min">from at least <input name="qualifyMin" type="number" inputmode="numeric" min="1" value="20"> innings</label>
+    <button type="button" class="text-btn" id="add-condition"><span aria-hidden="true">+</span> <span>Add a condition</span></button>
+    <div class="pair">
+      <label>Bats
+        <select name="hand"><option value="">Either hand</option><option value="Right">Right-handed</option><option value="Left">Left-handed</option></select>
+      </label>
+      <label>Bowls
+        <select name="type"><option value="">Anything</option><option value="Pace">Pace</option><option value="Spin">Spin</option><option>Right-arm pace</option><option>Left-arm pace</option><option>Off spin</option><option>Leg spin</option><option>Left-arm orthodox</option><option>Left-arm wrist spin</option></select>
+      </label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>2. In matches</legend>
+    <div class="pair">
+      <label>Played in <select name="country"></select></label>
+      <label>Against <select name="against"></select></label>
+      <label>From <select name="from"></select></label>
+      <label>To <select name="to"></select></label>
+    </div>
+    <details id="more">
+      <summary>More filters</summary>
+      <div class="pair">
+        <label>Ground <select name="ground"></select></label>
+        <label>Playing for <select name="team"></select></label>
+        <label>Home or away
+          <select name="venue"><option value="">Either</option><option value="home">Home</option><option value="away">Away</option><option value="neutral">Neutral</option></select>
+        </label>
+        <label>Result <select name="result"></select></label>
+        <label>Innings <select name="innings"></select></label>
+        <label>Batting position
+          <select name="position"><option value="">Any position</option><option value="1-2">Opening</option><option value="3">At three</option><option value="4">At four</option><option value="5">At five</option><option value="6">At six</option><option value="7">At seven</option><option value="8-12">At eight or lower</option></select>
+        </label>
+        <label>Tournament <select name="event"></select></label>
+      </div>
+    </details>
+  </fieldset>
+  <fieldset>
+    <legend>3. Ranked by</legend>
+    <select name="rank" aria-label="Ranked by"></select>
+    <label class="sample">with at least <input name="min" type="number" inputmode="numeric" min="1" value="10"> <span id="min-unit">innings batted</span></label>
+  </fieldset>
+  <div class="ends">
+    <button type="button" class="text-btn" id="clear">Clear filters</button>
+    <a class="cd-btn cd-btn--primary to-answer" href="#results">See the answer</a>
+  </div>
+</form>
+<section class="answer" id="results" aria-labelledby="answer-title">
+  <h2 id="answer-title">The answer</h2>
+  <p class="question" id="question" role="status"></p>
+  <p class="coverage" id="coverage"></p>
+  <div class="tools">
+    <input id="find" type="search" placeholder="Find a player in the list" aria-label="Find a player in the list" autocomplete="off">
+    <span id="count"></span>
+    <button type="button" class="text-btn" id="share">Copy link</button>
+  </div>
+  <noscript><p class="status">This page needs JavaScript to work out the answers.</p></noscript>
+  <p class="status" id="status" role="status" hidden></p>
+  <div class="table-wrap" id="table" role="region" aria-label="Players" tabindex="0">
+    <table><thead id="head"></thead><tbody id="rows"></tbody></table>
+  </div>
+  <p class="none" id="none" hidden></p>
+  <button type="button" class="text-btn more" id="show-more" hidden>Show more</button>
+  <div class="about">
+    <h2>About the figures</h2>
+    <p>Each one is added up from individual innings, so any mix of filters works. Tap a player to see the innings behind their totals, or a column heading to rank by it.</p>
+    <p>Most of it is ball-by-ball data from <a href="https://cricsheet.org" target="_blank" rel="noopener noreferrer">Cricsheet</a>. Men’s Tests that Cricsheet doesn’t have come from ESPNcricinfo scorecards, through <a href="https://huggingface.co/datasets/bhuvaneshprasad/test-cricket-dataset-1877-2014" target="_blank" rel="noopener noreferrer">a public dataset</a>. In the 786 Tests found in both, 28,640 of 28,641 batting innings agree.</p>
+    <p>Cricsheet <a href="https://cricsheet.org/article/explanation-for-withholding-of-afghanistani-matches/" target="_blank" rel="noopener noreferrer">withholds Afghanistan’s men’s matches</a> in protest at the treatment of its women’s team, so those are missing except for Tests up to 2023.</p>
+    <p>Last updated <span id="updated"></span>.</p>
+  </div>
+</section>
+</div>
+<template id="condition">
+  <div class="condition">
+    <select aria-label="Figure"></select>
+    <select aria-label="At least or at most"><option value="min">at least</option><option value="max">at most</option></select>
+    <input type="number" inputmode="decimal" step="any" min="0" aria-label="Value">
+    <button type="button" class="remove" aria-label="Remove this condition">✕</button>
+  </div>
+</template>
+""",
 }

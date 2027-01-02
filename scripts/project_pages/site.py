@@ -6,11 +6,11 @@ import json
 
 from .brownlow import BrownlowSeasons
 from .catalog import Catalog
-from .content import HAND_PAGES, REPORT_PAGES
+from .content import HAND_PAGES, RECORDS, REPORT_PAGES
 from .extensions import ArbitrageFacts, ReportExtension
 from .icons import IconSet
 from .model import PageCopy
-from .pages import HandPage, ProjectPage, ReportPage
+from .pages import HandPage, ProjectPage, RecordsPage, ReportPage
 from .render import Renderer
 from .settings import CONTENT_DIR, PROJECTS_DIR, Settings
 
@@ -35,6 +35,7 @@ def build_pages() -> list[ProjectPage]:
 
     pages: list[ProjectPage] = [HandPage(copy(s, d), renderer, PROJECTS_DIR) for s, d in HAND_PAGES.items()]
     pages += [ReportPage(copy(s, d), renderer, PROJECTS_DIR, EXTENSIONS.get(s)) for s, d in REPORT_PAGES.items()]
+    pages.append(RecordsPage(copy("cricket-stats-hub/records", RECORDS), renderer, PROJECTS_DIR, RECORDS["examples"]))
 
     missing = set(catalog.slugs) - {p.slug for p in pages}
     if missing:

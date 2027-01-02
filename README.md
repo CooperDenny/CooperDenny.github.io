@@ -96,7 +96,7 @@ A file-by-file map is in [docs/architecture.md](docs/architecture.md#directory-m
 | Cricket club records & stats platform | Data modelling, Claude Code | [Write-up](https://cooperdenny.github.io/projects/eildon-park-cricket-club/) |
 | Melbourne pedestrian traffic dashboard | Python, Power BI | [Write-up](https://cooperdenny.github.io/projects/melbourne-pedestrian-counting/) |
 | Victorian property prices dashboard | Power BI, DAX | [Write-up](https://cooperdenny.github.io/projects/victorian-property-prices-dashboard/) |
-| CricketStatsHub | R, data cleaning | [Write-up](https://cooperdenny.github.io/projects/cricket-stats-hub/) |
+| CricketStatsHub | R, data cleaning | [Write-up](https://cooperdenny.github.io/projects/cricket-stats-hub/) · [Records finder](https://cooperdenny.github.io/projects/cricket-stats-hub/records/) |
 
 ## Credits
 

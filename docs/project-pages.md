@@ -81,6 +81,18 @@ python3 scripts/build-project-pages.py
 
 The board's look is `public/projects/board.css`. Run the copy script again after changing the navigation in `render.py`.
 
+### Refresh the cricket records finder
+
+The data is made in [CricketStatsHub](https://github.com/CooperDenny/CricketStatsHub). From a clone of it beside this one:
+
+```bash
+(cd ../CricketStatsHub && Rscript generate_explorer_data.R ../CooperDenny.github.io/public/projects/cricket-stats-hub/records/data)
+node scripts/check-cricket-records.mjs           # known records, such as Bradman's 99.94
+node scripts/build-project-images.mjs            # the home-page picture and link card show its opening answer
+```
+
+If the top of the opening question changed, update the picture's `alt` in `content/profile.ts`. The page itself is `RECORDS` in `content.py`, built by `RecordsPage`; its behaviour is in `records/app.js`, its sums in `records/engine.js` and its look in `public/projects/records.css`. To add a figure to rank by, add it to `STATS` (players' totals) or `INNINGS` (single innings) in `engine.js` ([D52](decisions.md#d52-a-cricket-records-finder)).
+
 ### Add a page
 
 See [Editing content → Add a project](editing-content.md#add-a-project). In short: register it in `content/projects.json`, add its copy to `HAND_PAGES` or `REPORT_PAGES`, and run the generator. Then add its picture to `PICTURES` in `scripts/build-project-images.mjs` and run that script, which draws its link-preview card. The generator refuses to run if `projects.json` lists a page that has no copy or no card.
@@ -220,7 +232,7 @@ The nav and header use the same paper band as the home page ([Design system → 
 ```mermaid
 flowchart TD
   cli["cli.py<br/>args, exit codes"] --> site["site.py<br/>composition root"]
-  site --> pages["pages.py<br/>ProjectPage → HandPage / ReportPage"]
+  site --> pages["pages.py<br/>ProjectPage → HandPage / RecordsPage / ReportPage"]
   site --> ext["extensions.py<br/>ReportExtension → ArbitrageFacts"]
   pages --> render["render.py<br/>Renderer: shared chrome"]
   pages --> tf["transforms.py<br/>Transform, Pipeline, MarkedBlock"]
@@ -236,7 +248,7 @@ flowchart TD
 |---|---|
 | `cli.py` | Parses `--check`, builds every page, prints what changed, sets the exit code |
 | `site.py` | **Composition root.** Loads settings, catalog and icons, builds one page object per entry, and attaches extensions by slug |
-| `pages.py` | `ProjectPage` (abstract: `render(current) -> html`, `build(write)`); `HandPage` renders a whole document; `ReportPage` composes the transform pipeline |
+| `pages.py` | `ProjectPage` (abstract: `render(current) -> html`, `build(write)`); `HandPage` renders a whole document; `RecordsPage` renders the cricket records finder; `ReportPage` composes the transform pipeline |
 | `render.py` | `Renderer`: pure functions from copy to HTML fragments (head meta, fonts, analytics, nav, hero, summary, next-project row) |
 | `transforms.py` | `Transform` ABC, `Pipeline`, `MarkedBlock`/`UpsertBlock`, and the single-purpose HTML edits |
 | `extensions.py` | `ReportExtension` hook (`enrich`, `transforms`), DataTables reader, `ArbitrageFacts` |

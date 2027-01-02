@@ -1,7 +1,7 @@
 // Draws the project pictures that aren't screenshots (D44), at 2x of their largest display size:
 //   brownlow.webp   the 2024 report's top five, predicted and actual votes
 //   arbitrage.webp  the arbitrage report's markets, by what backing every outcome costs
-//   cricket-stats-hub.webp  what the library takes in and returns
+//   cricket-stats-hub.webp  the records finder answering its opening question
 // The charts read the published reports, so they can't disagree with them. Run by hand after re-knitting
 // either report, look at the result, and commit it:
 //   node scripts/build-project-images.mjs
@@ -115,17 +115,20 @@ const arbitrage = sheet(
      .join('')}</div><div class="axis muted"><span style="left:50%">More</span></div></div>`,
 );
 
-// CricketStatsHub: a system sketch, all of it from the project's own summary in content/profile.ts.
+// CricketStatsHub: the top five of the records finder's opening question, worked out by the finder's own engine.
+const RECORDS = join(PUBLIC, 'projects', 'cricket-stats-hub', 'records');
+const engine = await import(`data:text/javascript;base64,${(await readFile(join(RECORDS, 'engine.js'))).toString('base64')}`);
+const tests = engine.unpack(JSON.parse(await readFile(join(RECORDS, 'data', 'tests-men.json'), 'utf8')));
+const fastest = engine.answer(tests, { conditions: [{ stat: 'average', op: 'min', value: '50' }], qualifyMin: 20, country: 'Australia', rank: 'strikeRate', min: 10 });
 const statsHub = sheet(
-  `body { display: grid; grid-template-columns: 1fr 44px 1.15fr 44px 1.1fr; align-items: center; gap: 10px; }
-   .big { font: 800 50px/0.95 var(--font-display); } .arrow { font-size: 40px; color: var(--accent); text-align: center; }
-   .lib { display: flex; flex-direction: column; justify-content: center; height: 300px; padding: 24px; border-radius: 12px;
-          background: var(--accent); color: var(--accent-ink, #fff); }
-   ul { display: grid; gap: 12px; padding: 0; list-style: none; }
-   li { padding: 14px 18px; border-radius: 8px; background: var(--surface); font-weight: 600; }`,
-  `<div><p class="big">Cricsheet</p><p class="muted">40+ men’s and women’s competitions</p></div><div class="arrow">→</div>
-   <div class="lib"><p class="big">Cricket<br>StatsHub</p><p>An R function</p></div><div class="arrow">→</div>
-   <ul><li>Ball by ball</li><li>Batting innings</li><li>Bowling innings</li><li>Matches</li></ul>`,
+  `p { margin: 6px 0 18px; }
+   li { display: grid; grid-template-columns: 300px 1fr 92px; align-items: center; gap: 20px; height: 66px; }
+   ul { padding: 0; list-style: none; }
+   .bar { height: 22px; background: var(--accent); border-radius: 0 4px 4px 0; }
+   .n { text-align: right; color: var(--accent); font-weight: 700; }`,
+  `<h1>Who scores fastest in Australia?</h1><p class="muted">Test batters averaging 50+, by strike rate there</p>
+   <ul>${fastest.slice(0, 5).map((x) => `<li><span>${tests.players[x.p][0]}</span><i class="bar" style="width:${x.value / fastest[0].value * 100}%"></i>
+     <span class="n">${engine.format('strikeRate', x.totals)}</span></li>`).join('')}</ul>`,
 );
 
 const images = { brownlow: await leaderboard(2026), arbitrage, 'cricket-stats-hub': statsHub };
